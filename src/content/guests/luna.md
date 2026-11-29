@@ -28,6 +28,15 @@ stays:
 
 ## 29 Nov
 
+### 9:31am
+
+<!-- entry-id: e308 -->
+<!-- no-time -->
+
+Morning activity 2: melted into the kitchen floor, looking strange and blocking the passage.
+
+![Luna sprawled across the kitchen floor with her face pressed against the tiled wall and her back legs splayed out, blocking the walkway behind Weiwen at the counter.](./luna/luna-melted-kitchen-floor.jpg)
+
 ### 8:30am
 
 <!-- entry-id: e307 -->
