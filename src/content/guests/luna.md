@@ -36,6 +36,14 @@ After so much fun with Tyrion, Luna was out of power. Recharge mode: activated.
 
 ![A golden dog lies asleep on a light wooden floor beneath a dark table.](./luna/luna-after-much-fun.jpg)
 
+### 11:09am
+
+<!-- entry-id: e310 -->
+
+All that grooming yesterday and today before visiting her lover Tyrion's place, and Luna still goes straight for her signature face bury into the water bowl. She has no idea how to be glam.
+
+![Luna lying on the wooden floor with her face buried in a white water bowl, while Tyrion sits behind her looking away with his tongue out.](./luna/luna-face-bury-water-bowl.jpg)
+
 ### 9:31am
 
 <!-- entry-id: e308 -->
