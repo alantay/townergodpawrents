@@ -36,6 +36,14 @@ After so much fun with Tyrion, Luna was out of power. Recharge mode: activated.
 
 ![A golden dog lies asleep on a light wooden floor beneath a dark table.](./luna/luna-after-much-fun.jpg)
 
+### 12pm
+
+<!-- entry-id: e311 -->
+
+Luna picked herself back up and tried to look more distinguished. The crossed paws say Lady Luna, the wet legs say otherwise.
+
+![Luna lying on the wooden floor with her damp front paws neatly crossed, smiling at the camera with her tongue hanging out.](./luna/luna-distinguished-crossed-paws.jpg)
+
 ### 11:09am
 
 <!-- entry-id: e310 -->
