@@ -40,7 +40,7 @@ After so much fun with Tyrion, Luna was out of power. Recharge mode: activated.
 
 <!-- entry-id: e311 -->
 
-Luna picked herself back up and tried to look more distinguished. The crossed paws say Lady Luna, the wet legs say otherwise.
+Luna picked herself back up and tried to look more distinguished. The crossed paws say Lady Luna, the wet fur says otherwise.
 
 ![Luna lying on the wooden floor with her damp front paws neatly crossed, smiling at the camera with her tongue hanging out.](./luna/luna-distinguished-crossed-paws.jpg)
 
