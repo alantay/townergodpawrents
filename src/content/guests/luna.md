@@ -28,6 +28,15 @@ stays:
 
 ## 29 Nov
 
+### 9:58pm
+
+<!-- entry-id: e312 -->
+<!-- no-time -->
+
+Luna and the Greek yogurt.
+
+![Luna, 29 Nov](./luna/luna-greek-yogurt.mp4)
+
 ### 1:30pm
 
 <!-- entry-id: e309 -->
