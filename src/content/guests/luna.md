@@ -26,6 +26,16 @@ stays:
     checkOut: 2027-02-20
 ---
 
+## 29 Nov
+
+### 8:30am
+
+<!-- entry-id: e307 -->
+
+Morning activity
+
+![Luna, 29 Nov 8:30am](./luna/luna-morning-activity.mp4)
+
 ## 28 Nov
 
 ### 9:38pm
