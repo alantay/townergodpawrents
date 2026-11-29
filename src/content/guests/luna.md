@@ -28,6 +28,14 @@ stays:
 
 ## 29 Nov
 
+### 1:30pm
+
+<!-- entry-id: e309 -->
+
+After so much fun with Tyrion, Luna was out of power. Recharge mode: activated.
+
+![A golden dog lies asleep on a light wooden floor beneath a dark table.](./luna/luna-after-much-fun.jpg)
+
 ### 9:31am
 
 <!-- entry-id: e308 -->
