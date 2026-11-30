@@ -28,6 +28,16 @@ stays:
 
 ## 30 Nov
 
+### 6:45pm
+
+<!-- entry-id: e314 -->
+
+Impromptu photoshoot. Luna is available for bookings, paid in treats.
+
+![Golden dog sitting in a rooftop car park, with apartment buildings and a faint rainbow behind her.](./luna/luna-impromptu-photoshoot-available.jpg)
+
+![Golden dog sitting in a rooftop car park at sunset, with apartment buildings behind her.](./luna/luna-impromptu-photoshoot-available-2.jpg)
+
 ### 7am
 
 <!-- entry-id: e313 -->
