@@ -28,7 +28,7 @@ stays:
 
 ## 30 Nov
 
-### 8:10am
+### 7am
 
 <!-- entry-id: e313 -->
 <!-- no-time -->
