@@ -26,6 +26,17 @@ stays:
     checkOut: 2027-02-20
 ---
 
+## 30 Nov
+
+### 8:10am
+
+<!-- entry-id: e313 -->
+<!-- no-time -->
+
+Luna likes walking on the wet drain on rainy days.
+
+![Luna walking along a wet drain in the rain](./luna/luna-wet-drain-walk.mp4)
+
 ## 29 Nov
 
 ### 9:58pm
