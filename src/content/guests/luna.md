@@ -28,6 +28,14 @@ stays:
 
 ## 30 Nov
 
+### 7pm
+
+<!-- entry-id: e315 -->
+
+Luna’s FOMO-ness extends to everything in sight
+
+![Luna, 30 Nov 7pm](./luna/luna-fomo-ness-extends.mp4)
+
 ### 6:45pm
 
 <!-- entry-id: e314 -->
