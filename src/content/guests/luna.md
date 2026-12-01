@@ -28,6 +28,14 @@ stays:
 
 ## 1 Dec
 
+### 8:10am
+
+<!-- entry-id: e317 -->
+
+With one of her favourites.
+
+![Luna, 1 Dec 8:10am](./luna/luna-one-favourites.mp4)
+
 ### 7:20am
 
 <!-- entry-id: e316 -->
