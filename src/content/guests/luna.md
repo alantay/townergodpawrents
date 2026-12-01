@@ -26,6 +26,18 @@ stays:
     checkOut: 2027-02-20
 ---
 
+## 1 Dec
+
+### 7:20am
+
+<!-- entry-id: e316 -->
+
+Retrieved a ball from the field and didn’t feel like pooping.
+
+![Luna, 1 Dec 7:20am](./luna/luna-retrieved-ball-field.mp4)
+
+![A golden retriever sits in an elevator with a ball in its mouth and a leash attached.](./luna/luna-retrieved-ball-field.jpg)
+
 ## 30 Nov
 
 ### 7pm
