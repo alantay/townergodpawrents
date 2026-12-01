@@ -28,6 +28,15 @@ stays:
 
 ## 1 Dec
 
+### 2:35pm
+
+<!-- entry-id: e318 -->
+<!-- no-time -->
+
+Search and rescue, Luna edition. She's anxiously combing every bush for her misplaced ball.
+
+![Luna sniffing through long grass and bushes, looking for her ball](./luna/luna-misplaced-ball.mp4)
+
 ### 8:10am
 
 <!-- entry-id: e317 -->
