@@ -28,6 +28,14 @@ stays:
 
 ## 1 Dec
 
+### 4pm
+
+<!-- entry-id: e319 -->
+
+Dreaming of all the play sessions from the past few days.
+
+![Luna, 1 Dec 4pm](./luna/luna-dreaming-play-sessions.mp4)
+
 ### 2:35pm
 
 <!-- entry-id: e318 -->
