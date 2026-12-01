@@ -28,6 +28,14 @@ stays:
 
 ## 1 Dec
 
+### 9:39pm
+
+<!-- entry-id: e321 -->
+
+Making sure Alan doesn’t leave her sight.
+
+![A golden dog sits on the ground facing two people beside a colourful climbing wall.](./luna/luna-making-sure-alan.jpg)
+
 ### 6:15pm
 
 <!-- entry-id: e320 -->
