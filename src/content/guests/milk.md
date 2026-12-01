@@ -19,6 +19,8 @@ thoughts:
 stays:
   - checkIn: 2026-11-19
     checkOut: 2026-11-22
+  - checkIn: 2026-12-04
+    checkOut: 2026-12-05
 ---
 
 ## 22 Nov
