@@ -28,6 +28,14 @@ stays:
 
 ## 1 Dec
 
+### 6:15pm
+
+<!-- entry-id: e320 -->
+
+Another item retrieved. Still no poop.
+
+![A golden dog stands on grass with a small item in its mouth. A fence and apartment buildings are behind it.](./luna/luna-another-item-retrieved.jpg)
+
 ### 4pm
 
 <!-- entry-id: e319 -->
