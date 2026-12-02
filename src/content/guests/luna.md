@@ -28,6 +28,15 @@ stays:
 
 ## 2 Dec
 
+### 1:42pm
+
+<!-- entry-id: e324 -->
+<!-- no-time -->
+
+Luna catching a small piece of egg. She's so good at it.
+
+![Luna sitting on the wooden floor and catching a small piece of egg tossed to her mid-air](./luna/luna-egg-catch.mp4)
+
 ### 12:27pm
 
 <!-- entry-id: e323 -->
