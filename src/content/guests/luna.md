@@ -28,6 +28,13 @@ stays:
 
 ## 2 Dec
 
+### 9:30pm
+
+<!-- entry-id: e325 -->
+<!-- no-time -->
+
+![Luna, 2 Dec](./luna/luna-photo.mp4)
+
 ### 1:42pm
 
 <!-- entry-id: e324 -->
