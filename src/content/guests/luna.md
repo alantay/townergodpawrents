@@ -28,6 +28,15 @@ stays:
 
 ## 2 Dec
 
+### 12:27pm
+
+<!-- entry-id: e323 -->
+<!-- no-time -->
+
+Another Luna dreaming video. She sleeps most of the time indoors, so this is the highlight reel.
+
+![Luna fast asleep on her side on the wooden floor, letting out little dream barks](./luna/luna-dream-barks.mp4)
+
 ### 7:30am
 
 <!-- entry-id: e322 -->
