@@ -26,6 +26,16 @@ stays:
     checkOut: 2027-02-20
 ---
 
+## 2 Dec
+
+### 7:30am
+
+<!-- entry-id: e322 -->
+
+Luna and her ball, now shared with two other ball enthusiasts. A ball of a time for all.
+
+![Luna, 2 Dec 7:30am](./luna/luna-ball-now-shared.mp4)
+
 ## 1 Dec
 
 ### 9:39pm
