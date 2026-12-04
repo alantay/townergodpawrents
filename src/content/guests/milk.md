@@ -25,6 +25,15 @@ stays:
 
 ## 4 Dec
 
+### 2:58pm
+
+<!-- entry-id: e329 -->
+<!-- no-time -->
+
+Inspector Milk failed our vacuuming skills because she still found remnants of Luna’s fur in the house.
+
+![Milk, 4 Dec](./milk/milk-inspector-failed-vacuuming.mp4)
+
 ### 12:46pm
 
 <!-- entry-id: e328 -->
