@@ -25,6 +25,15 @@ stays:
 
 ## 4 Dec
 
+### 9:53am
+
+<!-- entry-id: e327 -->
+<!-- no-time -->
+
+Milk is on a break, but she springs into action when she hears or smells treats.
+
+![A fluffy white dog lies stretched out on a wooden floor in a hallway.](./milk/milk-break-but-springs.jpg)
+
 ### 8:20am
 
 <!-- entry-id: e326 -->
