@@ -25,6 +25,15 @@ stays:
 
 ## 4 Dec
 
+### 10:08pm
+
+<!-- entry-id: e332 -->
+<!-- no-time -->
+
+Milk found her One Piece on her night walk.
+
+![Milk carrying a large brown leaf in her mouth](./milk/milk-one-piece-night-walk.mp4)
+
 ### 8:12pm
 
 <!-- entry-id: e331 -->
