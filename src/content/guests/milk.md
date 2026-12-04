@@ -25,6 +25,15 @@ stays:
 
 ## 4 Dec
 
+### 8:12pm
+
+<!-- entry-id: e331 -->
+<!-- no-time -->
+
+Finding treasure we never knew existed.
+
+![Milk, 4 Dec](./milk/milk-finding-treasure-never.mp4)
+
 ### 5:45pm
 
 <!-- entry-id: e330 -->
