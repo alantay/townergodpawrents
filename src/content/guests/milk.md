@@ -25,6 +25,15 @@ stays:
 
 ## 4 Dec
 
+### 12:46pm
+
+<!-- entry-id: e328 -->
+<!-- no-time -->
+
+Hide-and-seek, putting her senses to the test.
+
+![Milk, 4 Dec](./milk/milk-hide-seek-putting.mp4)
+
 ### 9:53am
 
 <!-- entry-id: e327 -->
