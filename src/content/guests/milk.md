@@ -23,6 +23,16 @@ stays:
     checkOut: 2026-12-05
 ---
 
+## 4 Dec
+
+### 8:20am
+
+<!-- entry-id: e326 -->
+
+Whining lasted a short while this time. Milk deserves a standing ovation.
+
+![Milk, 4 Dec 8:20am](./milk/milk-whining-lasted-short.mp4)
+
 ## 22 Nov
 
 ### 8:57am
