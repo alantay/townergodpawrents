@@ -25,6 +25,16 @@ stays:
 
 ## 4 Dec
 
+### 5:45pm
+
+<!-- entry-id: e330 -->
+
+Found heaven while on a pee break. Life is good.
+
+![Milk, 4 Dec 5:45pm](./milk/milk-found-heaven-while.mp4)
+
+![A white curly-haired dog on a red leash sniffs a small twig on a red-and-yellow paved walkway.](./milk/milk-found-heaven-while.jpg)
+
 ### 2:58pm
 
 <!-- entry-id: e329 -->
