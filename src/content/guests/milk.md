@@ -49,7 +49,7 @@ Found heaven while on a pee break. Life is good.
 <!-- entry-id: e329 -->
 <!-- no-time -->
 
-Inspector Milk failed our vacuuming skills because she still found remnants of Luna’s fur in the house.
+Inspector Milk gave our vacuuming a fail. She still found Luna's fur in the house.
 
 ![Milk, 4 Dec](./milk/milk-inspector-failed-vacuuming.mp4)
 
