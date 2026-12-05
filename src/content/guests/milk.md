@@ -23,6 +23,18 @@ stays:
     checkOut: 2026-12-05
 ---
 
+## 5 Dec
+
+### 8:14am
+
+<!-- entry-id: e333 -->
+
+Milk found her One Piece, and now she has a Dragon Ball too.
+
+![A white curly-haired dog holds a yellow and blue ball in her mouth in a hallway.](./milk/milk-found-one-piece.jpg)
+
+![A white curly-haired dog lies on a couch with a yellow and blue ball in her mouth.](./milk/milk-found-one-piece-2.jpg)
+
 ## 4 Dec
 
 ### 10:08pm
