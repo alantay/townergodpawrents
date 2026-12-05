@@ -25,6 +25,15 @@ stays:
 
 ## 5 Dec
 
+### 10:06am
+
+<!-- entry-id: e335 -->
+<!-- no-time -->
+
+Disapproves of Alan throwing the ball down. Alan’s ball throwing is under review.
+
+![Milk, 5 Dec](./milk/milk-disapproves-alan-throwing.mp4)
+
 ### 8:14am
 
 <!-- entry-id: e333 -->
