@@ -35,6 +35,14 @@ Milk found her One Piece, and now she has a Dragon Ball too.
 
 ![A white curly-haired dog lies on a couch with a yellow and blue ball in her mouth.](./milk/milk-found-one-piece-2.jpg)
 
+### 6:45am
+
+<!-- entry-id: e334 -->
+
+Early-morning photoshoot.
+
+![A fluffy white dog sits on a pavement beside a pink leash, with a cyclist and city buildings against a colorful early-morning sky.](./milk/milk-early-morning-photoshoot.jpg)
+
 ## 4 Dec
 
 ### 10:08pm
