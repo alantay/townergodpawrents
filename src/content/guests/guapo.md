@@ -23,6 +23,14 @@ stays:
 
 ## 6 Dec
 
+### 6:20pm
+
+<!-- entry-id: e341 -->
+
+& the loser eats broccoli. Guapo seems to enjoy the taste of defeat.
+
+![Guapo, 6 Dec 6:20pm](./guapo/guapo-loser-eats-broccoli.mp4)
+
 ### 5:50pm
 
 <!-- entry-id: e340 -->
