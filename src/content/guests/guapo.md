@@ -23,6 +23,14 @@ stays:
 
 ## 6 Dec
 
+### 5:50pm
+
+<!-- entry-id: e340 -->
+
+Bird (1), Guapo (0).
+
+![Guapo, 6 Dec 5:50pm](./guapo/guapo-bird-1-0.mp4)
+
 ### 3:41pm
 
 <!-- entry-id: e339 -->
