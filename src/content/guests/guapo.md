@@ -23,6 +23,15 @@ stays:
 
 ## 6 Dec
 
+### 3:31pm
+
+<!-- entry-id: e338 -->
+<!-- no-time -->
+
+Sus-ing the house, which has the lingering smell of other dogs. “These hoomans are cheating on me.”
+
+![Guapo, 6 Dec](./guapo/guapo-sus-ing-house.mp4)
+
 ### 12pm
 
 <!-- entry-id: e336 -->
