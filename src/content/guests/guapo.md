@@ -31,6 +31,14 @@ The blue squirrel’s old foe has returned. Guapo is back on the hunt.
 
 ![Guapo with a blue squirrel plush on the floor](./guapo/guapo-blue-squirrel-hunt.mp4)
 
+### 11:30am
+
+<!-- entry-id: e337 -->
+
+We miss you too!!
+
+![Guapo, 6 Dec 11:30am](./guapo/guapo-miss-you.mp4)
+
 ## 2 Nov
 
 ### 6:09pm
