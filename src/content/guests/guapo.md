@@ -23,6 +23,14 @@ stays:
 
 ## 6 Dec
 
+### 7pm
+
+<!-- entry-id: e342 -->
+
+Sunset photoshoot. Guapo understood the assignment.
+
+![Guapo smiling at the camera with a pink sunset behind him](./guapo/guapo-sunset-photoshoot.jpg)
+
 ### 6:20pm
 
 <!-- entry-id: e341 -->
