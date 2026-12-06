@@ -20,6 +20,17 @@ stays:
     checkOut: 2026-12-10
 ---
 
+## 6 Dec
+
+### 12pm
+
+<!-- entry-id: e336 -->
+<!-- no-time -->
+
+The blue squirrel’s old foe has returned. Guapo is back on the hunt.
+
+![Guapo with a blue squirrel plush on the floor](./guapo/guapo-blue-squirrel-hunt.mp4)
+
 ## 2 Nov
 
 ### 6:09pm
