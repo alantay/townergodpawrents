@@ -313,6 +313,10 @@ Months are taped cream planner sheets with 26px / 20px / 24px padding. The paper
 
 The post composer has selectable guest chips, photo/clip previews, a review area and an ink confirmation panel. Selected guest chips use lime for the active state. Private notes use taped cream slips and handwriting for editable note text; guests not staying today fold into plain disclosure rows. These forms belong to the private admin surface, not the public diary.
 
+### Dog portrait paper
+
+Alan likes the visibly crinkled cream paper and sharper, angular torn edge on Guapo's `guapo-collage-v6.png` and wants this treatment considered for other dogs too. Keep the photographic dog clear, with creases on the paper margin and a fine outline.
+
 ### Diary Portrait Notes
 The tagline introduces the dog. Optional `portraitNotes` are the "by the way" asides: specific little habits, placed around the portrait rather than a second introduction. A dog may have a note on either side or no notes at all. Diary headers with notes omit the personality badge; their tagline, name, breed and stay dates remain. Homepage badges and taglines are unchanged, and the homepage does not render these notes.
 

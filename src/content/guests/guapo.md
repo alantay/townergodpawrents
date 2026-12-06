@@ -1,7 +1,8 @@
 ---
 name: Guapo
 breed: Shiba Inu
-photo: ./guapo/guapo-collage-v5.png
+photo: ./guapo/guapo-collage-v6.png
+headshot: ./guapo/guapo-collage-v5.png
 bgColor: "#3F6655"
 showLive: true
 badge: Cat in a dog's body
