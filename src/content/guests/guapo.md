@@ -23,6 +23,14 @@ stays:
 
 ## 6 Dec
 
+### 3:41pm
+
+<!-- entry-id: e339 -->
+
+The fox outgrew his bedding.
+
+![A tan dog lies curled on a round grey bed beside a storage basket.](./guapo/guapo-fox-outgrew-bedding.jpg)
+
 ### 3:31pm
 
 <!-- entry-id: e338 -->
