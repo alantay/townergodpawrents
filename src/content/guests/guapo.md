@@ -31,6 +31,14 @@ Back to hunting ball. Guapo: ♾️, Ball: 0
 
 ![Guapo, 7 Dec 6:30pm](./guapo/guapo-back-hunting-ball.mp4)
 
+### 6pm
+
+<!-- entry-id: e348 -->
+
+Enjoying another sunset with Guapo.
+
+![Guapo sitting by a cycling path, looking up with mouth wide open, the sunset behind him](./guapo/guapo-another-sunset.jpg)
+
 ### 12:30pm
 
 <!-- entry-id: e346 -->
