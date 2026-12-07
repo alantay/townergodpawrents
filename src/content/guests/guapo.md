@@ -23,6 +23,14 @@ stays:
 
 ## 7 Dec
 
+### 6:30pm
+
+<!-- entry-id: e347 -->
+
+Back to hunting ball. Guapo: ♾️, Ball: 0
+
+![Guapo, 7 Dec 6:30pm](./guapo/guapo-back-hunting-ball.mp4)
+
 ### 12:30pm
 
 <!-- entry-id: e346 -->
