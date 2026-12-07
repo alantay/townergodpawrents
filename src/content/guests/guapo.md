@@ -23,6 +23,14 @@ stays:
 
 ## 7 Dec
 
+### 12:30pm
+
+<!-- entry-id: e346 -->
+
+The taste of victory isn’t as yummy as the taste of defeat.
+
+![Guapo, 7 Dec 12:30pm](./guapo/guapo-taste-victory-isnt.mp4)
+
 ### 12:15pm
 
 <!-- entry-id: e345 -->
