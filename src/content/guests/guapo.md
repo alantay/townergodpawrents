@@ -21,6 +21,17 @@ stays:
     checkOut: 2026-12-10
 ---
 
+## 7 Dec
+
+### 11:23am
+
+<!-- entry-id: e343 -->
+<!-- no-time -->
+
+Guapo is earning his keep, one treat at a time.
+
+![A tan dog sits beside a green patterned bag with a fox illustration, while a hand reaches toward the bag.](./guapo/guapo-earning-keep-one.jpg)
+
 ## 6 Dec
 
 ### 7pm
