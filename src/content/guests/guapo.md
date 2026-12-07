@@ -23,6 +23,14 @@ stays:
 
 ## 7 Dec
 
+### 12:15pm
+
+<!-- entry-id: e345 -->
+
+The hunt goes on. Blue squirrel: 0, Guapo: 1.
+
+![Guapo, 7 Dec 12:15pm](./guapo/guapo-hunt-goes-blue.mp4)
+
 ### 11:23am
 
 <!-- entry-id: e343 -->
