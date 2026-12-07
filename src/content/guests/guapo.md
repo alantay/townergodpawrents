@@ -32,6 +32,14 @@ Guapo is earning his keep, one treat at a time.
 
 ![A tan dog sits beside a green patterned bag with a fox illustration, while a hand reaches toward the bag.](./guapo/guapo-earning-keep-one.jpg)
 
+### 7:20am
+
+<!-- entry-id: e344 -->
+
+Alan gives Guapo a head massage before leaving him alone while he goes to work. Guapo considers this an acceptable severance package.
+
+![Guapo, 7 Dec 7:20am](./guapo/guapo-alan-gives-head.mp4)
+
 ## 6 Dec
 
 ### 7pm
