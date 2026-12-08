@@ -23,6 +23,14 @@ stays:
 
 ## 8 Dec
 
+### 1pm
+
+<!-- entry-id: e351 -->
+
+Guapo opened an investigation into the suspicious object and was scared by it.
+
+![Guapo, 8 Dec 1pm](./guapo/guapo-opened-investigation-into.mp4)
+
 ### 10:30am
 
 <!-- entry-id: e350 -->
