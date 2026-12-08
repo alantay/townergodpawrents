@@ -15,4 +15,8 @@ Astro does not process video the way it processes images through `astro:assets` 
 
 ## Consequences
 
-Filing a video now requires `ffmpeg` installed locally (`brew install ffmpeg`) — a new one-time setup step, documented in `docs/agents/add-entry.md`. In exchange, any `.mp4`/`.mov` straight off a phone can be filed directly; the script always produces a web-sized `.mp4` output. If a transcoded clip is still over the ~20MB guidance (a long clip at fixed CRF), the script only warns — trimming the clip is left to the author rather than the script auto-retrying at a lower quality.
+Filing a video now requires `ffmpeg` installed locally (`brew install ffmpeg-full`) — a new one-time setup step, documented in `docs/agents/add-entry.md`. In exchange, any `.mp4`/`.mov` straight off a phone can be filed directly; the script always produces a web-sized `.mp4` output. If a transcoded clip is still over the ~20MB guidance (a long clip at fixed CRF), the script only warns — trimming the clip is left to the author rather than the script auto-retrying at a lower quality.
+
+## Update, 8 Dec 2026: 8-bit SDR output
+
+Output is always 8-bit H.264 (`yuv420p`), for the widest browser support. iPhone HDR clips were coming through as 10-bit, so HDR sources are now tone-mapped to BT.709 (hable). That needs `zscale`, which Homebrew has only in `ffmpeg-full`. Apple's `avconvert` was not used because the `admin-video` Action runs on Linux. Clips filed before this stay as they are.
