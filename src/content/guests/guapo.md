@@ -21,6 +21,17 @@ stays:
     checkOut: 2026-12-10
 ---
 
+## 8 Dec
+
+### 7:29am
+
+<!-- entry-id: e349 -->
+<!-- no-time -->
+
+Grass: 0, Guapo: 1
+
+![Guapo sitting on a grass field with a blade of grass held out to him, then going for it](./guapo/guapo-grass-vs-guapo.mp4)
+
 ## 7 Dec
 
 ### 6:30pm
