@@ -23,6 +23,14 @@ stays:
 
 ## 8 Dec
 
+### 10:30am
+
+<!-- entry-id: e350 -->
+
+Loving his sheltering wall.
+
+![A tan dog curled up asleep beneath a table, beside a power strip and cables.](./guapo/guapo-loving-sheltering-wall.jpg)
+
 ### 7:29am
 
 <!-- entry-id: e349 -->
