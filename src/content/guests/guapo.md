@@ -23,6 +23,14 @@ stays:
 
 ## 8 Dec
 
+### 8:16pm
+
+<!-- entry-id: e352 -->
+
+Guapo is back from a long walk from the Botanical Gardens, but he is still photo-ready, all smiles as he waits for Alan to come home with dinner. Tiredness can wait.
+
+![A tan-and-white dog lies on a wooden floor, facing the camera with its tongue out.](./guapo/guapo-back-long-walk.jpg)
+
 ### 1pm
 
 <!-- entry-id: e351 -->
