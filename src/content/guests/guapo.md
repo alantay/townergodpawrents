@@ -23,6 +23,14 @@ stays:
 
 ## 9 Dec
 
+### 6:45pm
+
+<!-- entry-id: e355 -->
+
+Deeply satisfied with his rare find for doing his business in the grass.
+
+![A tan Shiba Inu stands in tall grass, panting with its tongue out.](./guapo/guapo-deeply-satisfied-rare.jpg)
+
 ### 8:45am
 
 <!-- entry-id: e354 -->
