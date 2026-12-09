@@ -42,6 +42,14 @@ Deeply satisfied with his rare find for doing his business in the grass.
 
 ![A tan Shiba Inu stands in tall grass, panting with its tongue out.](./guapo/guapo-deeply-satisfied-rare.jpg)
 
+### 6:20pm
+
+<!-- entry-id: e357 -->
+
+We were halfway through our walk when Guapo started hugging Weiwen’s leg. What a funny boi.
+
+![Guapo, 9 Dec 6:20pm](./guapo/guapo-were-halfway-through.mp4)
+
 ### 8:45am
 
 <!-- entry-id: e354 -->
