@@ -21,6 +21,16 @@ stays:
     checkOut: 2026-12-10
 ---
 
+## 9 Dec
+
+### 7:30am
+
+<!-- entry-id: e353 -->
+
+Leading the way home.
+
+![Guapo, 9 Dec 7:30am](./guapo/guapo-leading-way-home.mp4)
+
 ## 8 Dec
 
 ### 8:16pm
