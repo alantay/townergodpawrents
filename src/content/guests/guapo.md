@@ -23,6 +23,14 @@ stays:
 
 ## 9 Dec
 
+### 9:30pm
+
+<!-- entry-id: e358 -->
+
+Spectating Alan performing dangerous stunts that he doesn’t understand.
+
+![A brown dog sits facing an indoor climbing wall, where several people are climbing.](./guapo/guapo-spectating-alan-performing.jpg)
+
 ### 7:26pm
 
 <!-- entry-id: e356 -->
