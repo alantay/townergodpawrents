@@ -23,6 +23,17 @@ stays:
 
 ## 9 Dec
 
+### 7:26pm
+
+<!-- entry-id: e356 -->
+<!-- no-time -->
+
+Smells good. Is this a snack or a mini-me?
+
+![A Shiba Inu sniffs a small dog figurine held in a person's hand.](./guapo/guapo-smells-good-snack.jpg)
+
+![A Shiba Inu licks its nose while looking at a small dog figurine held in a person's hand.](./guapo/guapo-smells-good-snack-2.jpg)
+
 ### 6:45pm
 
 <!-- entry-id: e355 -->
