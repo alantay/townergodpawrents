@@ -23,6 +23,13 @@ stays:
 
 ## 9 Dec
 
+### 8:45am
+
+<!-- entry-id: e354 -->
+<!-- no-time -->
+
+Guapo was extremely friendly on his walk today, greeting every dog he met, even when they were in his face. He is going to be known as the friendliest Shiba in the community.
+
 ### 7:30am
 
 <!-- entry-id: e353 -->
