@@ -23,6 +23,14 @@ stays:
 
 ## 10 Dec
 
+### 9am
+
+<!-- entry-id: e360 -->
+
+Guapo in his post-zoomies recharging phase. Sometimes, he recharges for the whole day until the next human is back. His battery warranty clearly covers one human at a time.
+
+![A tan dog wearing an orange collar rests beside a person's leg on a dark couch.](./guapo/guapo-post-zoomies-recharging.jpg)
+
 ### 8:14am
 
 <!-- entry-id: e359 -->
