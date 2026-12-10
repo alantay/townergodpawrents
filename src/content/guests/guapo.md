@@ -23,6 +23,21 @@ stays:
 
 ## 10 Dec
 
+### 5:09pm
+
+<!-- entry-id: e362 -->
+<!-- no-time -->
+
+Guapo has settled in for another day of unemployed life. It’s tiring, and the cool weather isn’t helping.
+
+![A tan dog lies stretched across a gray dog bed on a wooden floor.](./guapo/guapo-settled-another-day.jpg)
+
+![A tan dog curls up on a gray dog bed.](./guapo/guapo-settled-another-day-2.jpg)
+
+![A tan dog lies on a gray dog bed with its head resting on the cushion.](./guapo/guapo-settled-another-day-3.jpg)
+
+![A tan dog lies on its side across a gray dog bed.](./guapo/guapo-settled-another-day-4.jpg)
+
 ### 12:50pm
 
 <!-- entry-id: e361 -->
