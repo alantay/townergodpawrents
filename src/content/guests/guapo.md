@@ -23,6 +23,16 @@ stays:
 
 ## 10 Dec
 
+### 12:50pm
+
+<!-- entry-id: e361 -->
+
+Guapo was making sure his poop’s smell remained. No other dogs had taken his spot. Case closed.
+
+![A tan dog on a leash stands beside a low concrete planter filled with grass and plants.](./guapo/guapo-making-sure-poop.jpg)
+
+![A tan dog on a leash stands on a grassy path, looking toward the camera.](./guapo/guapo-making-sure-poop-2.jpg)
+
 ### 9am
 
 <!-- entry-id: e360 -->
