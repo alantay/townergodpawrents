@@ -21,6 +21,17 @@ stays:
     checkOut: 2026-12-11
 ---
 
+## 10 Dec
+
+### 8:14am
+
+<!-- entry-id: e359 -->
+<!-- no-time -->
+
+Guapo gives Alan a wounded look this morning as he leaves for work, leaving Guapo home alone. Weiwen gets the same look when she leaves for work. Guapo would like a word with both their employers.
+
+![Guapo lies on the floor beside a wooden cabinet, looking up with his front paws stretched out.](./guapo/guapo-same-wounded-look.jpg)
+
 ## 9 Dec
 
 ### 9:30pm
