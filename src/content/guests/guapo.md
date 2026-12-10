@@ -23,6 +23,16 @@ stays:
 
 ## 10 Dec
 
+### 6:27pm
+
+<!-- entry-id: e363 -->
+
+Wet weather activities
+
+![Guapo, 10 Dec 6:27pm](./guapo/guapo-wet-weather-activities.mp4)
+
+![A brown dog rests its head on a person's bare leg beneath a blue table.](./guapo/guapo-wet-weather-activities.jpg)
+
 ### 5:09pm
 
 <!-- entry-id: e362 -->
