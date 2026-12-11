@@ -30,6 +30,7 @@ stays:
 ### 8:05am
 
 <!-- entry-id: e365 -->
+<!-- no-time -->
 
 Hello, Tiny. We need to clean your paws.
 
