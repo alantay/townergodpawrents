@@ -25,6 +25,16 @@ stays:
     checkOut: 2026-12-13
 ---
 
+## 11 Dec
+
+### 8:05am
+
+<!-- entry-id: e365 -->
+
+Hello, Tiny. We need to clean your paws.
+
+![Tiny rolls on her back on the floor, then gets up.](./tiny/tiny-clean-your-paws.mp4)
+
 ## 27 Nov
 
 ### 4:14pm
