@@ -21,6 +21,18 @@ stays:
     checkOut: 2026-12-11
 ---
 
+## 11 Dec
+
+### 8:20am
+
+<!-- entry-id: e364 -->
+<!-- with: tiny -->
+<!-- no-time -->
+
+Tiny is doing her victory lap, while Guapo is being Guapo.
+
+![Guapo, 11 Dec](./guapo/guapo-tiny-doing-victory.mp4)
+
 ## 10 Dec
 
 ### 6:27pm
