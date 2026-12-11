@@ -27,6 +27,14 @@ stays:
 
 ## 11 Dec
 
+### 3:42pm
+
+<!-- entry-id: e368 -->
+
+Emo-ing over the smell of rain and the possibility of cancelled play. I shall live in denial and take comfort in Alan’s pants.
+
+![A black-and-white dog rests its head on a green garment on a dark chair.](./tiny/tiny-emo-ing-over.jpg)
+
 ### 11:10am
 
 <!-- entry-id: e367 -->
