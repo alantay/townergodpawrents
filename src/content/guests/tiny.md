@@ -27,6 +27,15 @@ stays:
 
 ## 11 Dec
 
+### 3:59pm
+
+<!-- entry-id: e369 -->
+<!-- no-time -->
+
+You see me, you see me not.
+
+![A black dog peers between a laptop and a monitor, with a yellow tennis ball in front of its nose.](./tiny/tiny-you-see-you.jpg)
+
 ### 3:42pm
 
 <!-- entry-id: e368 -->
