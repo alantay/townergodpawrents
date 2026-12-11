@@ -27,6 +27,14 @@ stays:
 
 ## 11 Dec
 
+### 9am
+
+<!-- entry-id: e366 -->
+
+When we thought we kept the toys well, Tiny sniffed it out.
+
+![Tiny, 11 Dec 9am](./tiny/tiny-when-thought-kept.mp4)
+
 ### 8:05am
 
 <!-- entry-id: e365 -->
