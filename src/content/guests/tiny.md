@@ -27,6 +27,15 @@ stays:
 
 ## 11 Dec
 
+### 7:48pm
+
+<!-- entry-id: e370 -->
+<!-- no-time -->
+
+Alan kept the toys. Tiny is coping.
+
+![Tiny kneading a grey dog bed on the floor](./tiny/tiny-self-soothing-toys.mp4)
+
 ### 3:59pm
 
 <!-- entry-id: e369 -->
