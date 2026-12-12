@@ -116,3 +116,20 @@ test("a ref move that landed but lost its answer still counts as done", async ()
   });
   assert.equal(await client.commit("parent1", [{ path: "a.md", content: "a" }], "m"), "commit2");
 });
+
+test("commit deletes a file with a null-sha tree entry and no blob", async () => {
+  let blob = 0;
+  const { calls, client } = fake({
+    "GET /git/commits/parent1": () => ({ body: { tree: { sha: "tree1" } } }),
+    "POST /git/blobs": () => ({ status: 201, body: { sha: `blob${++blob}` } }),
+    "POST /git/trees": () => ({ status: 201, body: { sha: "tree2" } }),
+    "POST /git/commits": () => ({ status: 201, body: { sha: "commit2" } }),
+    "PATCH /git/refs/heads/main": () => ({ body: { object: { sha: "commit2" } } }),
+  });
+  await client.commit("parent1", [{ path: "a.md", content: "x" }, { path: "a/old.jpg", content: null }], "Delete");
+  assert.equal(calls.filter((c) => c.url.endsWith("/git/blobs")).length, 1);
+  assert.deepEqual(calls.find((c) => c.url.endsWith("/git/trees"))!.body.tree, [
+    { path: "a.md", mode: "100644", type: "blob", sha: "blob1" },
+    { path: "a/old.jpg", mode: "100644", type: "blob", sha: null },
+  ]);
+});

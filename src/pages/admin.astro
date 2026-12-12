@@ -40,6 +40,8 @@ const guestsJson = JSON.stringify(guests).replace(/</g, "\\u003c");
         <h1>New <em>entry</em></h1>
         {loggedIn && (
           <nav class="top">
+            <a class="out" href="/admin/entries">Edit entries</a>
+            <span aria-hidden="true">·</span>
             <a class="out" href="/admin/notes">Notes</a>
             <span aria-hidden="true">·</span>
             <form method="post" action="/api/admin/logout">

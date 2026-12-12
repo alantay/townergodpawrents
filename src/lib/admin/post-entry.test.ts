@@ -37,7 +37,7 @@ function fakeRepo(files: Record<string, string | Uint8Array>, failCommits = 0) {
     async commit(parent, files, message) {
       if (state.failCommits > 0) { state.failCommits--; throw new GitHubError(422, "not a fast forward"); }
       assert.equal(parent, state.head);
-      for (const f of files) state.files.set(f.path, f.content);
+      for (const f of files) if (f.content === null) state.files.delete(f.path); else state.files.set(f.path, f.content);
       state.commits.push({ files, message });
       state.head = `sha${state.commits.length + 1}`;
       return state.head;
