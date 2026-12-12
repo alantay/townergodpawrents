@@ -9,6 +9,7 @@ import voiceMd from "../../../docs/agents/voice.md?raw";
 import { parseDiary } from "../diary-file.ts";
 import { dateStr, type Stay } from "../guests.ts";
 import { isAuthed, loginApi } from "./auth.ts";
+import { entriesApi } from "./entries-api.ts";
 import { gitHub, type GitHub } from "./github.ts";
 import { openAI } from "./openai.ts";
 import { notesApi } from "./notes-api.ts";
@@ -73,6 +74,8 @@ export const authed = (request: Request) => isAuthed(request, secret());
 export const login = () => loginApi({ passphrase: getSecret("ADMIN_PASSPHRASE"), secret: secret(), store });
 export const polish = () => polishApi({ secret: secret(), guests: adminGuests, ai });
 export const post = () => postApi({ secret: secret(), guests: adminGuests, ai, gitHub: gh, store, upload });
+
+export const entries = () => entriesApi({ secret: secret(), guests: adminGuests, gitHub: gh, store });
 
 export const notes = () => notesApi({ secret: secret(), guests: adminGuests, notesStore });
 

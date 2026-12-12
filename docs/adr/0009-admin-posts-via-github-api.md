@@ -24,4 +24,4 @@ Videos upload straight from the browser to Vercel Blob. The server dispatches an
 
 Secrets (`ADMIN_PASSPHRASE`, `ADMIN_SECRET`, `GITHUB_TOKEN`, `OPENAI_API_KEY`) live only in Vercel. `BLOB_READ_WRITE_TOKEN` lives in both Vercel and the repo's Actions secrets. The GitHub token is fine-grained, this repo only, Contents read and write. The Action uses its own `GITHUB_TOKEN` with Contents write permission. Changing `ADMIN_SECRET` logs everyone out.
 
-Not handled yet: editing or deleting entries, new dogs or stays. Those still go through Claude Code.
+Editing words and deleting recent entries came later (ADR 0013). Not handled yet: changing an entry's time, label or media, new dogs or stays. Those still go through Claude Code.
