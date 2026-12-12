@@ -266,6 +266,62 @@ export function insertEntry(markdown: string, entry: NewEntry, stays: Stay[], gu
   return `${frontmatter}\n\n${content.trim()}\n`;
 }
 
+// ---- changing one entry (/admin/entries) ----
+
+const COMMENT_RE = /<!--[\s\S]*?-->/g;
+
+/** Where entry `id` sits: from its `### ` heading to the next heading. */
+export function findEntry(markdown: string, id: string): { start: number; end: number; raw: string } | undefined {
+  const heads = [...markdown.matchAll(HEADING_RE)];
+  for (let i = 0; i < heads.length; i++) {
+    if (heads[i][1] !== "###") continue;
+    const start = heads[i].index!;
+    const end = i + 1 < heads.length ? heads[i + 1].index! : markdown.length;
+    const raw = markdown.slice(start, end).trim();
+    if ([...raw.matchAll(ENTRY_ID_RE)].some((m) => m[1] === id)) return { start, end, raw };
+  }
+  return undefined;
+}
+
+function mustFind(markdown: string, id: string) {
+  const found = findEntry(markdown, id);
+  if (!found) throw new Error(`[diary] no entry "${id}"`);
+  return found;
+}
+
+function joinAround(before: string, middle: string, after: string): string {
+  const parts = [before.trimEnd(), middle, after.trim()].filter(Boolean);
+  return `${parts.join("\n\n")}\n`;
+}
+
+/** New words for an entry. Heading, comments (ID, with, label, credit) and
+ * media lines stay exactly as written; the words go between them. */
+export function replaceEntryText(markdown: string, id: string, text: string): string {
+  const { start, end, raw } = mustFind(markdown, id);
+  const heading = raw.split("\n", 1)[0];
+  const comments = raw.match(COMMENT_RE) ?? [];
+  const media = [...raw.matchAll(IMAGE_RE)].map((m) => m[0]);
+  const block = [heading, comments.join("\n"), text.trim(), ...media].filter(Boolean).join("\n\n");
+  return joinAround(markdown.slice(0, start), block, markdown.slice(end));
+}
+
+/** Takes entry `id` out, and its `## day` divider if nothing is left under
+ * it. Returns the media paths it carried, as written ("./luna/x.jpg"). */
+export function removeEntry(markdown: string, id: string): { markdown: string; media: string[] } {
+  const { start, end, raw } = mustFind(markdown, id);
+  const media = [...raw.matchAll(IMAGE_RE)].map((m) => m[2]);
+  let from = start;
+  let to = end;
+  const heads = [...markdown.matchAll(HEADING_RE)];
+  const prev = heads.filter((h) => h.index! < start).at(-1);
+  const next = heads.find((h) => h.index! >= end);
+  if (prev?.[1] === "##" && (!next || next[1] === "##")) {
+    from = prev.index!;
+    to = next ? next.index! : markdown.length;
+  }
+  return { markdown: joinAround(markdown.slice(0, from), "", markdown.slice(to)), media };
+}
+
 // ---- escaping ----
 
 /** Alt text goes inside ![...](...), so it can't carry brackets or comments. */
