@@ -11,7 +11,8 @@ export class GitHubError extends Error {
 
 export interface CommitFile {
   path: string;
-  content: string | Uint8Array;
+  /** null deletes the file. */
+  content: string | Uint8Array | null;
 }
 
 export interface GitHub {
@@ -85,11 +86,12 @@ export function gitHub(deps: { token: string; repo: string; branch: string; fetc
     async commit(parent, files, message) {
       const { tree } = await send<{ tree: { sha: string } }>("GET", `/git/commits/${parent}`);
       const blobs = await Promise.all(
-        files.map((file) => send<{ sha: string }>("POST", "/git/blobs", { content: base64(file.content), encoding: "base64" })),
+        files.map(({ content }) => content === null ? null
+          : send<{ sha: string }>("POST", "/git/blobs", { content: base64(content), encoding: "base64" })),
       );
       const newTree = await send<{ sha: string }>("POST", "/git/trees", {
         base_tree: tree.sha,
-        tree: files.map((file, i) => ({ path: file.path, mode: "100644", type: "blob", sha: blobs[i].sha })),
+        tree: files.map((file, i) => ({ path: file.path, mode: "100644", type: "blob", sha: blobs[i]?.sha ?? null })),
       });
       const commit = await send<{ sha: string }>("POST", "/git/commits", { message, tree: newTree.sha, parents: [parent] });
       try {

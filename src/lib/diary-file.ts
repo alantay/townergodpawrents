@@ -301,7 +301,9 @@ export function replaceEntryText(markdown: string, id: string, text: string): st
   const heading = raw.split("\n", 1)[0];
   const comments = raw.match(COMMENT_RE) ?? [];
   const media = [...raw.matchAll(IMAGE_RE)].map((m) => m[0]);
-  const block = [heading, comments.join("\n"), text.trim(), ...media].filter(Boolean).join("\n\n");
+  // No trimStart: sanitizeText's leading space is what defuses a typed "## ".
+  const words = text.trim() ? text.trimEnd() : "";
+  const block = [heading, comments.join("\n"), words, ...media].filter(Boolean).join("\n\n");
   return joinAround(markdown.slice(0, start), block, markdown.slice(end));
 }
 
