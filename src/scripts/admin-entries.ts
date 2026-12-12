@@ -86,9 +86,30 @@ function openEditor(slip: HTMLElement) {
         err.textContent = data.error ?? "Couldn't suggest words this time. Your words are still here.";
         return;
       }
-      const pick = el("button", { type: "button", className: "sugg", ariaLabel: `Use: ${data.polished}` }, data.polished);
-      pick.addEventListener("click", () => { area.value = data.polished; sugg.replaceChildren(); area.focus(); });
-      sugg.append(el("p", { className: "hint" }, "Tap to use it."), pick);
+      // Same cards as the posting page. Tapping one fills the box; it stays
+      // editable and nothing saves until Save.
+      const yours = area.value.trim();
+      const labelled = (kind: string, technique: unknown) => (typeof technique === "string" && technique ? `${kind} · ${technique}` : kind);
+      const options: [string, string][] = [
+        ["Yours", yours],
+        ["Polished", data.polished],
+        ...(data.twist ? [["Twist", data.twist] as [string, string]] : []),
+        ...(data.rewritten ? [[labelled("Rewritten", data.rewrittenTechnique), data.rewritten] as [string, string]] : []),
+        ...(data.wordplay ? [[labelled("Wordplay", data.wordplayTechnique), data.wordplay] as [string, string]] : []),
+      ];
+      const box = el("div", { className: "options" });
+      for (const [kind, text] of options) {
+        const card = el("button", { type: "button", className: "opt" });
+        card.setAttribute("aria-pressed", String(kind === "Yours"));
+        card.append(el("span", { className: "k" }, kind), el("span", { className: "t" }, text));
+        card.addEventListener("click", () => {
+          area.value = text;
+          for (const other of box.children) other.setAttribute("aria-pressed", String(other === card));
+        });
+        box.append(card);
+      }
+      sugg.append(el("p", { className: "lbl" }, "Pick one (you can still edit after)"), box);
+      if (data.note) sugg.append(el("p", { className: "hint" }, data.note));
     } catch {
       err.textContent = "No connection. Your words are still here.";
     } finally {

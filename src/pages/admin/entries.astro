@@ -106,7 +106,13 @@ const mediaNote = (e: RecentEntry) => {
     border: 0; border-bottom: 1.5px solid var(--color-ink); background: color-mix(in srgb, var(--color-tape) 22%, transparent); padding: 6px; border-radius: 3px 3px 0 0; }
   .slip textarea:focus { outline: none; }
   .slip .ask { margin: 0; font-weight: 600; }
-  .slip .sugg { display: block; width: 100%; text-align: left; background: color-mix(in srgb, var(--color-tape) 30%, transparent); border: 1px dashed var(--color-card-line); border-radius: 6px; padding: 10px; font: 20px/1.3 var(--font-caveat), cursive; color: var(--color-ink); cursor: pointer; }
+  /* Suggestion cards, same as the posting page. */
+  .slip .pen { display: grid; gap: 10px; }
+  .slip .options { display: grid; gap: 8px; margin-top: 6px; }
+  .slip .opt { text-align: left; background: var(--color-cream); border: 1.5px solid var(--color-card-line); border-radius: 18px; padding: 12px 14px; cursor: pointer; display: grid; gap: 4px; font: inherit; color: var(--color-ink); }
+  .slip .opt[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-lime-soft); }
+  .slip .opt .k { font: 600 11px/1.3 var(--font-archivo), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-label); }
+  .slip .opt .t { font-size: 15px; white-space: pre-line; }
   .slip .err { margin: 0; font-size: 13px; color: var(--color-biro); }
   .slip .err.ok { color: var(--color-moss); }
   .slip .err:empty { display: none; }
