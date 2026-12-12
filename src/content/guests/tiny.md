@@ -27,6 +27,15 @@ stays:
 
 ## 12 Dec
 
+### 11:34am
+
+<!-- entry-id: e373 -->
+<!-- no-time -->
+
+Tiny has reviewed our weekend plans. Napping was not approved.
+
+![Tiny resting her chin on the bed behind a yellow and blue ball](./tiny/tiny-weekend-plans-reviewed.jpg)
+
 ### 7:55am
 
 <!-- entry-id: e372 -->
