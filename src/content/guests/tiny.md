@@ -25,6 +25,18 @@ stays:
     checkOut: 2026-12-13
 ---
 
+## 12 Dec
+
+### 7:30am
+
+<!-- entry-id: e371 -->
+
+Tiny begging for food while Alan photographs the evidence instead of sharing.
+
+![Tiny standing in the living room, tongue out, ears pointing sideways](./tiny/tiny-evidence-photo.jpg)
+
+![Tiny resting her chin on the table, watching breakfast, while a phone in the foreground shows her photo](./tiny/tiny-begging-breakfast.jpg)
+
 ## 11 Dec
 
 ### 7:48pm
