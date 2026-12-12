@@ -1,4 +1,4 @@
-// The words we send OpenAI. Polish rules come from docs/agents/add-entry.md
+// The words we send AI providers. Polish rules come from docs/agents/add-entry.md
 // section 2 and the voice from docs/agents/voice.md, so they live in one place.
 import type { AiContext, Photo } from "./types.ts";
 
