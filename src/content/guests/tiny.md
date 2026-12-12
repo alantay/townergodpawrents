@@ -27,6 +27,14 @@ stays:
 
 ## 12 Dec
 
+### 6:10pm
+
+<!-- entry-id: e375 -->
+
+Had a blast today! Forgot she bit her tongue and lost blood this morning, and now she's retired for the night.
+
+![A black-and-white dog in a yellow harness sits on grass with a pink ball between her front paws.](./tiny/tiny-blast-today-forgot.jpg)
+
 ### 1:05pm
 
 <!-- entry-id: e374 -->
