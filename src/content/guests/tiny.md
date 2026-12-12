@@ -27,6 +27,15 @@ stays:
 
 ## 12 Dec
 
+### 1:05pm
+
+<!-- entry-id: e374 -->
+<!-- no-time -->
+
+Our neighbour's kid Shalom throwing the ball for Tiny.
+
+![Shalom throwing a ball for Tiny](./tiny/tiny-shalom-throwing-ball.mp4)
+
 ### 11:34am
 
 <!-- entry-id: e373 -->
