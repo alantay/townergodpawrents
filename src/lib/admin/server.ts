@@ -11,6 +11,8 @@ import { dateStr, type Stay } from "../guests.ts";
 import { isAuthed, loginApi } from "./auth.ts";
 import { gitHub, type GitHub } from "./github.ts";
 import { openAI } from "./openai.ts";
+import { gemini } from "./gemini.ts";
+import { rotateAi } from "./rotate-ai.ts";
 import { notesApi } from "./notes-api.ts";
 import { redisNotesStore, type Note } from "./notes-store.ts";
 import { polishApi } from "./polish-api.ts";
@@ -55,9 +57,13 @@ function gh(): GitHub {
 }
 
 function ai(): Ai {
-  const key = getSecret("OPENAI_API_KEY");
-  if (!key) throw new Error("[admin] OPENAI_API_KEY isn't set");
-  return openAI({ key, model: getSecret("OPENAI_MODEL"), voice: voiceMd, rules: polishRules(addEntryMd) });
+  const openaiKey = getSecret("OPENAI_API_KEY");
+  const geminiKey = getSecret("GEMINI_API_KEY");
+  const shared = { voice: voiceMd, rules: polishRules(addEntryMd) };
+  const providers: Ai[] = [];
+  if (openaiKey) providers.push(openAI({ ...shared, key: openaiKey, model: getSecret("OPENAI_MODEL") }));
+  if (geminiKey) providers.push(gemini({ ...shared, key: geminiKey, model: getSecret("GEMINI_MODEL") }));
+  return rotateAi(providers);
 }
 
 function upload() {

@@ -32,5 +32,7 @@ Reactions currently stay in each visitor's browser; see [docs/agents/reactions.m
 
 ## Handy
 
+Admin AI uses `OPENAI_API_KEY` and/or `GEMINI_API_KEY` on the server. With both configured, each polish or photo-description request randomly picks a provider (roughly a 50/50 split) and tries the other once on failure. With one key, it uses that provider alone. Optional `OPENAI_MODEL` and `GEMINI_MODEL` override the defaults in `src/lib/admin/openai.ts` and `src/lib/admin/gemini.ts`. For local testing, put secrets in the ignored `.env.local`; production secrets belong in Vercel. Gemini requests include the voice guide, diary rules, draft, recent entries and any attached photos.
+
 - `npm run dev`: local site at localhost:4321
 - `/?date=2026-09-20`: preview the homepage as if it were another day
