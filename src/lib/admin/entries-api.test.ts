@@ -73,9 +73,21 @@ test("list gives the newest entries across guests, by ID", async () => {
   assert.deepEqual(list.map((e) => e.id), ["e101", "e098", "e097", "e096"]);
   assert.deepEqual({ ...list[1], version: "" }, {
     guest: "luna", name: "Luna", id: "e098", iso: "2026-10-16", time: "9:45pm", text: "Supervising from the doorway.",
-    media: [{ src: "./luna/luna-door.jpg", kind: "photo" }, { src: "./luna/luna-zoom.mp4", kind: "video" }], version: "",
+    media: [{ src: "./luna/luna-door.jpg", kind: "photo" }, { src: "./luna/luna-zoom.mp4", kind: "video" }], with: [], version: "",
   });
   assert.match(list[1].version, /^[0-9a-f]+$/);
+});
+
+test("list carries the other dogs a shared entry is with", async () => {
+  const { api } = setup({ lunaMd: LUNA.replace("<!-- entry-id: e098 -->", "<!-- entry-id: e098 -->\n<!-- with: guapo -->") });
+  assert.deepEqual((await api.list()).find((e) => e.id === "e098")!.with, ["guapo"]);
+});
+
+test("one diary that won't parse doesn't hide the rest", async () => {
+  // A stay pushed before the deploy that knows about it.
+  const repo = fakeRepo({ [`${DIR}/luna.md`]: LUNA, [`${DIR}/guapo.md`]: GUAPO.replace("## 15 Oct", "## 30 Oct") });
+  const api = entriesApi({ secret: SECRET, now: () => NOW, guests: async () => GUESTS, gitHub: () => repo.gh, store: () => memoryStore() });
+  assert.deepEqual((await api.list()).map((e) => e.id), ["e098", "e097", "e096"]);
 });
 
 test("list stops at 10", async () => {
@@ -184,6 +196,16 @@ test("unknown guest or action is refused", async () => {
   const { api } = setup();
   assert.equal((await api.post(req({ action: "edit", guest: "nobody", id: "e098", version: "x", text: "Hi" }))).status, 400);
   assert.equal((await api.post(req({ action: "shred", guest: "luna", id: "e098", version: "x" }))).status, 400);
+});
+
+test("delete only removes media files that exist, each once", async () => {
+  const md = LUNA.replace("![Luna](./luna/luna-door.jpg)\n\n![Luna clip]", "![Solo](./luna/solo.jpg)\n\n![Gone](./luna/missing.jpg)\n\n![Solo again](./luna/solo.jpg)\n\n![Luna clip]");
+  const repo = fakeRepo({ [`${DIR}/luna.md`]: md, [`${DIR}/luna/solo.jpg`]: "jpg", [`${DIR}/luna/luna-zoom.mp4`]: "mp4" });
+  const api = entriesApi({ secret: SECRET, now: () => NOW, guests: async () => GUESTS, gitHub: () => repo.gh, store: () => memoryStore() });
+  const res = await api.post(req({ action: "delete", guest: "luna", id: "e098", version: await versionOf(api, "e098") }));
+  assert.equal(res.status, 200);
+  const deleted = repo.state.commits[0].files.filter((f) => f.content === null).map((f) => f.path).sort();
+  assert.deepEqual(deleted, [`${DIR}/luna/luna-zoom.mp4`, `${DIR}/luna/solo.jpg`]);
 });
 
 test("delete keeps a clip a page imports, or one used as a portrait", async () => {

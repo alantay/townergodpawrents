@@ -67,7 +67,7 @@ const mediaNote = (e: RecentEntry) => {
       {loggedIn && !down && list.length === 0 && <p class="hint">No entries yet.</p>}
 
       {loggedIn && list.map((e) => (
-        <article class="slip entry" data-guest={e.guest} data-id={e.id} data-version={e.version} data-name={e.name} data-when={e.label ?? e.time} data-media={e.media.length}>
+        <article class="slip entry" data-guest={e.guest} data-id={e.id} data-version={e.version} data-name={e.name} data-when={e.label ?? e.time} data-with={e.with.join(",")}>
           <span class="tape" aria-hidden="true"></span>
           <p class="meta"><strong>{e.name}</strong> <span>{when(e)}</span></p>
           <p class="words">{e.text}</p>

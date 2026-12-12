@@ -2,11 +2,22 @@
 // in through textContent and input values, never innerHTML.
 export {};
 
+const SAVE_TIMEOUT_MS = 45_000;
+const POLISH_TIMEOUT_MS = 30_000;
+const SLOW = "That took too long. Nothing changed. Try again.";
+
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, string | number> = {}, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   Object.assign(node, props);
   if (text != null) node.textContent = text;
   return node;
+}
+
+/** A 401 means the login ran out: say so, with a way back in. */
+function loggedOut(res: Response, err: HTMLElement): boolean {
+  if (res.status !== 401) return false;
+  err.replaceChildren("Logged out. ", el("a", { href: "/admin?expired=1" }, "Log in again"));
+  return true;
 }
 
 async function send(slip: HTMLElement, body: Record<string, unknown>): Promise<boolean> {
@@ -20,15 +31,17 @@ async function send(slip: HTMLElement, body: Record<string, unknown>): Promise<b
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ guest: slip.dataset.guest, id: slip.dataset.id, version: slip.dataset.version, ...body }),
+      signal: AbortSignal.timeout(SAVE_TIMEOUT_MS),
     });
+    if (loggedOut(res, err)) return false;
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       err.textContent = data.error ?? "Couldn't save it. Nothing changed. Try again.";
       return false;
     }
     return true;
-  } catch {
-    err.textContent = "No connection. Nothing changed. Try again.";
+  } catch (error) {
+    err.textContent = error instanceof DOMException && error.name === "TimeoutError" ? SLOW : "No connection. Nothing changed. Try again.";
     return false;
   } finally {
     slip.removeAttribute("aria-busy");
@@ -43,6 +56,7 @@ function done(slip: HTMLElement, message: string) {
 
 function reset(slip: HTMLElement, panel: HTMLElement) {
   panel.remove();
+  slip.querySelector<HTMLElement>(".err")!.textContent = "";
   slip.querySelector<HTMLElement>(".words")!.hidden = false;
   slip.querySelector<HTMLElement>(".acts")!.hidden = false;
 }
@@ -64,8 +78,11 @@ function openEditor(slip: HTMLElement) {
   acts.before(panel);
   area.focus();
 
-  cancel.addEventListener("click", () => reset(slip, panel));
+  // Bumped by Cancel and Save, so a polish reply that lands after either is dropped.
+  let round = 0;
+  cancel.addEventListener("click", () => { round++; reset(slip, panel); });
   save.addEventListener("click", async () => {
+    round++;
     const text = area.value.trim();
     if (await send(slip, { action: "edit", text })) done(slip, "Saved. Live in a minute or two.");
   });
@@ -73,22 +90,29 @@ function openEditor(slip: HTMLElement) {
     const err = slip.querySelector<HTMLElement>(".err")!;
     err.textContent = "";
     sugg.replaceChildren();
-    polish.disabled = true;
+    const mine = ++round;
+    const yours = area.value.trim();
+    // Hold the words still while polishing; Cancel stays free.
+    for (const b of [polish, save]) b.disabled = true;
+    area.readOnly = true;
     polish.textContent = "Polishing…";
     try {
       const res = await fetch("/api/admin/polish", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ guest: slip.dataset.guest, text: area.value.trim() }),
+        body: JSON.stringify({ guest: slip.dataset.guest, with: (slip.dataset.with ?? "").split(",").filter(Boolean), text: yours }),
+        signal: AbortSignal.timeout(POLISH_TIMEOUT_MS),
       });
+      if (mine !== round) return;
+      if (loggedOut(res, err)) return;
       const data = await res.json().catch(() => ({}));
+      if (mine !== round) return;
       if (!res.ok || !data.polished) {
         err.textContent = data.error ?? "Couldn't suggest words this time. Your words are still here.";
         return;
       }
       // Same cards as the posting page. Tapping one fills the box; it stays
       // editable and nothing saves until Save.
-      const yours = area.value.trim();
       const labelled = (kind: string, technique: unknown) => (typeof technique === "string" && technique ? `${kind} · ${technique}` : kind);
       const options: [string, string][] = [
         ["Yours", yours],
@@ -110,11 +134,17 @@ function openEditor(slip: HTMLElement) {
       }
       sugg.append(el("p", { className: "lbl" }, "Pick one (you can still edit after)"), box);
       if (data.note) sugg.append(el("p", { className: "hint" }, data.note));
-    } catch {
-      err.textContent = "No connection. Your words are still here.";
+    } catch (error) {
+      if (mine !== round) return;
+      err.textContent = error instanceof DOMException && error.name === "TimeoutError"
+        ? "That took too long. Your words are still here."
+        : "No connection. Your words are still here.";
     } finally {
-      polish.disabled = false;
-      polish.textContent = "Polish";
+      if (mine === round) {
+        for (const b of [polish, save]) b.disabled = false;
+        area.readOnly = false;
+        polish.textContent = "Polish";
+      }
     }
   });
 }

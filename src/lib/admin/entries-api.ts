@@ -36,6 +36,8 @@ export interface RecentEntry {
   label?: string;
   text: string;
   media: { src: string; kind: MediaKind }[];
+  /** Other guests this moment is shared with, for polish. */
+  with: string[];
   /** Changes whenever the entry's markdown does, so a stale save is caught. */
   version: string;
 }
@@ -76,12 +78,22 @@ export function entriesApi(deps: {
       for (const guest of await deps.guests()) {
         const markdown = markdowns[guest.id];
         if (!markdown) continue;
-        for (const day of parseDiary(splitFrontmatter(markdown).body, guest.stays, guest.id)) {
+        // Stays come from the last deploy, the diary from now: a stay pushed
+        // since can't be read until the redeploy. Skip that dog, not the page.
+        let days;
+        try {
+          days = parseDiary(splitFrontmatter(markdown).body, guest.stays, guest.id);
+        } catch (error) {
+          console.error("[admin] skipped a diary that didn't parse", guest.id, error);
+          continue;
+        }
+        for (const day of days) {
           for (const e of day.entries) {
             all.push({
               guest: guest.id, name: guest.name, id: e.id, iso: day.iso, time: e.time,
               ...(e.label && { label: e.label }), text: e.text,
               media: e.media.map(({ src, kind }) => ({ src, kind })),
+              with: e.with,
               version: hash(findEntry(markdown, e.id)!.raw),
             });
           }
@@ -124,13 +136,15 @@ export function entriesApi(deps: {
         // so a near miss keeps the file rather than breaking the build.
         const after = [...Object.values({ ...(await readAll(gh, head)), [guest!.id]: removed.markdown }), deps.codeText?.() ?? ""];
         const stillUsed = (src: string) => after.some((text) => text.includes(src.split("/").pop()!));
-        const gone = removed.media.filter((src) => !stillUsed(src)).map(mediaPath);
-        const folder = `${GUESTS_DIR}/${guest!.id}`;
-        const present = new Set((await gh.listDir(folder, head)).map((name) => `${folder}/${name}`));
-        const sidecars = gone.flatMap((p) => p.endsWith(".mp4") ? CLIP_SIDECARS.map((ext) => p + ext) : []).filter((p) => present.has(p));
+        // Only files that exist, each once: deleting a missing path fails the commit.
+        const candidates = [...new Set(removed.media.filter((src) => !stillUsed(src)).map(mediaPath))];
+        const withSidecars = candidates.flatMap((p) => [p, ...(p.endsWith(".mp4") ? CLIP_SIDECARS.map((ext) => p + ext) : [])]);
+        const folders = [...new Set(withSidecars.map((p) => p.slice(0, p.lastIndexOf("/"))))];
+        const present = new Set((await Promise.all(folders.map(async (f) => (await gh.listDir(f, head)).map((name) => `${f}/${name}`)))).flat());
+        const gone = withSidecars.filter((p) => present.has(p));
         await gh.commit(
           head,
-          [{ path, content: removed.markdown }, ...[...gone, ...sidecars].map((p) => ({ path: p, content: null }))],
+          [{ path, content: removed.markdown }, ...gone.map((p) => ({ path: p, content: null }))],
           `Delete ${guest!.name} ${id} entry (via admin)`,
         );
       }
