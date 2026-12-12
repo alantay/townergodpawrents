@@ -27,6 +27,14 @@ stays:
 
 ## 12 Dec
 
+### 7:55am
+
+<!-- entry-id: e372 -->
+
+Pre-carpark activity, which kept her occupied for a good 7 minutes.
+
+![Tiny, 12 Dec 7:55am](./tiny/tiny-pre-carpark-activity.mp4)
+
 ### 7:30am
 
 <!-- entry-id: e371 -->
