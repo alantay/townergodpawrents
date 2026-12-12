@@ -14,6 +14,10 @@ New entry IDs are the highest ID plus one (`nextId`). Delete the newest entry an
 
 ## Consequences
 
+A visitor's own stickers are remembered in their browser by guest and ID (ADR 0005), so a visitor who reacted to a deleted entry may see their sticker on the entry that reuses its ID. The count is still right, and taking it back never goes below zero.
+
+A photo or clip is only deleted if nothing else names its file: no other entry, no frontmatter (cut-outs), and no page or component in the site's code. When in doubt it stays.
+
 If Redis is down when an entry is deleted, the entry is still deleted and the failure is logged; the next entry with that ID may start with stale reactions. Clear them with the private command from ADR 0005.
 
 The list is read from GitHub when the page loads, not from the build, so it includes entries posted since the last deploy. A save is refused if the entry has changed since the list loaded.

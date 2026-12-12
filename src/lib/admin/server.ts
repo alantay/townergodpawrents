@@ -75,7 +75,10 @@ export const login = () => loginApi({ passphrase: getSecret("ADMIN_PASSPHRASE"),
 export const polish = () => polishApi({ secret: secret(), guests: adminGuests, ai });
 export const post = () => postApi({ secret: secret(), guests: adminGuests, ai, gitHub: gh, store, upload });
 
-export const entries = () => entriesApi({ secret: secret(), guests: adminGuests, gitHub: gh, store });
+// Pages and components that might import a guest's photo directly.
+const siteCode = Object.values(import.meta.glob(["/src/**/*.{astro,ts,tsx,css,json}", "!/src/content/**", "!/src/**/*.test.ts"], { query: "?raw", import: "default", eager: true }) as Record<string, string>).join("\n");
+
+export const entries = () => entriesApi({ secret: secret(), guests: adminGuests, gitHub: gh, store, codeText: () => siteCode });
 
 export const notes = () => notesApi({ secret: secret(), guests: adminGuests, notesStore });
 

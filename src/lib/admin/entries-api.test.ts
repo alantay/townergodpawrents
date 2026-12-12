@@ -44,13 +44,13 @@ function fakeRepo(files: Record<string, string>, failCommits = 0) {
   return { state, gh };
 }
 
-function setup(opts: { failCommits?: number; store?: KeyStore } = {}) {
+function setup(opts: { failCommits?: number; store?: KeyStore; codeText?: string; lunaMd?: string } = {}) {
   const repo = fakeRepo({
-    [`${DIR}/luna.md`]: LUNA, [`${DIR}/guapo.md`]: GUAPO,
+    [`${DIR}/luna.md`]: opts.lunaMd ?? LUNA, [`${DIR}/guapo.md`]: GUAPO,
     [`${DIR}/luna/luna-door.jpg`]: "jpg", [`${DIR}/luna/luna-zoom.mp4`]: "mp4", [`${DIR}/luna/luna-zoom.mp4.json`]: "{}",
   }, opts.failCommits);
   const store = opts.store ?? memoryStore();
-  const api = entriesApi({ secret: SECRET, now: () => NOW, guests: async () => GUESTS, gitHub: () => repo.gh, store: () => store });
+  const api = entriesApi({ secret: SECRET, now: () => NOW, guests: async () => GUESTS, gitHub: () => repo.gh, store: () => store, codeText: () => opts.codeText ?? "" });
   return { api, repo, store };
 }
 
@@ -184,4 +184,15 @@ test("unknown guest or action is refused", async () => {
   const { api } = setup();
   assert.equal((await api.post(req({ action: "edit", guest: "nobody", id: "e098", version: "x", text: "Hi" }))).status, 400);
   assert.equal((await api.post(req({ action: "shred", guest: "luna", id: "e098", version: "x" }))).status, 400);
+});
+
+test("delete keeps a clip a page imports, or one used as a portrait", async () => {
+  for (const opts of [
+    { codeText: 'import x from "../content/guests/luna/luna-zoom.mp4";' },
+    { lunaMd: LUNA.replace("name: Luna", "name: Luna\nphoto: ./luna/luna-zoom.mp4") },
+  ]) {
+    const { api, repo } = setup(opts);
+    assert.equal((await api.post(req({ action: "delete", guest: "luna", id: "e098", version: await versionOf(api, "e098") }))).status, 200);
+    assert.deepEqual(repo.state.commits[0].files.filter((f) => f.content === null), []);
+  }
 });

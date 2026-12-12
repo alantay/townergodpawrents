@@ -55,6 +55,9 @@ export function entriesApi(deps: {
   guests: () => Promise<GuestInfo[]>;
   gitHub: () => GitHub;
   store: () => KeyStore;
+  /** The site's own source (pages, components), to spot media it imports.
+   * Taken at build time: code only changes with a deploy. */
+  codeText?: () => string;
   now?: () => number;
 }) {
   async function readAll(gh: GitHub, head: string): Promise<Record<string, string>> {
@@ -116,9 +119,11 @@ export function entriesApi(deps: {
           return;
         }
 
-        // Keep a file another entry still shows.
-        const after = { ...(await readAll(gh, head)), [guest!.id]: removed.markdown };
-        const stillUsed = (src: string) => Object.values(after).some((md) => md.includes(`(${src}`));
+        // Keep a file anything else still shows: another entry, a portrait in
+        // frontmatter, or a page that imports it. Matched by file name alone,
+        // so a near miss keeps the file rather than breaking the build.
+        const after = [...Object.values({ ...(await readAll(gh, head)), [guest!.id]: removed.markdown }), deps.codeText?.() ?? ""];
+        const stillUsed = (src: string) => after.some((text) => text.includes(src.split("/").pop()!));
         const gone = removed.media.filter((src) => !stillUsed(src)).map(mediaPath);
         const folder = `${GUESTS_DIR}/${guest!.id}`;
         const present = new Set((await gh.listDir(folder, head)).map((name) => `${folder}/${name}`));
