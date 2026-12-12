@@ -27,6 +27,17 @@ stays:
 
 ## 12 Dec
 
+### 9:16pm
+
+<!-- entry-id: e376 -->
+<!-- no-time -->
+
+Weiwen's desk, now with cable management by Tiny.
+
+![Tiny asleep on her back under a table, back legs propped on the frame and a power strip](./tiny/tiny-cable-management-legs-up.jpg)
+
+![Tiny sprawled on her side under the table, snout against a table leg](./tiny/tiny-cable-management-snout.jpg)
+
 ### 6:10pm
 
 <!-- entry-id: e375 -->
