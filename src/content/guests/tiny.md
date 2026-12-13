@@ -27,6 +27,14 @@ stays:
 
 ## 13 Dec
 
+### 7pm
+
+<!-- entry-id: e380 -->
+
+Guess what Tiny is looking at? Foooood!!
+
+![Tiny looking up with her mouth open and teeth showing.](./tiny/tiny-guess-what-looking.jpg)
+
 ### 11:35am
 
 <!-- entry-id: e379 -->
