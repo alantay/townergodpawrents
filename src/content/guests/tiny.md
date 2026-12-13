@@ -27,6 +27,14 @@ stays:
 
 ## 13 Dec
 
+### 8:48am
+
+<!-- entry-id: e378 -->
+
+It is the hoomans’ turn to tease Tiny with egg mayo.
+
+![Tiny, 13 Dec 8:48am](./tiny/tiny-hoomans-turn-tease.mp4)
+
 ### 7:20am
 
 <!-- entry-id: e377 -->
