@@ -35,6 +35,8 @@ Tiny is learning the bitter pill of 先苦后甜, with hoomans making her work i
 
 ![Tiny lying on the wooden floor, biting into a dark piece of clothing.](./tiny/tiny-learning-bitter-pill.jpg)
 
+![Tiny, 13 Dec 11:35am](./tiny/tiny-bitter-pill-work.mp4)
+
 ### 8:48am
 
 <!-- entry-id: e378 -->
