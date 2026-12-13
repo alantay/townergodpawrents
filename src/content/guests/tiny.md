@@ -25,6 +25,16 @@ stays:
     checkOut: 2026-12-13
 ---
 
+## 13 Dec
+
+### 7:20am
+
+<!-- entry-id: e377 -->
+
+Conducting obedience classes for the weak hoomans.
+
+![Tiny, 13 Dec 7:20am](./tiny/tiny-conducting-obedience-classes.mp4)
+
 ## 12 Dec
 
 ### 9:16pm
