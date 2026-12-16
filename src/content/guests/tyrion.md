@@ -33,6 +33,15 @@ to show his displeasure. -->
 
 ## 16 Dec
 
+### 10:09am
+
+<!-- entry-id: e217 -->
+<!-- no-time -->
+
+Tyrion brought the ball to Alan.
+
+![Tyrion rests his chin on Alan’s leg beside a bright yellow ball.](./tyrion/tyrion-brought-the-ball.mp4)
+
 ### 9:04am
 
 <!-- entry-id: e216 -->
