@@ -31,6 +31,17 @@ chase him. Plays with the ball but never brings it back to us. Thinks he is a
 big dog too. Named after Tyrion Lannister from Game of Thrones. Barks a lot
 to show his displeasure. -->
 
+## 16 Dec
+
+### 9:04am
+
+<!-- entry-id: e216 -->
+<!-- no-time -->
+
+Tyrion is just sitting quietly beside Alan as he works. Such a good boy.
+
+![Tyrion sitting beside Alan's chair while Alan scratches his head](./tyrion/tyrion-quietly-beside-alan.jpg)
+
 ## 11 Nov
 
 ### 11:24am
