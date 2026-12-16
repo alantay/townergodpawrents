@@ -33,6 +33,15 @@ to show his displeasure. -->
 
 ## 16 Dec
 
+### 11:52pm
+
+<!-- entry-id: e218 -->
+<!-- no-time -->
+
+Tyrion fell asleep with the tip of his tongue sticking out. Too cute.
+
+![Tyrion lying on his side with his tongue peeking out as he sleeps](./tyrion/tyrion-little-tongue-sleep.jpg)
+
 ### 10:09am
 
 <!-- entry-id: e217 -->
