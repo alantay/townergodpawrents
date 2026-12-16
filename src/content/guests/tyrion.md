@@ -34,6 +34,15 @@ to show his displeasure. -->
 
 ## 16 Dec
 
+### 7:18pm
+
+<!-- entry-id: e220 -->
+<!-- no-time -->
+
+Tyrion treats Weiwen's stinky socks like fine wine.
+
+![Tyrion looking up and walking around the living room](./tyrion/tyrion-stinky-socks.mp4)
+
 ### 2:57pm
 
 <!-- entry-id: e219 -->
