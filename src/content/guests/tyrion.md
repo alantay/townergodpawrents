@@ -1,7 +1,7 @@
 ---
 name: Tyrion
 breed: Corgi
-photo: ./tyrion/tyrion-headshot-v2.png
+photo: ./tyrion/tyrion-collage-no-outline-v1.png
 sharedPhoto: ./tyrion/tyrion-seated-v5.png
 bgColor: "#A34A2E"
 showLive: true
