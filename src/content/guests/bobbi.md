@@ -14,6 +14,8 @@ sounds: ["Baaaa"]
 stays:
   - checkIn: 2026-10-08
     checkOut: 2026-10-12
+  - checkIn: 2026-12-18
+    checkOut: 2026-12-18
 ---
 
 ## 12 Oct
