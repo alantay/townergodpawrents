@@ -34,6 +34,15 @@ to show his displeasure. -->
 
 ## 16 Dec
 
+### 2:57pm
+
+<!-- entry-id: e219 -->
+<!-- no-time -->
+
+Dropped Tyrion off at his girlfriend Ebi’s place. They skipped the small talk.
+
+![Tyrion and Ebi greeting and playing at Ebi’s place](./tyrion/tyrion-ebi-visit.mp4)
+
 ### 11:52pm
 
 <!-- entry-id: e218 -->
