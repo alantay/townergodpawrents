@@ -34,6 +34,7 @@ export function atHome(sex?: "male" | "female"): string {
  * the defaults ("Vacuum on overtime", "Two dogs on the sofa. ...").
  */
 export const GROUP_HERO: Record<string, { badge?: string; tagline?: string }> = {
+  "bobbi+ebi": { badge: "Opposite ends of the bowl", tagline: "Bobbi takes an hour to eat. Ebi would like an hour of eating." },
   "bobbi+guapo": { badge: "The fox and the sheep", tagline: "social experiment: the school bully and the timid prefect" },
   "guapo+luna": { tagline: "the aloof, dashing bad boy and the submissive fair maiden" },
   "guapo+tiny": { badge: "Work-life balance", tagline: "one clocks out early, the other never clocks out" },
