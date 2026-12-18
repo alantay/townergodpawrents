@@ -18,6 +18,16 @@ stays:
     checkOut: 2026-12-18
 ---
 
+## 18 Dec
+
+### 9:40am
+
+<!-- entry-id: e381 -->
+
+Poor girl, missing her daddy.
+
+![A fluffy white dog lies on the floor facing a dark front door, hind legs stretched out to either side.](./bobbi/bobbi-poor-girl-missing.jpg)
+
 ## 12 Oct
 
 ### 7:55am
