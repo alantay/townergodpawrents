@@ -28,6 +28,16 @@ stays:
 
 ## 18 Dec
 
+### 9:48pm
+
+<!-- entry-id: e387 -->
+<!-- with: bobbi -->
+<!-- no-time -->
+
+Excuse me, Bobbi, your tail is getting in my face. Stop getting so excited for nothing.
+
+![Ebi, 18 Dec](./ebi/ebi-excuse-bobbi-your.mp4)
+
 ### 3:28pm
 
 <!-- entry-id: e383 -->
