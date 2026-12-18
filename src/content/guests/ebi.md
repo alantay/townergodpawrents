@@ -28,6 +28,16 @@ stays:
 
 ## 18 Dec
 
+### 3:28pm
+
+<!-- entry-id: e383 -->
+<!-- with: bobbi -->
+<!-- no-time -->
+
+Oh, time for some pleasantries. Should I be fierce? But that looks like a lamb chop, not a threat.
+
+![Ebi, 18 Dec](./ebi/ebi-oh-time-some.mp4)
+
 ### 3:20pm
 
 <!-- entry-id: e382 -->
