@@ -2,6 +2,7 @@
 name: Ebi
 breed: Pomsky
 photo: ./ebi/ebi-collage.png
+headshot: ./ebi/ebi-headshot.png
 bgColor: "#A34A2E"
 showLive: true
 badge: Attention seeker
