@@ -21,6 +21,17 @@ stays:
 
 ## 18 Dec
 
+### 6:30pm
+
+<!-- entry-id: e385 -->
+<!-- with: ebi -->
+
+The girls put on their modelling hats before meal.
+
+![A cream-coloured poodle mix lying on a wooden floor wearing a red Santa hat](./bobbi/bobbi-girls-put-their.jpg)
+
+![A fluffy brown and white dog with blue eyes lying on a brown dog bed wearing a red Santa hat](./bobbi/bobbi-girls-put-their-2.jpg)
+
 ### 5:45pm
 
 <!-- entry-id: e384 -->
