@@ -21,6 +21,16 @@ stays:
 
 ## 18 Dec
 
+### 7:49pm
+
+<!-- entry-id: e386 -->
+<!-- with: ebi -->
+<!-- no-time -->
+
+Ebi finished her meal in seconds, then begged for a second serving.
+
+![Bobbi, 18 Dec](./bobbi/bobbi-ebi-finished-meal.mp4)
+
 ### 6:30pm
 
 <!-- entry-id: e385 -->
