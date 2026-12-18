@@ -26,6 +26,16 @@ stays:
     checkOut: 2026-12-19
 ---
 
+## 18 Dec
+
+### 3:20pm
+
+<!-- entry-id: e382 -->
+
+First order of business: ransack bag, then open the bin, operating with the speed of a professional burglar.
+
+![Ebi, 18 Dec 3:20pm](./ebi/ebi-first-order-business.mp4)
+
 ## 14 Nov
 
 ### 4:21pm
