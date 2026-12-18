@@ -21,6 +21,15 @@ stays:
 
 ## 18 Dec
 
+### 5:45pm
+
+<!-- entry-id: e384 -->
+<!-- with: ebi -->
+
+The car park session was over almost as soon as it began. Ebi played two rounds of ball, then refused to bring it back. Bobbi just wanted to go home.
+
+![Bobbi, 18 Dec 5:45pm](./bobbi/bobbi-car-park-session.mp4)
+
 ### 9:40am
 
 <!-- entry-id: e381 -->
