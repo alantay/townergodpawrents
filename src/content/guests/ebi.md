@@ -28,6 +28,13 @@ stays:
 
 ## 19 Dec
 
+### 2:28pm
+
+<!-- entry-id: e391 -->
+<!-- no-time -->
+
+And so Ebi departs with Lord Tyrion, her beloved, for his birthday feast. A humble plea: leave some food for the other doggos.
+
 ### 12:56pm
 
 <!-- entry-id: e390 -->
