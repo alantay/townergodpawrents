@@ -28,6 +28,15 @@ stays:
 
 ## 19 Dec
 
+### 12:56pm
+
+<!-- entry-id: e390 -->
+<!-- no-time -->
+
+Ebi has set up camp under Alan's desk while he works. That kind of loyalty doesn't come free. He must have been bribing her with lots of treats today.
+
+![Ebi curled up under Alan's desk beside a tub of whey protein, looking up at the camera](./ebi/ebi-under-desk-bribe.jpg)
+
 ### 8:34am
 
 <!-- entry-id: e389 -->
