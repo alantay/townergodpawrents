@@ -26,6 +26,16 @@ stays:
     checkOut: 2026-12-19
 ---
 
+## 19 Dec
+
+### 8:30am
+
+<!-- entry-id: e388 -->
+
+Ebi found gold, which she later abandoned upon seeing her boyfriend.
+
+![Ebi, 19 Dec 8:30am](./ebi/ebi-found-gold-which.mp4)
+
 ## 18 Dec
 
 ### 9:48pm
