@@ -28,6 +28,14 @@ stays:
 
 ## 19 Dec
 
+### 8:34am
+
+<!-- entry-id: e389 -->
+
+Yep, the ball bounced its way down again…
+
+![A fluffy tan dog stands beside a metal railing, looking through it toward a parking area.](./ebi/ebi-yep-ball-bounced.jpg)
+
 ### 8:30am
 
 <!-- entry-id: e388 -->
