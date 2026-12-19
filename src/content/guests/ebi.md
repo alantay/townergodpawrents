@@ -37,6 +37,8 @@ Ebi has set up camp under Alan's desk while he works. That kind of loyalty doesn
 
 ![Ebi curled up under Alan's desk beside a tub of whey protein, looking up at the camera](./ebi/ebi-under-desk-bribe.jpg)
 
+![Ebi asleep under Alan's desk, chin on the floor by his chair](./ebi/ebi-under-desk-nap.jpg)
+
 ### 8:34am
 
 <!-- entry-id: e389 -->
