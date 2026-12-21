@@ -402,13 +402,15 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         return fmtDay(s.checkIn) + " – " + fmtDay(s.checkOut);
       }
       // "Day 6 of 11", so an owner mid-stay knows where they are in it.
-      // A one-night stay has nothing to count.
+      // The final day says "Last day". Stays of two days or fewer show
+      // nothing: the dates already say it all.
       function stayDay(s, todayISO) {
-        if (!s || s.checkIn === s.checkOut) return "";
+        if (!s) return "";
         var dayMs = 86400000;
         var n = Math.round((Date.parse(todayISO) - Date.parse(s.checkIn)) / dayMs) + 1;
         var total = Math.round((Date.parse(s.checkOut) - Date.parse(s.checkIn)) / dayMs) + 1;
-        return "Day " + n + " of " + total;
+        if (total <= 2) return "";
+        return n === total ? "Last day" : "Day " + n + " of " + total;
       }
       // Checkout day: the dog may already be home by the time anyone looks,
       // so "Here today" would be a fib by evening.
