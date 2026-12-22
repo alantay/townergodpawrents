@@ -34,6 +34,14 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 1:10pm
+
+<!-- entry-id: e395 -->
+
+Tyrion filing his second lunch petition after lunch.
+
+![A small brown and white dog rests its head on someone's lap under a table.](./tyrion/tyrion-filing-second-lunch.jpg)
+
 ### 10:45am
 
 <!-- entry-id: e394 -->
