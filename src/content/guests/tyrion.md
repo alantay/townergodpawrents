@@ -34,6 +34,14 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 9:03am
+
+<!-- entry-id: e392 -->
+
+Alan teaching Tyrion “place.”
+
+![Tyrion, 22 Dec 9:03am](./tyrion/tyrion-alan-teaching-place.mp4)
+
 ### 8:32am
 
 <!-- entry-id: e221 -->
