@@ -32,6 +32,17 @@ chase him. Plays with the ball but never brings it back to us. Thinks he is a
 big dog too. Named after Tyrion Lannister from Game of Thrones. Barks a lot
 to show his displeasure. -->
 
+## 22 Dec
+
+### 8:32am
+
+<!-- entry-id: e221 -->
+<!-- no-time -->
+
+Tyrion’s first mission. Search and rescue.
+
+![Tyrion searching around a cushion on the floor](./tyrion/tyrion-search-and-rescue.mp4)
+
 ## 16 Dec
 
 ### 7:18pm
