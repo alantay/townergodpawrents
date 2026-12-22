@@ -34,6 +34,14 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 10:45am
+
+<!-- entry-id: e394 -->
+
+Floor comfort beats the bed.
+
+![Tyrion sleeping flat on the wooden floor next to a grey dog bed](./tyrion/tyrion-floor-comfort-beats.jpg)
+
 ### 9:30am
 
 <!-- entry-id: e393 -->
