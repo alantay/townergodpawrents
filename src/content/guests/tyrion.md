@@ -34,6 +34,15 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 5:52pm
+
+<!-- entry-id: e397 -->
+<!-- no-time -->
+
+Another play date with his feisty girlfriend Ebi.
+
+![Tyrion and Ebi playing together on a sofa](./tyrion/tyrion-play-date-ebi.mp4)
+
 ### 5:11pm
 
 <!-- entry-id: e396 -->
