@@ -34,6 +34,14 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 5:11pm
+
+<!-- entry-id: e396 -->
+
+KO after spending an afternoon with girlfriend
+
+![Tyrion sleeping flat on the wooden floor with paws stretched out.](./tyrion/tyrion-ko-after-spending.jpg)
+
 ### 1:10pm
 
 <!-- entry-id: e395 -->
