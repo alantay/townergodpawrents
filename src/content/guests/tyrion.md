@@ -34,6 +34,14 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 7:27pm
+
+<!-- entry-id: e398 -->
+
+Last training of the day
+
+![Tyrion, 22 Dec 7:27pm](./tyrion/tyrion-last-training-day.mp4)
+
 ### 5:52pm
 
 <!-- entry-id: e397 -->
