@@ -34,6 +34,14 @@ to show his displeasure. -->
 
 ## 22 Dec
 
+### 9:30am
+
+<!-- entry-id: e393 -->
+
+Tyrion being a manja boy while we work.
+
+![Tyrion lying beside a chair while getting pats](./tyrion/tyrion-manja-while-working.jpg)
+
 ### 9:03am
 
 <!-- entry-id: e392 -->
