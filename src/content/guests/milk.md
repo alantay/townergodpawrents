@@ -21,6 +21,8 @@ stays:
     checkOut: 2026-11-22
   - checkIn: 2026-12-04
     checkOut: 2026-12-05
+  - checkIn: 2026-12-28
+    checkOut: 2026-12-30
 ---
 
 ## 5 Dec
