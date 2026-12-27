@@ -11,6 +11,16 @@ import { Image } from "astro:assets";
 import sofaCutout from "../assets/sofa-cutout-v2.png";
 import awayBackpack from "../assets/away-backpack.png";
 import portrait from "../assets/alan-weiwen-portrait.jpg";
+import festiveBells from "../assets/festive/bells.webp";
+import festiveCalendar from "../assets/festive/calendar.webp";
+import festiveOranges from "../assets/festive/oranges.webp";
+import festiveKetupat from "../assets/festive/ketupat.webp";
+import festiveStamp from "../assets/festive/stamp.webp";
+import festiveDiya from "../assets/festive/diya.webp";
+import festiveTartan from "../assets/festive/tartan.webp";
+import festiveStripe from "../assets/festive/stripe.webp";
+import festiveAngBao from "../assets/festive/ang-bao.webp";
+import festiveCrescent from "../assets/festive/crescent.webp";
 import { getCollection } from "astro:content";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -39,6 +49,7 @@ import {
 } from "../lib/guests";
 import { parseDiary } from "../lib/diary-file";
 import { awaySpells } from "../lib/away";
+import { occasions, festiveJs, warnOnExpiringOccasions } from "../lib/festive";
 
 // The browser redraws today's cards itself, so it needs the same small rules
 // the guest pages are built with. They go over as source, the way cutoutWidth
@@ -199,6 +210,20 @@ const guestsForClient = await Promise.all(
 const groupHeroJson = JSON.stringify(GROUP_HERO).replace(/</g, "\\u003c");
 const guestsJson = JSON.stringify(guestsForClient).replace(/</g, "\\u003c");
 const awayJson = JSON.stringify(awaySpells).replace(/</g, "\\u003c");
+warnOnExpiringOccasions(buildDay);
+const occasionsJson = JSON.stringify(occasions).replace(/</g, "\\u003c");
+const festiveAssetsJson = JSON.stringify({
+  bells: festiveBells.src,
+  calendar: festiveCalendar.src,
+  oranges: festiveOranges.src,
+  ketupat: festiveKetupat.src,
+  stamp: festiveStamp.src,
+  diya: festiveDiya.src,
+  tartan: festiveTartan.src,
+  stripe: festiveStripe.src,
+  angBao: festiveAngBao.src,
+  crescent: festiveCrescent.src,
+}).replace(/</g, "\\u003c");
 
 const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
 
@@ -317,12 +342,33 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
     })();
   </script>
 
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="absolute">
+    <defs>
+      <filter id="festive-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".46" numOctaves="3" type="fractalNoise" seed="5" result="pulp" />
+        <feDisplacementMap in="SourceGraphic" in2="pulp" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="press" />
+        <feColorMatrix in="pulp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.8 0 0 0 -0.98" />
+        <feComposite in="press" operator="in" />
+      </filter>
+      <filter id="festive-chalk" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence baseFrequency=".27" numOctaves="4" type="fractalNoise" seed="12" result="dust" />
+        <feDisplacementMap in="SourceGraphic" in2="dust" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="line" />
+        <feColorMatrix in="dust" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 4 0 0 -1.08" />
+        <feComposite in="line" operator="in" />
+      </filter>
+      <path id="festive-jet" fill="currentColor" d="M1 0L3 -1 1 -5 4 -5 8 -2 11 -2 6 -10 9 -10 20 -2 Q30 -1 30 0 Q30 1 20 2L9 10H6L11 2H8L4 5H1L3 1Z" />
+    </defs>
+  </svg>
+
   <script is:inline set:html={`window.__tgpCutoutWidth = ${cutoutWidth.toString()};`} />
   <script is:inline set:html={sharedJs} />
   <script is:inline set:html={bubblesJs} />
+  <script is:inline set:html={festiveJs} />
   <script type="application/json" id="guests-data" is:inline set:html={guestsJson} />
   <script type="application/json" id="group-hero" is:inline set:html={groupHeroJson} />
   <script type="application/json" id="away-data" is:inline set:html={awayJson} />
+  <script type="application/json" id="occasions-data" is:inline set:html={occasionsJson} />
+  <script type="application/json" id="festive-assets" is:inline set:html={festiveAssetsJson} />
 
   <script is:inline>
     (function () {
@@ -346,6 +392,11 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
       // see a takeover before (or after) the dog actually turns up.
       function previewDate() {
         var m = /[?&]date=(\d{4}-\d{2}-\d{2})\b/.exec(location.search);
+        return m ? m[1] : null;
+      }
+
+      function previewFestive() {
+        var m = /[?&]festive=([a-z0-9-]+)\b/i.exec(location.search);
         return m ? m[1] : null;
       }
 
@@ -582,7 +633,8 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
             b.ariaExpanded = open;
           })
         );
-        card.addEventListener("click", function () {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest(".festive-prop")) return;
           wrap.querySelectorAll(".pulled").forEach((p) => {
             p.classList.remove("pulled");
             p.firstChild.ariaExpanded = false;
@@ -1040,9 +1092,10 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         update();
       }
 
-      // A torn slip set down on the hero, swapped for a fresh one each time.
-      function heroNote(text) {
-        var card = document.getElementById("hero-card");
+      // Pre-mount an empty status region (visually hidden until popped, never
+      // `hidden` / `display: none`) so screen readers announce the very first
+      // heroNote message reliably (MDN ARIA live regions guidance).
+      function ensureHeroNote(card) {
         var note = card.querySelector(".hero-note");
         if (!note) {
           note = document.createElement("div");
@@ -1051,6 +1104,13 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
           note.innerHTML = '<div class="diary-slip-paper" aria-hidden="true"></div><div class="diary-note"><p></p></div>';
           card.appendChild(note);
         }
+        return note;
+      }
+
+      // A torn slip set down on the hero, swapped for a fresh one each time.
+      function heroNote(text) {
+        var card = document.getElementById("hero-card");
+        var note = ensureHeroNote(card);
         note.querySelector("p").textContent = text;
         note.style.setProperty("--note-hold", 1200 + text.length * 25 + "ms");
         replay(note, "hero-note-pop");
@@ -1248,12 +1308,144 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         targetEl.appendChild(copy);
       }
 
+      // ---- festive layer (homepage only, ADR 0007) ----
+      // Two quiet scrapbook pieces per occasion: one vintage sticker keepsake
+      // (tappable for a torn-paper note) plus one bespoke supporting accent
+      // (washi scrap, ink postmark, ang bao, twine + crescent seal, postal
+      // cancel + striped washi, or chalk kolam). Wordmark tape stays Post-it
+      // Yellow per DESIGN.md; only the handwritten peel word changes.
+      // Everything appends after #hero-photos so dogSays() keeps its sibling.
+      var FESTIVE_ASSETS = JSON.parse(document.getElementById("festive-assets").textContent);
+
+      var FESTIVE_PROP_MAP = {
+        christmas: { cls: "festive-bells", img: FESTIVE_ASSETS.bells },
+        "new-year": { cls: "festive-calendar", img: FESTIVE_ASSETS.calendar },
+        cny: { cls: "festive-oranges", img: FESTIVE_ASSETS.oranges },
+        "hari-raya": { cls: "festive-ketupat", img: FESTIVE_ASSETS.ketupat },
+        "national-day": { cls: "festive-stamp", img: FESTIVE_ASSETS.stamp },
+        deepavali: { cls: "festive-diya", img: FESTIVE_ASSETS.diya },
+      };
+
+      function newYearStampDigits(todayISO) {
+        var y = Number(todayISO.slice(0, 4));
+        var nextY = todayISO.slice(5, 7) === "12" ? y + 1 : y;
+        return "\u2019" + String(nextY).slice(-2);
+      }
+
+      function addFestive(card, occ, todayISO, opts) {
+        var nav = document.querySelector("nav");
+        if (nav) {
+          var under = nav.querySelector(".tape-under");
+          if (under) under.textContent = occ.peel;
+        }
+        if (!card) return;
+        card.classList.add("hero-card--festive");
+        if (opts.vacant) card.classList.add("hero-card--vacant");
+        if (opts.duo) card.classList.add("hero-card--duo");
+        card.dataset.festive = occ.id;
+        ensureHeroNote(card);
+
+        var spec = FESTIVE_PROP_MAP[occ.id];
+        if (!spec) return;
+
+        var tapCount = 0;
+        var jets = null;
+        function triggerNote() {
+          if (occ.id === "hari-raya") replay(prop, "festive-ketupat--swinging");
+          if (occ.id === "national-day" && jets) replay(jets, "festive-planes--flying");
+          heroNote(occ.propNotes[tapCount++ % occ.propNotes.length]);
+        }
+
+        // Companion scrapbook accent (unique per occasion)
+        if (occ.id === "christmas") {
+          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-plaid" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.tartan) + '">');
+        } else if (occ.id === "new-year") {
+          card.insertAdjacentHTML(
+            "beforeend",
+            '<svg class="festive-accent festive-post" viewBox="0 0 106 106" aria-hidden="true">' +
+              '<g filter="url(#festive-ink)">' +
+              '<g fill="none" stroke="currentColor">' +
+              '<circle cx="53" cy="53" r="49" stroke-width="2.4"/><circle cx="53" cy="53" r="45" stroke-width=".8"/>' +
+              '<path d="M19 38H87 M19 67H87" stroke-width="1.7"/>' +
+              '<path id="festive-town-arc" d="M19 57A34 34 0 0 1 87 57" stroke="none"/></g>' +
+              '<g fill="currentColor" text-anchor="middle" font-weight="600">' +
+              '<text font-size="13" letter-spacing="1.4"><textPath href="#festive-town-arc" startOffset="50%">TOWNER</textPath></text>' +
+              '<text x="53" y="59.5" font-size="18" letter-spacing="1.1">HELLO</text>' +
+              '<text x="52" y="87" font-size="19" letter-spacing="1">' + esc(newYearStampDigits(todayISO)) + "</text>" +
+              '<circle cx="29" cy="79" r="2.3"/><circle cx="77" cy="79" r="2.3"/></g></g></svg>',
+          );
+        } else if (occ.id === "cny") {
+          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-packet" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.angBao) + '">');
+        } else if (occ.id === "hari-raya") {
+          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-moon" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.crescent) + '">');
+        } else if (occ.id === "national-day") {
+          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-striped" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.stripe) + '">');
+          card.insertAdjacentHTML(
+            "beforeend",
+            '<div class="festive-fleet" aria-hidden="true"><svg class="festive-planes" viewBox="0 0 110 104">' +
+              '<g opacity=".51" stroke="currentColor" stroke-width="1"><path d="M0 8h12M0 30h41M2 52h69M0 74h41M0 96h12"/></g>' +
+              '<use href="#festive-jet" x="74" y="52"/><use href="#festive-jet" x="43" y="30"/><use href="#festive-jet" x="43" y="74"/>' +
+              '<use href="#festive-jet" x="13" y="8"/><use href="#festive-jet" x="13" y="96"/></svg></div>',
+          );
+          jets = card.querySelector(".festive-planes");
+        } else if (occ.id === "deepavali") {
+          card.insertAdjacentHTML(
+            "beforeend",
+            '<svg class="festive-accent festive-kolam" viewBox="0 0 154 154" aria-hidden="true">' +
+              '<g filter="url(#festive-chalk)">' +
+              '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path id="festive-vine" d="M77 6C68 6 65 15 70 23L131 84C143 95 154 76 143 69L85 11Q81 6 77 6Z"/>' +
+              '<use href="#festive-vine" transform="rotate(90 77 77)"/><use href="#festive-vine" transform="rotate(180 77 77)"/><use href="#festive-vine" transform="rotate(270 77 77)"/>' +
+              '<path id="festive-leaf" d="M48 37C25 39 44 61 55 71L83 99C110 126 128 110 108 89L64 45Q56 37 48 37Z"/>' +
+              '<use href="#festive-leaf" transform="rotate(90 77 77)"/>' +
+              '<path id="festive-sprout" d="M64 32Q56 11 37 15Q37 32 64 32ZM32 64Q12 57 15 37Q31 37 32 64ZM30 30Q20 30 20 20Q30 20 30 30Z"/>' +
+              '<use href="#festive-sprout" transform="rotate(90 77 77)"/><use href="#festive-sprout" transform="rotate(180 77 77)"/><use href="#festive-sprout" transform="rotate(270 77 77)"/>' +
+              "</g>" +
+              '<g fill="currentColor"><circle cx="77" cy="77" r="3"/>' +
+              '<g id="festive-seeds"><circle cx="77" cy="17" r="3"/><circle cx="77" cy="47" r="2.5"/><circle cx="47" cy="47" r="3"/></g>' +
+              '<use href="#festive-seeds" transform="rotate(90 77 77)"/><use href="#festive-seeds" transform="rotate(180 77 77)"/><use href="#festive-seeds" transform="rotate(270 77 77)"/>' +
+              "</g></g></svg>",
+          );
+        }
+
+        // Main tappable vintage sticker keepsake
+        var prop = document.createElement("button");
+        prop.type = "button";
+        prop.className = "festive-prop " + spec.cls;
+        prop.setAttribute("aria-label", occ.propAria);
+        var extra = "";
+        if (occ.id === "hari-raya") {
+          extra =
+            '<svg class="festive-cord" viewBox="0 0 24 52" aria-hidden="true">' +
+            '<path stroke="#ad793f" stroke-width="2.2" fill="none" d="M14 1C8 8 15 34 12 51"/>' +
+            '<path stroke="#ffe3a0" stroke-dasharray="2.4 1.2" stroke-width="1.5" fill="none" d="M13 1C7 8 14 34 11 51"/></svg>';
+        } else if (occ.id === "national-day") {
+          extra =
+            '<svg class="festive-cancel" viewBox="0 0 146 68" aria-hidden="true"><g filter="url(#festive-ink)">' +
+            '<g fill="none" stroke="currentColor">' +
+            '<path id="festive-wave" stroke-width="1.5" d="M2 23C19 13 26 32 43 23S66 14 82 23"/>' +
+            '<use href="#festive-wave" y="6"/><use href="#festive-wave" y="12"/><use href="#festive-wave" y="18"/>' +
+            '<circle cx="111" cy="33" r="30" stroke-width="1.9"/><circle cx="111" cy="33" r="27" stroke-width=".9"/>' +
+            '<path class="festive-cancel-rules" d="M86 26L136 26M86 42L136 42" stroke-width="1.1"/>' +
+            '<path id="festive-district" d="M90 37A21 21 0 0 1 132 37" stroke="none"/></g>' +
+            '<g class="festive-cancel-date" fill="currentColor" font-weight="600" text-anchor="middle">' +
+            '<text font-size="9.5" letter-spacing=".9"><textPath href="#festive-district" startOffset="50%">TOWNER</textPath></text>' +
+            '<text x="111" y="38" font-size="12" letter-spacing=".45">9 AUG</text>' +
+            '<path d="M111 45l1.3 3.5 3.7.2-2.9 2.3.9 3.6-3-2-3 2 .9-3.6-2.9-2.3 3.7-.2Z"/></g></g></svg>';
+        }
+        prop.innerHTML = extra + '<img alt="" draggable="false" src="' + esc(spec.img) + '">';
+        prop.addEventListener("click", triggerNote);
+        card.appendChild(prop);
+      }
+
       try {
         var dataEl = document.getElementById("guests-data");
         var guests = JSON.parse(dataEl.textContent);
         groupHero = JSON.parse(document.getElementById("group-hero").textContent);
         var preview = previewDate();
         var today = preview || todaySGT();
+        var occasionList = JSON.parse(document.getElementById("occasions-data").textContent);
+        var festive = window.__tgpResolveFestive(today, occasionList, previewFestive());
         var result = pickToday(guests, today);
         var spells = JSON.parse(document.getElementById("away-data").textContent);
         var offNow = weAreAway(spells, today);
@@ -1270,11 +1462,22 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
           if (next) insertPhoto(next.guest.id, document.getElementById("next-up-photo"), "64px");
           if (lastGuest) insertPhoto(lastGuest.id, document.getElementById("last-seen-photo"), "64px");
           // Tap the sofa to see what the last dogs left behind.
-          var found = Math.floor(Math.random() * FOUND.length);
-          if (!offNow) document.getElementById("vacancy-photo").addEventListener("click", function () {
-            replay(this, "sofa-rummage");
-            heroNote("Found: " + FOUND[found++ % FOUND.length]);
-          });
+          var pool = FOUND.slice();
+          var found = Math.floor(Math.random() * pool.length);
+          if (festive.active) {
+            pool.unshift(festive.active.rummageLine);
+            found = 0;
+          } else if (festive.leftover) {
+            pool.unshift(festive.leftover.leftoverLine);
+            found = 0;
+          }
+          if (!offNow) {
+            ensureHeroNote(document.getElementById("hero-card"));
+            document.getElementById("vacancy-photo").addEventListener("click", function () {
+              replay(this, "sofa-rummage");
+              heroNote("Found: " + pool[found++ % pool.length]);
+            });
+          }
         } else {
           var hero = heroLiveHTML(sofa, today, away);
           // Sofa dogs first, drop-ins after, so the diary pills follow the hero.
@@ -1282,20 +1485,30 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
           var photosEl = document.getElementById("hero-photos");
           appEl.hidden = false;
           // Pat a dog and it hops and says something, never the same thing twice in a row.
+          var markPath = festive.active
+            ? festive.active.markPath
+            : "M16 27C12 23 4 18 4 11a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 7-8 12-12 16Z";
+          var markSvg = '<svg viewBox="0 0 32 32"><path d="' + markPath + '"/></svg>';
+          var seasonalFirstPat = !!festive.active;
           var dogBtns = hero.live.map((d) => {
             var b = document.createElement("button");
             b.type = "button";
             b.ariaLabel = "Pat " + d.name;
             b.className = "pat-dog relative block flex-1 min-w-0 h-full animate-drift cursor-pointer rounded-[24px] focus-visible:outline-2 focus-visible:outline-lime";
-            b.innerHTML = '<span class="pat-marks" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27C12 23 4 18 4 11a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 7-8 12-12 16Z"/></svg><svg viewBox="0 0 32 32"><path d="M16 27C12 23 4 18 4 11a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 7-8 12-12 16Z"/></svg><svg viewBox="0 0 32 32"><path d="M16 27C12 23 4 18 4 11a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 7-8 12-12 16Z"/></svg></span>';
-            var lines = ["Woof"].concat(d.sounds, d.whenCalled || "Heard u. Am busy");
+            b.innerHTML = '<span class="pat-marks" aria-hidden="true">' + markSvg + markSvg + markSvg + "</span>";
+            var lines = ["Woof"].concat(d.sounds, d.whenCalled || "Heard u. Am busy", festive.active ? festive.active.patLines : []);
             var last;
             b.addEventListener("click", function () {
               var img = b.querySelector("img, .undeveloped");
               if (img) replay(img, "dog-hop");
               replay(b.querySelector(".pat-marks"), "pat-marks--playing");
-              var fresh = lines.filter((l) => l !== last);
-              last = fresh[Math.floor(Math.random() * fresh.length)];
+              if (seasonalFirstPat && festive.active && festive.active.patLines.length) {
+                seasonalFirstPat = false;
+                last = festive.active.patLines[Math.floor(Math.random() * festive.active.patLines.length)];
+              } else {
+                var fresh = lines.filter((l) => l !== last);
+                last = fresh[Math.floor(Math.random() * fresh.length)];
+              }
               window.__tgpBubbles.dogSays(document.getElementById("hero-card"), b, last, "comic");
             });
             photosEl.appendChild(b);
@@ -1308,12 +1521,23 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
           window.__tgpBubbles.startThinking(document.getElementById("hero-card"), hero.live, dogBtns, window.__tgpBubbles.dogSays);
         }
         if (away.length) tuck(away, today);
+        if (festive.active) {
+          addFestive(document.getElementById("hero-card"), festive.active, today, {
+            vacant: !sofa.length,
+            duo: sofa.length > 0 && dogsIn(sofa).length > 1,
+          });
+        }
+        var skyDay = document.getElementById("sky-day");
+        if (skyDay && festive.dayName) skyDay.textContent = festive.dayName;
         result.live.forEach(markSeen);
-        if (preview) {
+        if (preview || festive.forced) {
           var note = document.createElement("div");
           note.className =
             "mb-3.5 text-xs font-semibold tracking-[0.08em] uppercase border-[1.5px] border-dashed border-line rounded-full px-[13px] py-2 inline-block";
-          note.textContent = "Preview · pretending it's " + fmtDay(preview);
+          var parts = [];
+          if (preview) parts.push("pretending it's " + fmtDay(preview));
+          if (festive.forced && festive.active) parts.push(festive.active.label);
+          note.textContent = "Preview · " + parts.join(" · ");
           appEl.prepend(note);
         }
         appEl.hidden = false;

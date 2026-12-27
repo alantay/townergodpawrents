@@ -1,0 +1,124 @@
+[
+  {
+    "id": "christmas",
+    "label": "Christmas",
+    "fixed": {
+      "start": "12-20",
+      "end": "12-26",
+      "days": {
+        "12-24": "Christmas Eve",
+        "12-25": "Christmas Day"
+      }
+    }
+  },
+  {
+    "id": "new-year",
+    "label": "New Year",
+    "fixed": {
+      "start": "12-31",
+      "end": "01-02",
+      "days": {
+        "12-31": "New Year's Eve",
+        "01-01": "New Year's Day"
+      }
+    }
+  },
+  {
+    "id": "cny",
+    "label": "Chinese New Year",
+    "dates": [
+      {
+        "start": "2026-02-16",
+        "end": "2026-02-20",
+        "days": {
+          "2026-02-16": "CNY Eve",
+          "2026-02-17": "Chinese New Year",
+          "2026-02-18": "Chinese New Year"
+        }
+      },
+      {
+        "start": "2027-02-05",
+        "end": "2027-02-09",
+        "days": {
+          "2027-02-05": "CNY Eve",
+          "2027-02-06": "Chinese New Year",
+          "2027-02-07": "Chinese New Year"
+        }
+      },
+      {
+        "start": "2028-01-25",
+        "end": "2028-01-29",
+        "days": {
+          "2028-01-25": "CNY Eve",
+          "2028-01-26": "Chinese New Year",
+          "2028-01-27": "Chinese New Year"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hari-raya",
+    "label": "Hari Raya Puasa",
+    "dates": [
+      {
+        "start": "2026-03-20",
+        "end": "2026-03-22",
+        "days": {
+          "2026-03-21": "Hari Raya Puasa"
+        }
+      },
+      {
+        "start": "2027-03-09",
+        "end": "2027-03-11",
+        "days": {
+          "2027-03-10": "Hari Raya Puasa"
+        }
+      },
+      {
+        "start": "2028-02-26",
+        "end": "2028-02-28",
+        "days": {
+          "2028-02-27": "Hari Raya Puasa"
+        }
+      }
+    ]
+  },
+  {
+    "id": "national-day",
+    "label": "National Day",
+    "fixed": {
+      "start": "08-01",
+      "end": "08-09",
+      "days": {
+        "08-09": "National Day"
+      }
+    }
+  },
+  {
+    "id": "deepavali",
+    "label": "Deepavali",
+    "dates": [
+      {
+        "start": "2026-11-07",
+        "end": "2026-11-09",
+        "days": {
+          "2026-11-08": "Deepavali"
+        }
+      },
+      {
+        "start": "2027-10-27",
+        "end": "2027-10-29",
+        "days": {
+          "2027-10-28": "Deepavali"
+        }
+      },
+      {
+        "start": "2028-10-16",
+        "end": "2028-10-18",
+        "days": {
+          "2028-10-17": "Deepavali"
+        }
+      }
+    ]
+  }
+]

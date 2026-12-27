@@ -154,7 +154,7 @@ A sun-faded kitchen palette: oatmeal paper, deep olive-black ink one highlighter
 ### Primary
 - **Highlighter Lime** (`lime`): The single accent. It marks what's current or active: the "Here today" and "Sofa's empty" tags, the NEW tag, the current nav page, the active day chip, the skip link and the link to a just-posted entry on the admin page. Nothing else.
 - **Pale Lime Wash** (`lime-soft`): The quiet version of lime. It colours the italic tagline on a dark guest hero and the "photo soon" line under a blank print.
-- **Post-it Yellow** (`tape`): Every piece of tape: calendar sheets and polaroids (85%), the reaction picker's corners (90%), the scrap under a reaction count (75%), the tag behind the italic "Godpawrents" wordmark, and the strip carrying a dog's badge. Tape is translucent paper, so it has square corners.
+- **Post-it Yellow** (`tape`): Every functional piece of tape: calendar sheets and polaroids (85%), the reaction picker's corners (90%), the scrap under a reaction count (75%), the tag behind the italic "Godpawrents" wordmark, and the strip carrying a dog's badge. Tape is translucent paper, so it has square corners. Patterned washi tape is reserved for calendar stay strips and seasonal occasion corners.
 - **Red Biro** (`biro`): The pen on the calendar (the ring around today and the "busy sofa" note) and on mistakes: error messages on the admin page. Nowhere else.
 
 ### Secondary: the guest colour
@@ -332,6 +332,9 @@ The homepage hero wears one weather at a time, read from NEA for Kallang (which 
 Haze wins over rain, and rain over heat. A small tilted tag in the hero's bottom-right corner says which it is ("PSI 170", "Thundery Showers", "34°C"): haze grey, rain `#b9cdd6`, storm `#e4e0a6`, heat `#f3bf7e`, always ink text. These colours belong to the sky and are used nowhere else.
 
 Homepage weather effects pause offscreen or in a hidden tab. Under `prefers-reduced-motion`, the smog and sun hold still, heat lines remain static and the lightning is off. `?psi=170`, `?sky=Thundery Showers` and `?temp=34` preview each one.
+
+### Occasions
+During six Singapore holidays (Christmas, New Year, Chinese New Year, Hari Raya Puasa, National Day and Deepavali), the homepage dresses up with two quiet scrapbook pieces per occasion: one tappable vintage die-cut sticker keepsake (revealing a torn-paper note) and one supporting accent (patterned washi scrap, faded ink postmark, ang bao, crescent seal, postal cancel or chalk kolam). The wordmark tape stays Post-it Yellow while its hidden peel word changes for the occasion, the day row names the holiday on core days, pat marks and first pats pick up seasonal lines, and the empty sofa turns up one stray leftover the day after an occasion ends. Diary pages and the footer stay untouched (ADR 0007). `?festive=<id>` and `?festive=off` preview or hide the layer alongside `?date=` and weather params.
 
 ### Implementation Reference
 

@@ -895,10 +895,13 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   position: absolute;
   left: 14px;
   bottom: 18px;
-  z-index: 2;
+  z-index: 3;
   width: min(72%, 270px);
   rotate: -2deg;
   pointer-events: none;
+}
+.hero-note:not(.hero-note-pop) {
+  opacity: 0;
 }
 
 /* Haze season: banks of smog roll across the hero when the PSI is unhealthy,
@@ -1051,6 +1054,320 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
 @keyframes sun-drift { to { transform: translate(260px, 30px); } }
 @keyframes sun-flare { 0%, 70%, 100% { opacity: 0.65; } 80% { opacity: 1; } }
 
+/* Seasonal homepage scrapbook dressing (ADR 0007: homepage only).
+   Two quiet pieces per holiday: one vintage sticker keepsake (tappable for a
+   torn-paper note) plus one bespoke companion accent. Wordmark tape stays
+   Post-it Yellow per DESIGN.md. */
+#hero-card.hero-card--festive {
+  isolation: isolate;
+  overflow: visible;
+  container-type: inline-size;
+  --orange-x: min(21cqw, 101px);
+}
+#hero-card.hero-card--festive :is(.haze, .sky-rain, .sky-flash, .sky-heat) {
+  border-radius: inherit;
+}
+#hero-card.hero-card--festive #hero-photos {
+  clip-path: inset(-40px -16px 0 -16px round 0 0 32px 32px);
+}
+#hero-card.hero-card--festive #vacancy-photo img {
+  clip-path: inset(-40px -16px 0 -16px round 0 0 28px 28px);
+}
+#hero-card.hero-card--festive :is(#vacancy-photo, .pat-dog):focus-visible {
+  outline-offset: -3px;
+}
+#hero-card.hero-card--festive #hero-badge {
+  z-index: 3;
+}
+/* Deepavali's diya sits bottom-right, so the live weather tag moves bottom-left. */
+#hero-card.hero-card--festive[data-festive="deepavali"] .sky-tag {
+  left: 14px;
+  right: auto;
+  rotate: -1.5deg;
+}
+#hero-card.hero-card--festive[data-festive="new-year"] .hero-note,
+#hero-card.hero-card--festive[data-festive="cny"] .hero-note,
+#hero-card.hero-card--festive[data-festive="hari-raya"] .hero-note,
+#hero-card.hero-card--festive[data-festive="national-day"] .hero-note {
+  left: auto;
+  right: 17px;
+  rotate: 2deg;
+}
+.festive-post text,
+.festive-cancel text {
+  font-family: var(--font-sans);
+}
+
+.festive-prop {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 2px rgb(64 37 15 / 0.34));
+  transform: rotate(var(--angle, 0deg));
+  transition: scale 220ms cubic-bezier(0.16, 1, 0.3, 1), translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+.festive-prop::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.festive-prop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+@media (hover: hover) {
+  .festive-prop:hover {
+    translate: 0 -2px;
+    scale: 1.055;
+  }
+}
+.festive-prop:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.festive-accent,
+.festive-cord,
+.festive-cancel {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.festive-plaid,
+.festive-striped {
+  z-index: 2;
+  opacity: 0.92;
+  filter: drop-shadow(0 1px 1px rgb(58 35 20 / 0.16));
+}
+.festive-packet,
+.festive-moon {
+  z-index: 2;
+  filter: drop-shadow(0 2px 2px rgb(55 35 16 / 0.28));
+}
+/* Chalk and ink sit directly on the hero colour, behind the dog cutout. */
+.festive-kolam,
+.festive-post {
+  z-index: -1;
+}
+
+/* Christmas: gingham bells + crooked tartan washi tape */
+.festive-bells {
+  width: clamp(67px, 15cqw, 100px);
+  left: calc(50% + min(15cqw, 76px));
+  bottom: 216px;
+  --angle: 11deg;
+}
+.festive-plaid {
+  width: clamp(72px, 15cqw, 97px);
+  left: -16px;
+  top: 1px;
+  transform: rotate(-33deg);
+}
+
+/* New Year: curling Jan calendar pinned with Post-it tape + Towner postmark */
+.festive-calendar {
+  width: clamp(59px, 13cqw, 86px);
+  top: 97px;
+  right: 11%;
+  --angle: 6deg;
+}
+.festive-calendar::after {
+  content: "";
+  position: absolute;
+  top: -3%;
+  left: 24%;
+  width: 53%;
+  height: 16%;
+  transform: rotate(-12deg);
+  background: var(--color-tape);
+  opacity: 0.8;
+  clip-path: polygon(0 2%, 100% 0, 97% 18%, 100% 38%, 98% 52%, 100% 74%, 98% 84%, 100% 100%, 1% 98%, 3% 81%, 0 72%, 2% 53%, 0 40%, 3% 21%);
+  pointer-events: none;
+}
+.festive-post {
+  width: clamp(71px, 15cqw, 99px);
+  bottom: 28px;
+  left: 5%;
+  color: #fff1ce;
+  opacity: 0.64;
+  transform: rotate(-16deg);
+}
+
+/* Chinese New Year: painted mandarins + peeking crimson ang bao */
+.festive-oranges {
+  width: clamp(79px, 17.3cqw, 116px);
+  right: calc(50% + var(--orange-x));
+  bottom: 12px;
+  --angle: -5deg;
+}
+.festive-packet {
+  width: clamp(40px, 8.4cqw, 56px);
+  bottom: 43px;
+  right: calc(50% + var(--orange-x) + clamp(39px, 10cqw, 71px));
+  transform: rotate(-18deg);
+}
+
+/* Hari Raya Puasa: hanging woven ketupat on twine + gold crescent seal */
+.festive-ketupat {
+  width: clamp(46px, 10cqw, 67px);
+  top: 21px;
+  right: 26%;
+  --angle: -5deg;
+  transform-origin: 50% -20px;
+}
+.festive-cord {
+  width: 13px;
+  left: calc(46.5% - 6.5px);
+  bottom: 94%;
+  overflow: visible;
+}
+.festive-moon {
+  width: clamp(47px, 9.3cqw, 62px);
+  left: 5%;
+  bottom: 19px;
+  transform: rotate(-10deg);
+}
+
+/* National Day: vintage HDB postage stamp + postal cancel + striped washi + flypast */
+.festive-stamp {
+  width: clamp(69px, 15.4cqw, 103px);
+  left: 5.2%;
+  bottom: 158px;
+  --angle: -8deg;
+}
+.festive-cancel {
+  width: 132%;
+  left: 53%;
+  top: -18%;
+  transform: rotate(17deg);
+  color: #f9eed3;
+  opacity: 0.76;
+}
+.festive-striped {
+  width: clamp(68px, 13cqw, 88px);
+  top: -9px;
+  left: 8%;
+  transform: rotate(-6deg);
+}
+.festive-fleet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+}
+.festive-planes {
+  position: absolute;
+  left: 9%;
+  bottom: 203px;
+  width: clamp(80px, 17cqw, 111px);
+  color: #fcf3d9;
+  opacity: 0;
+}
+.festive-planes--flying {
+  animation: festive-fly 2.6s cubic-bezier(0.32, 0.08, 0.58, 0.96) both;
+}
+@keyframes festive-fly {
+  0% { opacity: 0; transform: translate(-45%, 18px) rotate(-16deg) scale(0.35); }
+  15%, 80% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(96cqw, -36cqw) rotate(-19deg); }
+}
+
+/* Deepavali: painted clay diya + chalk kolam corner flourish */
+.festive-diya {
+  width: clamp(65px, 13.5cqw, 91px);
+  right: 8.5%;
+  bottom: 7px;
+  --angle: 1deg;
+}
+.festive-kolam {
+  color: #fff4d9;
+  opacity: 0.74;
+  width: clamp(85px, 19cqw, 128px);
+  right: 2.4%;
+  bottom: 16px;
+  transform: rotate(2deg);
+}
+
+.festive-ketupat--swinging {
+  animation: festive-swing 950ms ease-in-out;
+}
+@keyframes festive-swing {
+  0%, 100% { rotate: 0deg; }
+  22% { rotate: 9deg; }
+  52% { rotate: -7deg; }
+  78% { rotate: 3deg; }
+}
+
+/* Multi-dog (paired duo, buddies, or pack) safe corner placements so stickers never block portraits */
+.hero-card--duo .festive-bells { left: auto; right: 20px; bottom: auto; top: 64px; width: clamp(56px, 12cqw, 80px); }
+.hero-card--duo .festive-stamp { left: auto; right: 20px; bottom: auto; top: 64px; width: clamp(58px, 12cqw, 82px); --angle: 6deg; }
+.hero-card--duo .festive-cancel { left: -75%; top: -14%; transform: rotate(-14deg); }
+.hero-card--duo .festive-oranges { right: 18px; left: auto; top: 64px; bottom: auto; width: clamp(60px, 12cqw, 82px); }
+.hero-card--duo .festive-packet { right: 72px; left: auto; top: 56px; bottom: auto; width: clamp(32px, 6.8cqw, 44px); }
+.hero-card--duo .festive-diya { right: 18px; top: 62px; bottom: auto; width: clamp(56px, 11.5cqw, 78px); }
+.hero-card--duo .festive-kolam { right: 6px; top: 54px; bottom: auto; width: clamp(72px, 16cqw, 104px); }
+.hero-card--duo .festive-calendar { top: 64px; right: 20px; width: clamp(52px, 11cqw, 74px); }
+.hero-card--duo .festive-ketupat { right: 28%; }
+
+/* Empty sofa & away backpack adjustments */
+.hero-card--vacant .festive-calendar { top: auto; bottom: clamp(116px, 34cqw, 170px); right: 6%; }
+.hero-card--vacant .festive-bells { left: auto; right: 14%; bottom: clamp(96px, 31cqw, 177px); }
+.hero-card--vacant .festive-ketupat { width: 54px; right: 155px; top: 20px; }
+.hero-card--vacant .festive-oranges { left: max(32px, 8%); right: auto; }
+.hero-card--vacant .festive-packet { left: max(16px, 5%); right: auto; }
+.hero-card--vacant .festive-post { bottom: 27px; left: 3%; }
+.hero-card--vacant .festive-stamp { bottom: clamp(100px, 30cqw, 165px); }
+.hero-card--vacant .festive-planes { bottom: clamp(126px, 34cqw, 202px); }
+
+@container (max-width: 590px) {
+  .festive-plaid { left: -12px; top: 3px; }
+  .festive-bells { bottom: min(60cqw, 220px); left: calc(50% + min(17.5cqw, 75px)); }
+  .festive-calendar { right: 9%; top: 76px; }
+  .festive-post { left: 2%; bottom: 12px; }
+  .festive-oranges { left: 8%; right: auto; }
+  .festive-packet { left: 4%; right: auto; bottom: 39px; }
+  .festive-ketupat { top: 52px; right: 23px; bottom: auto; width: clamp(45px, 10cqw, 54px); --angle: 3deg; }
+  .festive-cord { width: 26px; left: calc(46.5% - 13px); }
+  .festive-moon { left: 3%; bottom: 14px; }
+  .festive-stamp { left: 2.5%; bottom: min(46cqw, 177px); }
+  .festive-planes { bottom: min(50cqw, 190px); }
+  .festive-cancel { width: 125%; left: 21%; top: -48%; transform: rotate(-40deg); }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-cancel :is(.festive-cancel-rules, .festive-cancel-date) {
+    transform-origin: 111px 33px;
+    transform: rotate(36deg);
+  }
+  .festive-diya { right: 6%; bottom: 5px; }
+  .festive-kolam { bottom: 30px; right: 1.5%; width: clamp(70px, 19cqw, 95px); }
+  .hero-card--duo .festive-ketupat { right: 18px; }
+  .hero-card--vacant .festive-post { bottom: clamp(95px, 30cqw, 146px); }
+  .hero-card--vacant .festive-stamp { bottom: clamp(98px, 28cqw, 143px); }
+  .hero-card--vacant .festive-cancel { left: 53%; top: -30%; transform: rotate(3deg); width: 132%; }
+  .hero-card--vacant .festive-ketupat { top: auto; bottom: clamp(100px, 32cqw, 160px); right: 10%; }
+  .hero-card--vacant .festive-cord { display: none; }
+  .hero-card--vacant .festive-kolam { bottom: clamp(55px, 20cqw, 95px); right: 3%; }
+  .hero-card--vacant .festive-diya { bottom: clamp(32px, 11cqw, 60px); right: 5%; }
+}
+
+@container (max-width: 380px) {
+  .festive-ketupat { right: 17px; top: 45px; }
+  .festive-cord { width: 23px; left: calc(46.5% - 11.5px); }
+  .festive-stamp { bottom: min(48cqw, 170px); }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-cancel { left: -11%; top: -44%; width: 118%; transform: rotate(-56deg); }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-cancel :is(.festive-cancel-rules, .festive-cancel-date) { transform: rotate(52deg); }
+  .hero-card--vacant .festive-calendar { bottom: 106px; }
+  .hero-card--vacant .festive-post { bottom: 100px; }
+  .hero-card--duo .festive-post { width: clamp(57px, 20cqw, 70px); left: 2.5%; bottom: 10px; }
+}
+
 /* Pops in, stays long enough to read (--note-hold, set per line), then fades. */
 @keyframes note-out {
   to {
@@ -1077,7 +1394,7 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
    head on the homepage hero and the diary portrait. See src/lib/dog-bubbles.ts. */
 .dog-bubble {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   max-width: min(70%, 240px);
   width: max-content;
   overflow-wrap: anywhere;
@@ -1200,8 +1517,15 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
 
   .haze i,
   .sky-flash,
-  .sky-heat::before {
+  .sky-heat::before,
+  .festive-planes--flying,
+  .festive-ketupat--swinging {
     animation: none;
+  }
+
+  .festive-prop:hover {
+    translate: none;
+    scale: none;
   }
 
   .sky-heat svg {
