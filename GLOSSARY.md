@@ -24,6 +24,10 @@ _Avoid_: Home visit, house call, sitting
 A spell when Alan and Weiwen are away from home, so no guest can stay. Listed by hand in `src/data/away.json` with both ends inclusive, like a stay. The calendar marks it with a biro arrow; on the homepage the empty-sofa hero shows a packed backpack and says when they're back.
 _Avoid_: Unavailable, closed, blackout, holiday
 
+**Occasion**:
+One of the six Singapore holidays (Christmas, New Year, Chinese New Year, Hari Raya Puasa, National Day, Deepavali) when the homepage wears two quiet scrapbook pieces and swaps the wordmark peel word and holiday day row. Listed by hand in `src/data/occasions.json` and kept off diary pages (ADR 0007).
+_Avoid_: Theme, skin, campaign, seasonal banner
+
 **Diary file**:
 One markdown file per guest: frontmatter, then diary days and entries. `src/lib/diary-file.ts` reads it for the site and writes it for `/admin`.
 _Avoid_: Guest markdown, content file
