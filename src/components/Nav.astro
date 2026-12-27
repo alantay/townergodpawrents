@@ -1,27 +1,35 @@
 ---
+import towner from "../assets/wordmark/towner.webp";
+import dogAsleep from "../assets/wordmark/dog-asleep.webp";
+import dogAwake from "../assets/wordmark/dog-awake.webp";
+import tape from "../assets/wordmark/godpawrents-tape.webp";
+
 // Static builds see "/calendar/", dev sees "/calendar".
 const path = Astro.url.pathname.replace(/\/$/, "");
 const isGuests = path === "/guests";
 const isCalendar = path === "/calendar";
-// On the homepage the wordmark has nowhere to go, so a tap peels its tape.
 const isHome = path === "";
+const Wordmark = isHome ? "button" : "a";
 ---
 
 <nav aria-label="Main navigation" class="entrance flex items-center justify-between gap-2 sm:gap-3 py-5 border-b-[1.5px] border-line">
-  <a
-    href="/"
+  <Wordmark
+    href={isHome ? undefined : "/"}
+    type={isHome ? "button" : undefined}
+    aria-pressed={isHome ? "false" : undefined}
     data-peel={isHome ? "" : undefined}
-    class="group font-serif text-[21px] sm:text-[26px] leading-none flex items-baseline flex-wrap gap-x-1.5 gap-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper rounded-[10px]"
+    class="wordmark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper rounded-[10px]"
   >
-    <span>The Towner</span>
-    <span class="relative inline-block">
-      {isHome && <span aria-hidden="true" class="tape-under">part-time</span>}
-      <span
-        class="tape relative italic px-[7px] py-0.5 -rotate-2 bg-tape rounded-none inline-block transition-transform duration-200 group-hover:rotate-0"
-        >Godpawrents</span
-      >
+    <img class="wordmark-art" src={towner.src} width={towner.width} height={towner.height} alt="The Towner Godpawrents" />
+    <span class="wordmark-bed" aria-hidden="true">
+      <img class="wordmark-asleep" src={dogAsleep.src} width={dogAsleep.width} height={dogAsleep.height} alt="" />
+      {isHome && <img class="wordmark-awake" src={dogAwake.src} width={dogAwake.width} height={dogAwake.height} alt="" />}
     </span>
-  </a>
+    <span class="wordmark-strip" aria-hidden="true">
+      {isHome && <span aria-hidden="true" class="tape-under">part-time</span>}
+      <img class="tape" src={tape.src} width={tape.width} height={tape.height} alt="" />
+    </span>
+  </Wordmark>
   <div class="flex shrink-0 gap-1.5 sm:gap-2">
     <a
       href="/calendar"
@@ -42,35 +50,99 @@ const isHome = path === "";
 
 {isHome && (
   <script is:inline>
-    document.querySelector("[data-peel]").addEventListener("click", function (e) {
-      e.preventDefault();
-      this.classList.toggle("is-peeled");
+    document.querySelector("[data-peel]")?.addEventListener("click", function () {
+      this.setAttribute("aria-pressed", String(this.classList.toggle("is-peeled")));
     });
   </script>
 )}
 
 <style>
-  /* Under the tape, in pen on the paper: what we actually are. */
+  .wordmark {
+    position: relative;
+    display: block;
+    width: 144px;
+    min-width: 0;
+  }
+  .wordmark[data-peel] {
+    width: 164px;
+    cursor: pointer;
+  }
+  .wordmark-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The bed and tape line up with the lettering on the same canvas. */
+  .wordmark-bed {
+    position: absolute;
+    bottom: 58.74%;
+    left: 66.92%;
+    width: 24.4%;
+    pointer-events: none;
+  }
+  .wordmark-bed img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    transition: opacity 150ms ease-out;
+  }
+  .wordmark-awake,
+  .is-peeled .wordmark-asleep {
+    opacity: 0;
+  }
+  .is-peeled .wordmark-awake {
+    opacity: 1;
+  }
+  .wordmark-strip {
+    position: absolute;
+    top: 40.44%;
+    left: 2.17%;
+    width: 95.66%;
+    aspect-ratio: 882 / 206;
+    pointer-events: none;
+  }
   .tape-under {
     position: absolute;
     inset: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-end;
-    padding-right: 6px;
-    font-family: var(--font-script);
-    /* Handwriting never drops below 18px, even under the phone-size wordmark. */
-    font-size: max(1.125rem, 0.82em);
-    font-weight: 600;
+    padding-right: 8px;
+    visibility: hidden;
     color: var(--color-muted);
+    font: 600 1.125rem / 1 var(--font-script);
+  }
+  .is-peeled .tape-under {
+    visibility: visible;
   }
   .tape {
-    transform-origin: 0 100%;
-    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    transition-duration: 380ms;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    transform-origin: 0 0;
+    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .is-peeled .tape {
-    transform: rotate(-26deg) translateY(-3px);
-    box-shadow: 0 6px 10px rgb(30 32 25 / 0.18);
+    transform: translateY(3px) rotate(11deg);
+    filter: drop-shadow(0 4px 5px rgb(30 32 25 / 0.18));
+  }
+  @media (max-width: 380px) {
+    .is-peeled .tape {
+      transform: translateY(10px) rotate(11deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tape,
+    .wordmark-bed img {
+      transition: none;
+    }
+    .is-peeled .tape {
+      opacity: 0;
+      transform: none;
+      filter: none;
+    }
   }
 </style>
