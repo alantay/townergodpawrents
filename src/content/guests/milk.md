@@ -27,6 +27,16 @@ stays:
 
 ## 28 Dec
 
+### 6:20pm
+
+<!-- entry-id: e400 -->
+
+Milk brought back a leaf after swapping leaves several times during her walk. She deemed this one worthy.
+
+![Close-up of Milk holding a yellow-green leaf in her mouth](./milk/milk-worthy-leaf-closeup.jpg)
+
+![Milk lying on the wooden floor with a green leaf in her mouth](./milk/milk-worthy-leaf-at-home.jpg)
+
 ### 2:27pm
 
 <!-- entry-id: e399 -->
