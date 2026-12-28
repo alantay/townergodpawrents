@@ -27,6 +27,14 @@ stays:
 
 ## 28 Dec
 
+### 8:26pm
+
+<!-- entry-id: e401 -->
+
+A bag of toys, and milk chose a.. paper cup
+
+![Milk, 28 Dec 8:26pm](./milk/milk-bag-toys-chose.mp4)
+
 ### 6:20pm
 
 <!-- entry-id: e400 -->
