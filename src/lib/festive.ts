@@ -39,6 +39,8 @@ export interface OccasionCopy {
   leftoverLine: string;
   propAria: string;
   propNotes: string[];
+  /** Optional seasonal dog voucher lines (e.g. CNY ang bao). */
+  voucherLines?: string[];
   /** SVG path(s) inside a 32x32 viewBox for rising pat marks. */
   markPath: string;
 }
@@ -59,10 +61,11 @@ const COPY: Record<OccasionId, OccasionCopy> = {
     ],
     rummageLine: "Wrapping paper, chewed. The present survived.",
     leftoverLine: "One bit of ribbon. We thought we'd got it all.",
-    propAria: "Gingham bells sticker",
+    propAria: "Kraft Christmas present, tap to unwrap",
     propNotes: [
-      "The wrapping went first.",
-      "No chimney. Dogs use the front gate.",
+      "Corner ripped. The wrapping is going first.",
+      "Ribbon did not survive.",
+      "Blue squirrel plushie. Straight into the mouth.",
     ],
     markPath: "M16 5l5 7h-3l4 6h-3l4 6H9l4-6h-3l4-6h-3Z",
   },
@@ -76,10 +79,11 @@ const COPY: Record<OccasionId, OccasionCopy> = {
     ],
     rummageLine: "A party horn nobody remembers blowing.",
     leftoverLine: "Last year's fur. Still here.",
-    propAria: "January calendar sticker",
+    propAria: "Daily wall calendar, tap to tear off the page",
     propNotes: [
       "We all slept through midnight.",
       "Resolution to vacuum more: already broken.",
+      "Same sofa. Same fur. New year.",
     ],
     markPath: "M16 4l2.5 7.5L26 14l-7.5 2.5L16 24l-2.5-7.5L6 14l7.5-2.5Z",
   },
@@ -93,11 +97,17 @@ const COPY: Record<OccasionId, OccasionCopy> = {
     ],
     rummageLine: "A mandarin orange under the sofa. Nobody owns up.",
     leftoverLine: "One empty ang bao. A lot of fur.",
-    propAria: "Mandarins sticker",
+    propAria: "Red-lid pineapple tart tub, tap to open",
     propNotes: [
-      "Neither one is a ball.",
-      "May the fridge open often.",
-      "Good health, many walks, zero baths.",
+      "The red lid only needs to twist once.",
+      "Three tarts gone before anyone sat down.",
+      "Crumbs on the floor. Vacuum on standby.",
+    ],
+    voucherLines: [
+      "No bath pass",
+      "Extra walkies",
+      "Bak kwa tax",
+      "Sofa dibs",
     ],
     markPath: "M16 10a9 9 0 1 0 0 18a9 9 0 1 0 0-18ZM16 10c0-3 2-5 5-5M16 10c-2-2-4-2-5-1",
   },
@@ -111,9 +121,10 @@ const COPY: Record<OccasionId, OccasionCopy> = {
     ],
     rummageLine: "A blue cookie tin. Sewing kit inside, as usual.",
     leftoverLine: "One green packet. Already opened.",
-    propAria: "Woven ketupat sticker",
+    propAria: "Blue cookie tin, tap to pop the lid",
     propNotes: [
-      "Three jars. All out of reach.",
+      "Sewing kit inside, as usual.",
+      "Actual kuih bangkit! Keep out of paw reach.",
       "Selamat Hari Raya from the sofa.",
     ],
     markPath: "M21 7a10 10 0 1 0 0 18a9.2 9.2 0 1 1 0-18Z",
@@ -128,7 +139,7 @@ const COPY: Record<OccasionId, OccasionCopy> = {
     ],
     rummageLine: "A flag from last year's fun pack.",
     leftoverLine: "A red shirt covered in white fur. Looks festive enough.",
-    propAria: "Singapore HDB stamp",
+    propAria: "Singapore HDB stamp, launch flypast and read National Day note",
     propNotes: [
       "Five jets just rattled the Towner windows.",
       "Flypast over the block. Dogs unimpressed.",
@@ -145,10 +156,11 @@ const COPY: Record<OccasionId, OccasionCopy> = {
     ],
     rummageLine: "Murukku crumbs. Someone had a snack.",
     leftoverLine: "One flower petal. Three tufts of fur.",
-    propAria: "Clay diya sticker",
+    propAria: "Clay diya lamp, tap to light",
     propNotes: [
-      "Bright lights on the windowsill. Still nap time.",
-      "Warm spot by the window, already claimed.",
+      "First lamp lit along the corridor.",
+      "Two lit. One more for the full glow.",
+      "Bright lights on the windowsill. Warm spot claimed.",
     ],
     markPath: "M16 5c4 5 5 9 0 14c-5-5-4-9 0-14ZM8 21q8-3 16 0q-3 6-8 6q-5 0-8-6Z",
   },

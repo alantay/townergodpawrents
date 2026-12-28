@@ -7,7 +7,7 @@ import leash from "../assets/leash-cutout.png";
 ---
 
 <Layout title="Wandered off · The Towner Godpawrents" noindex>
-  <Nav />
+  <Nav slot="nav" />
 
   <a href="/" class="entrance entrance-delay-1 relative mt-8 inline-block text-sm font-semibold text-label transition-colors duration-200 hover:text-ink before:content-[''] before:absolute before:-inset-y-3 before:inset-x-0">
     ← Back to today
@@ -30,5 +30,5 @@ import leash from "../assets/leash-cutout.png";
     class="entrance entrance-delay-2 mt-8 w-[min(100%,300px)] -rotate-3"
   />
 
-  <Footer />
+  <Footer slot="footer" />
 </Layout>

@@ -159,15 +159,17 @@ a.fact-chip::before {
 
 .diary-guest-link,
 .diary-guest-link:hover {
+  position: relative;
   color: inherit;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  margin-block: -14px;
-  vertical-align: middle;
   text-decoration: none;
+}
+
+.diary-guest-link::before {
+  content: "";
+  position: absolute;
+  inset: -14px -8px;
 }
 
 .diary-guest-link:focus-visible {
@@ -529,7 +531,7 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
 }
 /* Pulled out, it slides down from under ours. */
 .tuck:has(.pulled) {
-  padding-bottom: calc(206px + (var(--n) - 1) * 84px);
+  padding-bottom: calc(172px + (var(--n) - 1) * 84px);
 }
 .tuck > #hero-card {
   z-index: 2;
@@ -559,7 +561,7 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   pointer-events: none;
 }
 .behind.pulled {
-  height: 290px;
+  height: 256px;
 }
 .behind-pull {
   position: absolute;
@@ -596,16 +598,24 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   object-position: bottom right;
 }
 .behind-info {
+  position: absolute;
   left: 22px;
   right: 22px;
-  bottom: 120px;
+  bottom: 114px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   font-size: 14px;
   line-height: 1.4;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.3s 0.15s;
 }
 .behind.pulled .behind-info {
   opacity: 1;
+  pointer-events: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .behind,
@@ -889,6 +899,17 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   transform-origin: 50% 100%;
 }
 
+@keyframes dog-flinch {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(7px) scaleY(0.95) rotate(-2deg); }
+  65% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+.dog-flinch {
+  animation: dog-flinch 460ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  transform-origin: 50% 100%;
+}
+
 /* A slip that turns up on the hero: the dog answering back, or what the
    sofa coughed up. Uses `rotate` so the pop-in's transform can't undo it. */
 .hero-note {
@@ -1055,14 +1076,19 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
 @keyframes sun-flare { 0%, 70%, 100% { opacity: 0.65; } 80% { opacity: 1; } }
 
 /* Seasonal homepage scrapbook dressing (ADR 0007: homepage only).
-   Two quiet pieces per holiday: one vintage sticker keepsake (tappable for a
-   torn-paper note) plus one bespoke companion accent. Wordmark tape stays
-   Post-it Yellow per DESIGN.md. */
+   One interactive Singaporean HDB scrapbook toy (plus a supporting accent)
+   per holiday that the dog reacts to. Wordmark tape stays Post-it Yellow per
+   DESIGN.md. */
 #hero-card.hero-card--festive {
   isolation: isolate;
   overflow: visible;
   container-type: inline-size;
-  --orange-x: min(21cqw, 101px);
+}
+#hero-card.hero-card--festive[data-festive="christmas"] {
+  padding-top: 38px;
+}
+#hero-card.hero-card--festive[data-festive="christmas"] #hero-badge {
+  top: 28px;
 }
 #hero-card.hero-card--festive :is(.haze, .sky-rain, .sky-flash, .sky-heat) {
   border-radius: inherit;
@@ -1079,20 +1105,79 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
 #hero-card.hero-card--festive #hero-badge {
   z-index: 3;
 }
-/* Deepavali's diya sits bottom-right, so the live weather tag moves bottom-left. */
-#hero-card.hero-card--festive[data-festive="deepavali"] .sky-tag {
+#hero-card.hero-card--rattling {
+  animation: festive-window-rattle 420ms linear;
+}
+@keyframes festive-window-rattle {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-2px, 1px) rotate(-0.25deg); }
+  30% { transform: translate(2.5px, -1px) rotate(0.25deg); }
+  45% { transform: translate(-2px, -1px); }
+  60% { transform: translate(1.5px, 1px) rotate(0.18deg); }
+  78% { transform: translate(-1px, 0); }
+}
+
+/* Clipped layer strictly behind the dog cutout and text (z-index: -1 inside
+   #hero-card's isolation context) for kolams, candlelight and sky fireworks. */
+.festive-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Keep the live NEA weather tag clear of bottom-corner toys. */
+#hero-card.hero-card--festive[data-festive="christmas"] {
+  padding-top: 46px;
+}
+#hero-card.hero-card--festive[data-festive="christmas"] #hero-badge {
+  top: 43px;
+}
+#hero-card.hero-card--festive[data-festive="christmas"] .sky-tag,
+#hero-card.hero-card--festive[data-festive="hari-raya"] .sky-tag {
   left: 14px;
   right: auto;
   rotate: -1.5deg;
 }
+#hero-card.hero-card--festive[data-festive="cny"] .sky-tag {
+  left: 16px;
+  right: auto;
+  top: auto;
+  bottom: 156px;
+  rotate: -1.5deg;
+}
+#hero-card.hero-card--festive.hero-card--duo[data-festive="cny"] .sky-tag {
+  top: auto;
+  right: auto;
+  left: 14px;
+  bottom: 14px;
+  rotate: -1.5deg;
+}
+#hero-card.hero-card--festive[data-festive="deepavali"] .sky-tag {
+  left: 14px;
+  right: auto;
+  bottom: 92px;
+  rotate: -1.5deg;
+}
+
 #hero-card.hero-card--festive[data-festive="new-year"] .hero-note,
 #hero-card.hero-card--festive[data-festive="cny"] .hero-note,
-#hero-card.hero-card--festive[data-festive="hari-raya"] .hero-note,
 #hero-card.hero-card--festive[data-festive="national-day"] .hero-note {
   left: auto;
   right: 17px;
   rotate: 2deg;
 }
+#hero-card.hero-card--festive:has(.sky-tag)[data-festive="new-year"] .hero-note,
+#hero-card.hero-card--festive:has(.sky-tag)[data-festive="national-day"] .hero-note {
+  bottom: 54px;
+}
+#hero-card.hero-card--festive:has(.sky-tag)[data-festive="christmas"] .hero-note,
+#hero-card.hero-card--festive:has(.sky-tag)[data-festive="hari-raya"] .hero-note {
+  bottom: 54px;
+}
+
 .festive-post text,
 .festive-cancel text {
   font-family: var(--font-sans);
@@ -1105,7 +1190,7 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   border: 0;
   background: none;
   cursor: pointer;
-  filter: drop-shadow(0 2px 2px rgb(64 37 15 / 0.34));
+  filter: drop-shadow(0 3px 4px rgb(40 28 14 / 0.3));
   transform: rotate(var(--angle, 0deg));
   transition: scale 220ms cubic-bezier(0.16, 1, 0.3, 1), translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: center;
@@ -1140,84 +1225,258 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   pointer-events: none;
   user-select: none;
 }
-.festive-plaid,
 .festive-striped {
   z-index: 2;
   opacity: 0.92;
   filter: drop-shadow(0 1px 1px rgb(58 35 20 / 0.16));
 }
-.festive-packet,
-.festive-moon {
-  z-index: 2;
-  filter: drop-shadow(0 2px 2px rgb(55 35 16 / 0.28));
-}
-/* Chalk and ink sit directly on the hero colour, behind the dog cutout. */
-.festive-kolam,
-.festive-post {
-  z-index: -1;
-}
 
-/* Christmas: gingham bells + crooked tartan washi tape */
-.festive-bells {
-  width: clamp(67px, 15cqw, 100px);
-  left: calc(50% + min(15cqw, 76px));
-  bottom: 216px;
-  --angle: 11deg;
-}
-.festive-plaid {
-  width: clamp(72px, 15cqw, 97px);
-  left: -16px;
-  top: 1px;
-  transform: rotate(-33deg);
-}
-
-/* New Year: curling Jan calendar pinned with Post-it tape + Towner postmark */
-.festive-calendar {
-  width: clamp(59px, 13cqw, 86px);
-  top: 97px;
-  right: 11%;
-  --angle: 6deg;
-}
-.festive-calendar::after {
-  content: "";
+.festive-scrap {
   position: absolute;
-  top: -3%;
-  left: 24%;
-  width: 53%;
-  height: 16%;
-  transform: rotate(-12deg);
-  background: var(--color-tape);
-  opacity: 0.8;
-  clip-path: polygon(0 2%, 100% 0, 97% 18%, 100% 38%, 98% 52%, 100% 74%, 98% 84%, 100% 100%, 1% 98%, 3% 81%, 0 72%, 2% 53%, 0 40%, 3% 21%);
+  z-index: 4;
   pointer-events: none;
+  clip-path: polygon(8% 0, 94% 12%, 100% 88%, 14% 100%, 0 45%);
+  animation: festive-scrap-fly 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes festive-scrap-fly {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); }
+}
+
+/* Christmas: taped fairy lights + 3-tap kraft present -> blue squirrel */
+.festive-wire {
+  top: 0;
+  left: 6px;
+  right: 6px;
+  height: 38px;
+  filter: none;
+  --angle: 0deg;
+}
+.festive-wire::before { inset: -3px 0 -6px; }
+.festive-wire:hover { translate: none; scale: none; }
+.festive-wire svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.festive-bulb-glow {
+  filter: blur(4px);
+  transition: opacity 220ms ease;
+}
+.festive-wire--twinkle .festive-bulb:nth-of-type(odd) {
+  animation: festive-bulb-twinkle 1.3s ease-in-out infinite alternate;
+}
+.festive-wire--twinkle .festive-bulb:nth-of-type(even) {
+  animation: festive-bulb-twinkle 1.3s ease-in-out 0.65s infinite alternate;
+}
+.festive-wire--chewed .festive-bulb { opacity: 0.28; }
+.festive-wire--chewed .festive-bulb:nth-of-type(3) {
+  opacity: 1;
+  animation: festive-bulb-flicker 1.1s steps(2) infinite;
+}
+@keyframes festive-bulb-twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes festive-bulb-flicker { 0%, 40%, 100% { opacity: 0.25; } 50%, 70% { opacity: 1; } }
+
+.festive-present {
+  right: 22px;
+  bottom: 18px;
+  width: clamp(92px, 19cqw, 128px);
+  --angle: 4deg;
+}
+.festive-present--rip1 { animation: festive-box-shake 340ms ease; }
+.festive-present--rip2 { animation: festive-box-shake-hard 380ms ease; }
+.festive-present--prize {
+  --angle: -5deg;
+  animation: festive-prize-pop 460ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes festive-box-shake {
+  0%, 100% { transform: rotate(var(--angle)); }
+  25% { transform: rotate(-7deg) scale(1.06); }
+  55% { transform: rotate(9deg) scale(0.97); }
+  80% { transform: rotate(1deg); }
+}
+@keyframes festive-box-shake-hard {
+  0%, 100% { transform: rotate(var(--angle)); }
+  20% { transform: rotate(-12deg) translateY(-6px) scale(1.09); }
+  50% { transform: rotate(13deg) scale(0.95); }
+  75% { transform: rotate(-6deg); }
+}
+@keyframes festive-prize-pop {
+  0% { transform: scale(0.35) rotate(14deg) translateY(18px); opacity: 0.2; }
+  100% { transform: scale(1) rotate(var(--angle)) translateY(0); opacity: 1; }
+}
+
+/* New Year: tear-off daily wall calendar pad + quiet sky fireworks + postmark */
+.festive-ny-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .festive-post {
   width: clamp(71px, 15cqw, 99px);
-  bottom: 28px;
+  bottom: 24px;
   left: 5%;
   color: #fff1ce;
-  opacity: 0.64;
+  opacity: 0.6;
   transform: rotate(-16deg);
 }
+.festive-pad {
+  right: 24px;
+  bottom: 120px;
+  width: clamp(72px, 14.5cqw, 94px);
+  aspect-ratio: 98 / 112;
+  --angle: 5deg;
+  filter: none;
+}
+.festive-pad-stack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-cream);
+  border-radius: 6px;
+  box-shadow: 0 4px 0 #d5c7ad, 0 8px 14px rgb(30 32 25 / 0.28);
+}
+.festive-pad-stack::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 24%;
+  width: 52%;
+  height: 15px;
+  background: color-mix(in srgb, var(--color-tape) 88%, transparent);
+  transform: rotate(-8deg);
+  clip-path: polygon(0 8%, 100% 0, 96% 50%, 100% 100%, 4% 92%, 0 52%);
+  z-index: 4;
+}
+.festive-pad-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: #fcf8ef;
+  border-radius: 6px;
+  border: 1.5px solid #d5c7ad;
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.festive-pad-head {
+  background: var(--color-biro);
+  color: var(--color-cream);
+  font: 600 10.5px/1 var(--font-sans);
+  letter-spacing: 0.1em;
+  padding: 6px 4px 5px;
+  text-transform: uppercase;
+}
+.festive-pad-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+}
+.festive-pad-num {
+  font: 400 clamp(26px, 6cqw, 40px)/0.9 var(--font-serif);
+  color: var(--color-biro);
+  font-variant-numeric: tabular-nums;
+}
+.festive-pad-sub {
+  font: 600 clamp(9px, 2.5cqw, 10px)/1.1 var(--font-sans);
+  letter-spacing: 0.02em;
+  color: var(--color-label);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.festive-pad-sheet--tearing {
+  z-index: 5;
+  pointer-events: none;
+  animation: festive-tear-sheet 680ms cubic-bezier(0.32, 0.08, 0.6, 1) forwards;
+}
+@keyframes festive-tear-sheet {
+  0% { transform: rotate(0deg) translate(0, 0); opacity: 1; }
+  30% { transform: rotate(-16deg) translate(-8px, 12px) skewX(6deg); opacity: 1; }
+  100% { transform: rotate(-42deg) translate(-48px, 165px) scale(0.86); opacity: 0; }
+}
 
-/* Chinese New Year: painted mandarins + peeking crimson ang bao */
-.festive-oranges {
-  width: clamp(79px, 17.3cqw, 116px);
-  right: calc(50% + var(--orange-x));
-  bottom: 12px;
+/* Chinese New Year: openable Singapore red-lid tart tub + flip-out ang bao */
+.festive-tub {
+  left: 20px;
+  bottom: 16px;
+  width: clamp(86px, 18cqw, 118px);
   --angle: -5deg;
+  transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1), scale 220ms cubic-bezier(0.16, 1, 0.3, 1), translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.festive-packet {
-  width: clamp(40px, 8.4cqw, 56px);
-  bottom: 43px;
-  right: calc(50% + var(--orange-x) + clamp(39px, 10cqw, 71px));
-  transform: rotate(-18deg);
+.festive-tub--open {
+  width: clamp(100px, 21cqw, 138px);
+}
+.festive-tub--rattle {
+  animation: festive-tub-rattle 460ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+@keyframes festive-tub-rattle {
+  0%, 100% { transform: rotate(var(--angle)); }
+  20% { transform: rotate(-11deg) translateY(-10px) scale(1.06); }
+  48% { transform: rotate(4deg) translateY(-4px); }
+  72% { transform: rotate(-8deg) translateY(-2px); }
+}
+.festive-angbao {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+  width: clamp(58px, 12cqw, 78px);
+  z-index: 2;
+  transform: rotate(7deg);
+}
+.festive-angbao-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  --angle: 0deg;
+}
+.festive-voucher {
+  position: absolute;
+  right: 0;
+  left: auto;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  white-space: nowrap;
+  padding: 6px 12px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border: 1.5px solid #c99a3c;
+  border-radius: 6px;
+  font: 600 1.125rem/1.05 var(--font-script);
+  text-align: center;
+  box-shadow: 0 4px 10px rgb(30 32 25 / 0.24);
+  transform: translateY(18px) scale(0.74);
+  transform-origin: right bottom;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+.festive-angbao--open .festive-voucher {
+  transform: translateY(0) rotate(-3deg) scale(1);
+  opacity: 1;
+}
+.hero-card--duo .festive-voucher {
+  bottom: auto;
+  top: calc(100% + 2px);
+  padding: 5px 10px;
+  transform: translateY(-10px) scale(0.74);
+  transform-origin: right top;
+}
+.hero-card--duo .festive-angbao--open .festive-voucher {
+  transform: translateY(0) rotate(-3deg) scale(1);
 }
 
-/* Hari Raya Puasa: hanging woven ketupat on twine + gold crescent seal */
+/* Hari Raya Puasa: swinging woven ketupat + blue Danish cookie tin roulette */
 .festive-ketupat {
-  width: clamp(46px, 10cqw, 67px);
-  top: 21px;
+  width: clamp(44px, 9.2cqw, 58px);
+  top: 14px;
   right: 26%;
   --angle: -5deg;
   transform-origin: 50% -20px;
@@ -1228,14 +1487,31 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   bottom: 94%;
   overflow: visible;
 }
-.festive-moon {
-  width: clamp(47px, 9.3cqw, 62px);
-  left: 5%;
-  bottom: 19px;
-  transform: rotate(-10deg);
+.festive-ketupat--swinging {
+  animation: festive-swing 950ms ease-in-out;
+}
+@keyframes festive-swing {
+  0%, 100% { rotate: 0deg; }
+  22% { rotate: 9deg; }
+  52% { rotate: -7deg; }
+  78% { rotate: 3deg; }
+}
+.festive-tin {
+  right: 22px;
+  bottom: 16px;
+  width: clamp(96px, 20cqw, 134px);
+  --angle: 4deg;
+}
+.festive-tin--pop {
+  animation: festive-tin-pop 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes festive-tin-pop {
+  0% { transform: scale(0.86) translateY(8px) rotate(var(--angle)); }
+  55% { transform: scale(1.07) translateY(-6px) rotate(1deg); }
+  100% { transform: scale(1) translateY(0) rotate(var(--angle)); }
 }
 
-/* National Day: vintage HDB postage stamp + postal cancel + striped washi + flypast */
+/* National Day: HDB stamp + postal cancel + striped washi + smoke flypast */
 .festive-stamp {
   width: clamp(69px, 15.4cqw, 103px);
   left: 5.2%;
@@ -1261,83 +1537,123 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
 }
 .festive-planes {
   position: absolute;
-  left: 9%;
-  bottom: 203px;
-  width: clamp(80px, 17cqw, 111px);
+  left: 0;
+  bottom: 180px;
+  width: clamp(135px, 28cqw, 195px);
   color: #fcf3d9;
   opacity: 0;
 }
 .festive-planes--flying {
-  animation: festive-fly 2.6s cubic-bezier(0.32, 0.08, 0.58, 0.96) both;
+  animation: festive-fly 2.5s cubic-bezier(0.28, 0.08, 0.58, 0.96) both;
 }
 @keyframes festive-fly {
-  0% { opacity: 0; transform: translate(-45%, 18px) rotate(-16deg) scale(0.35); }
-  15%, 80% { opacity: 0.9; }
-  100% { opacity: 0; transform: translate(96cqw, -36cqw) rotate(-19deg); }
+  0% { opacity: 0; transform: translate(-80%, 30px) rotate(-17deg) scale(0.45); }
+  12%, 82% { opacity: 0.94; }
+  100% { opacity: 0; transform: translate(102cqw, -38cqw) rotate(-19deg) scale(1.04); }
 }
 
-/* Deepavali: painted clay diya + chalk kolam corner flourish */
-.festive-diya {
-  width: clamp(65px, 13.5cqw, 91px);
-  right: 8.5%;
-  bottom: 7px;
-  --angle: 1deg;
+/* Deepavali: 2 chalk kolams + candlelight wash behind the dog + 3 flanking diyas */
+.festive-deepavali-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 55% at 50% 100%, rgb(255 190 92 / var(--glow, 0)), transparent 76%);
+  mix-blend-mode: screen;
+  transition: opacity 420ms ease;
 }
 .festive-kolam {
   color: #fff4d9;
-  opacity: 0.74;
-  width: clamp(85px, 19cqw, 128px);
-  right: 2.4%;
-  bottom: 16px;
-  transform: rotate(2deg);
+  opacity: var(--kopa, 0.16);
+  width: clamp(130px, 32cqw, 220px);
+  transition: opacity 550ms ease, transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.festive-kolam--right {
+  right: -18px;
+  bottom: -14px;
+  transform: rotate(6deg) scale(var(--kscale, 0.92));
+}
+.festive-kolam--left {
+  left: -32px;
+  bottom: -22px;
+  width: clamp(115px, 28cqw, 185px);
+  transform: rotate(-10deg) scale(var(--kscale, 0.92));
+}
+.festive-diya {
+  width: clamp(58px, 12cqw, 78px);
+  filter: brightness(0.62) saturate(0.42) drop-shadow(0 3px 4px rgb(30 32 25 / 0.3));
+  transition: scale 220ms cubic-bezier(0.16, 1, 0.3, 1), translate 220ms cubic-bezier(0.16, 1, 0.3, 1), filter 320ms ease;
+}
+.festive-diya[data-diya="0"] { left: 20px; bottom: 14px; --angle: -4deg; }
+.festive-diya[data-diya="1"] { right: 20px; bottom: 14px; --angle: 3deg; }
+.festive-diya[data-diya="2"] { right: 24px; top: 76px; width: clamp(50px, 10cqw, 66px); --angle: -6deg; }
+.festive-diya--lit {
+  filter: brightness(1.08) saturate(1.15) drop-shadow(0 0 14px rgb(255 196 86 / 0.8));
+}
+.festive-diya-halo {
+  position: absolute;
+  left: 8%;
+  top: -12%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 244 190 / 0.9), rgb(255 170 50 / 0.4) 55%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+.festive-diya--lit .festive-diya-halo {
+  opacity: 1;
+  animation: festive-flame-flicker 1.4s ease-in-out infinite alternate;
+}
+@keyframes festive-flame-flicker {
+  0% { transform: scale(0.92); opacity: 0.78; }
+  50% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(0.98); opacity: 0.86; }
 }
 
-.festive-ketupat--swinging {
-  animation: festive-swing 950ms ease-in-out;
-}
-@keyframes festive-swing {
-  0%, 100% { rotate: 0deg; }
-  22% { rotate: 9deg; }
-  52% { rotate: -7deg; }
-  78% { rotate: 3deg; }
-}
-
-/* Multi-dog (paired duo, buddies, or pack) safe corner placements so stickers never block portraits */
-.hero-card--duo .festive-bells { left: auto; right: 20px; bottom: auto; top: 64px; width: clamp(56px, 12cqw, 80px); }
+/* Multi-dog (paired duo, buddies, or pack) safe placements clear of portraits */
+.hero-card--duo .festive-present { right: 16px; top: 88px; bottom: auto; width: clamp(66px, 13.5cqw, 92px); }
+.hero-card--duo .festive-pad { top: 68px; bottom: auto; right: 18px; width: clamp(64px, 13cqw, 84px); }
+.hero-card--duo .festive-tub { left: auto; right: clamp(74px, 14.5cqw, 96px); top: 68px; bottom: auto; width: clamp(56px, 12cqw, 76px); }
+.hero-card--duo .festive-tub--open { width: clamp(66px, 14cqw, 88px); }
+.hero-card--duo .festive-angbao { right: 16px; top: 68px; bottom: auto; width: clamp(44px, 9.5cqw, 58px); }
+.hero-card--duo .festive-ketupat { right: 28%; }
+.hero-card--duo .festive-tin { right: 16px; top: 68px; bottom: auto; width: clamp(68px, 14cqw, 92px); }
 .hero-card--duo .festive-stamp { left: auto; right: 20px; bottom: auto; top: 64px; width: clamp(58px, 12cqw, 82px); --angle: 6deg; }
 .hero-card--duo .festive-cancel { left: -75%; top: -14%; transform: rotate(-14deg); }
-.hero-card--duo .festive-oranges { right: 18px; left: auto; top: 64px; bottom: auto; width: clamp(60px, 12cqw, 82px); }
-.hero-card--duo .festive-packet { right: 72px; left: auto; top: 56px; bottom: auto; width: clamp(32px, 6.8cqw, 44px); }
-.hero-card--duo .festive-diya { right: 18px; top: 62px; bottom: auto; width: clamp(56px, 11.5cqw, 78px); }
-.hero-card--duo .festive-kolam { right: 6px; top: 54px; bottom: auto; width: clamp(72px, 16cqw, 104px); }
-.hero-card--duo .festive-calendar { top: 64px; right: 20px; width: clamp(52px, 11cqw, 74px); }
-.hero-card--duo .festive-ketupat { right: 28%; }
+.hero-card--duo .festive-diya[data-diya="0"] { left: 10px; bottom: 10px; width: clamp(46px, 9.5cqw, 60px); }
+.hero-card--duo .festive-diya[data-diya="1"] { right: 10px; bottom: 10px; width: clamp(46px, 9.5cqw, 60px); }
+.hero-card--duo .festive-diya[data-diya="2"] { right: 16px; top: 66px; width: clamp(46px, 9.5cqw, 58px); }
 
 /* Empty sofa & away backpack adjustments */
-.hero-card--vacant .festive-calendar { top: auto; bottom: clamp(116px, 34cqw, 170px); right: 6%; }
-.hero-card--vacant .festive-bells { left: auto; right: 14%; bottom: clamp(96px, 31cqw, 177px); }
-.hero-card--vacant .festive-ketupat { width: 54px; right: 155px; top: 20px; }
-.hero-card--vacant .festive-oranges { left: max(32px, 8%); right: auto; }
-.hero-card--vacant .festive-packet { left: max(16px, 5%); right: auto; }
-.hero-card--vacant .festive-post { bottom: 27px; left: 3%; }
+.hero-card--vacant .festive-present { right: 18px; bottom: 16px; }
+.hero-card--vacant .festive-pad { top: auto; bottom: clamp(106px, 31cqw, 155px); right: 6%; }
+.hero-card--vacant .festive-post { bottom: 24px; left: 3%; }
+.hero-card--vacant .festive-ketupat { width: 54px; right: 24px; top: auto; bottom: 148px; }
+.hero-card--vacant .festive-cord { display: none; }
+.hero-card--vacant .festive-diya[data-diya="2"] { top: auto; bottom: 186px; right: 24px; }
 .hero-card--vacant .festive-stamp { bottom: clamp(100px, 30cqw, 165px); }
 .hero-card--vacant .festive-planes { bottom: clamp(126px, 34cqw, 202px); }
 
 @container (max-width: 590px) {
-  .festive-plaid { left: -12px; top: 3px; }
-  .festive-bells { bottom: min(60cqw, 220px); left: calc(50% + min(17.5cqw, 75px)); }
-  .festive-calendar { right: 9%; top: 76px; }
+  #hero-card.hero-card--festive:not(.hero-card--duo)[data-festive="cny"] .sky-tag {
+    bottom: 112px;
+    left: 14px;
+  }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-present { right: 10px; bottom: 12px; top: auto; width: clamp(68px, 21cqw, 86px); }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-pad { right: 12px; top: auto; bottom: 205px; width: clamp(64px, 17.5cqw, 74px); }
+  .hero-card--duo .festive-pad { right: 14px; top: 64px; bottom: auto; width: clamp(64px, 18cqw, 78px); }
   .festive-post { left: 2%; bottom: 12px; }
-  .festive-oranges { left: 8%; right: auto; }
-  .festive-packet { left: 4%; right: auto; bottom: 39px; }
-  .festive-ketupat { top: 52px; right: 23px; bottom: auto; width: clamp(45px, 10cqw, 54px); --angle: 3deg; }
-  .festive-cord { width: 26px; left: calc(46.5% - 13px); }
-  .festive-moon { left: 3%; bottom: 14px; }
+  #hero-card:not(.hero-card--duo) .festive-tub { left: 10px; bottom: 10px; width: clamp(72px, 21cqw, 92px); }
+  #hero-card:not(.hero-card--duo) .festive-tub--open { width: clamp(84px, 24cqw, 108px); }
+  #hero-card:not(.hero-card--duo) .festive-angbao { right: 12px; bottom: 12px; width: clamp(48px, 14cqw, 62px); }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-ketupat { top: auto; bottom: 220px; right: 12px; width: clamp(42px, 11cqw, 52px); --angle: 3deg; }
+  .festive-cord { display: none; }
+  #hero-card:not(.hero-card--duo) .festive-tin { right: 10px; left: auto; bottom: 12px; width: clamp(78px, 23cqw, 100px); }
   .festive-stamp { left: 2.5%; bottom: min(46cqw, 177px); }
   .festive-planes { bottom: min(50cqw, 190px); }
   .festive-cancel { width: 125%; left: 21%; top: -48%; transform: rotate(-40deg); }
@@ -1345,25 +1661,25 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
     transform-origin: 111px 33px;
     transform: rotate(36deg);
   }
-  .festive-diya { right: 6%; bottom: 5px; }
-  .festive-kolam { bottom: 30px; right: 1.5%; width: clamp(70px, 19cqw, 95px); }
-  .hero-card--duo .festive-ketupat { right: 18px; }
+  .festive-diya[data-diya="0"] { left: 10px; bottom: 10px; width: clamp(48px, 14cqw, 62px); }
+  .festive-diya[data-diya="1"] { right: 10px; bottom: 10px; width: clamp(48px, 14cqw, 62px); }
+  #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-diya[data-diya="2"] { right: 14px; top: auto; bottom: 254px; width: clamp(44px, 12cqw, 56px); }
+  .hero-card--duo .festive-diya[data-diya="2"] { top: 66px; }
+  .hero-card--vacant .festive-diya[data-diya="2"] { top: auto; bottom: 208px; right: 14px; width: clamp(44px, 12cqw, 56px); }
+  .hero-card--duo .festive-ketupat { right: 108px; top: 64px; }
   .hero-card--vacant .festive-post { bottom: clamp(95px, 30cqw, 146px); }
   .hero-card--vacant .festive-stamp { bottom: clamp(98px, 28cqw, 143px); }
   .hero-card--vacant .festive-cancel { left: 53%; top: -30%; transform: rotate(3deg); width: 132%; }
   .hero-card--vacant .festive-ketupat { top: auto; bottom: clamp(100px, 32cqw, 160px); right: 10%; }
   .hero-card--vacant .festive-cord { display: none; }
-  .hero-card--vacant .festive-kolam { bottom: clamp(55px, 20cqw, 95px); right: 3%; }
-  .hero-card--vacant .festive-diya { bottom: clamp(32px, 11cqw, 60px); right: 5%; }
 }
 
 @container (max-width: 380px) {
-  .festive-ketupat { right: 17px; top: 45px; }
-  .festive-cord { width: 23px; left: calc(46.5% - 11.5px); }
+  .hero-card--duo .festive-ketupat { right: 104px; top: 64px; }
   .festive-stamp { bottom: min(48cqw, 170px); }
   #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-cancel { left: -11%; top: -44%; width: 118%; transform: rotate(-56deg); }
   #hero-card:not(.hero-card--vacant):not(.hero-card--duo) .festive-cancel :is(.festive-cancel-rules, .festive-cancel-date) { transform: rotate(52deg); }
-  .hero-card--vacant .festive-calendar { bottom: 106px; }
+  .hero-card--vacant .festive-pad { bottom: 104px; }
   .hero-card--vacant .festive-post { bottom: 100px; }
   .hero-card--duo .festive-post { width: clamp(57px, 20cqw, 70px); left: 2.5%; bottom: 10px; }
 }
@@ -1518,8 +1834,21 @@ entry-reactions:not(.has-reactions) .reaction-toggle[aria-expanded="true"] { opa
   .haze i,
   .sky-flash,
   .sky-heat::before,
+  .dog-flinch,
+  .hero-card--rattling,
   .festive-planes--flying,
-  .festive-ketupat--swinging {
+  .festive-ketupat--swinging,
+  .festive-wire--twinkle .festive-bulb:nth-of-type(odd),
+  .festive-wire--twinkle .festive-bulb:nth-of-type(even),
+  .festive-wire--chewed .festive-bulb:nth-of-type(3),
+  .festive-present--rip1,
+  .festive-present--rip2,
+  .festive-present--prize,
+  .festive-tub--rattle,
+  .festive-tin--pop,
+  .festive-diya--lit .festive-diya-halo,
+  .festive-pad-sheet--tearing,
+  .festive-scrap {
     animation: none;
   }
 

@@ -46,7 +46,7 @@ const dateFor = (g: (typeof all)[number]) =>
   title="Guests · The Towner Godpawrents"
   description="Every dog who's stayed with us so far, and the diary of each visit."
 >
-  <Nav />
+  <Nav slot="nav" />
 
   <a href="/" class="entrance entrance-delay-1 relative mt-8 inline-block text-sm font-semibold text-label transition-colors duration-200 hover:text-ink before:content-[''] before:absolute before:-inset-y-3 before:inset-x-0">
     ← Back to today
@@ -146,5 +146,5 @@ const dateFor = (g: (typeof all)[number]) =>
     })();
   </script>
 
-  <Footer />
+  <Footer slot="footer" />
 </Layout>

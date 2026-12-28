@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { festiveJs, occasions, resolveFestive } from "./festive.ts";
@@ -77,4 +78,89 @@ test("serialized festiveJs runs standalone in an isolated browser-like context",
   const match = fn("2027-02-06", occasions, null);
   assert.equal(match.active?.id, "cny");
   assert.equal(match.dayName, "Chinese New Year");
+});
+
+test("all 6 occasions carry house-voice copy without em dashes or banned particles", () => {
+  assert.equal(occasions.length, 6);
+  for (const occ of occasions) {
+    const allCopy = [
+      occ.peel,
+      occ.defaultDayName,
+      occ.rummageLine,
+      occ.leftoverLine,
+      occ.propAria,
+      ...occ.patLines,
+      ...occ.propNotes,
+      ...(occ.voucherLines ?? []),
+    ];
+    for (const line of allCopy) {
+      assert.ok(line.trim().length > 0, `${occ.id} has empty copy`);
+      assert.equal(/[—–]/.test(line), false, `${occ.id} copy uses a dash: "${line}"`);
+      assert.equal(/\b(lah|leh|lor|sia)\b/i.test(line), false, `${occ.id} uses banned Singlish particle: "${line}"`);
+    }
+  }
+  const cny = occasions.find((o) => o.id === "cny");
+  assert.ok((cny?.voucherLines?.length ?? 0) >= 3);
+  for (const v of cny?.voucherLines ?? []) {
+    assert.ok(v.length <= 16, `CNY voucher "${v}" should stay one short handwritten line`);
+  }
+});
+
+function extractMediaBlocks(css: string, header: string): string[] {
+  const blocks: string[] = [];
+  let from = 0;
+  while (true) {
+    const start = css.indexOf(header, from);
+    if (start === -1) break;
+    const open = css.indexOf("{", start);
+    if (open === -1) break;
+    let depth = 0;
+    let i = open;
+    for (; i < css.length; i++) {
+      if (css[i] === "{") depth++;
+      else if (css[i] === "}") {
+        depth--;
+        if (depth === 0) break;
+      }
+    }
+    blocks.push(css.slice(open + 1, i));
+    from = i + 1;
+  }
+  return blocks;
+}
+
+test("interactive festive and drop-in regressions stay guarded in index.astro and global.css", () => {
+  const indexSrc = readFileSync(new URL("../pages/index.astro", import.meta.url), "utf8");
+  const cssSrc = readFileSync(new URL("../styles/global.css", import.meta.url), "utf8");
+
+  // New Year fireworks must not mount a transparent overlay that swallows diary links.
+  assert.equal(indexSrc.includes("festive-sky-hit"), false);
+  assert.equal(cssSrc.includes(".festive-sky-hit"), false);
+
+  // Christmas lights must target <g class="festive-bulb"> with nth-of-type and honour reduced motion.
+  assert.ok(cssSrc.includes(".festive-wire--chewed .festive-bulb:nth-of-type(3)"));
+  const reducedBlocks = extractMediaBlocks(cssSrc, "@media (prefers-reduced-motion: reduce)");
+  assert.ok(reducedBlocks.length > 0);
+  const reducedNoneRules = reducedBlocks
+    .flatMap((block) => Array.from(block.matchAll(/([^{}]+)\{[^}]*animation:\s*none\b[^}]*\}/g), (m) => m[1]))
+    .join("\n");
+  assert.ok(reducedNoneRules.includes(".festive-wire--twinkle .festive-bulb:nth-of-type(odd)"));
+  assert.ok(reducedNoneRules.includes(".festive-wire--twinkle .festive-bulb:nth-of-type(even)"));
+  assert.ok(reducedNoneRules.includes(".festive-wire--chewed .festive-bulb:nth-of-type(3)"));
+
+  // Collapsed drop-in card details stay inert for assistive tech until expanded.
+  assert.ok(indexSrc.includes('<div class="behind-info" inert>'));
+  assert.ok(indexSrc.includes("info.inert = !open"));
+
+  // Both reactDog() and the pat-dog click handler must clear dog-hop and dog-flinch before replaying.
+  const reactDogBody = indexSrc.slice(
+    indexSrc.indexOf("function reactDog("),
+    indexSrc.indexOf("function spawnScraps("),
+  );
+  const patHandlerBody = indexSrc.slice(
+    indexSrc.indexOf('b.className = "pat-dog'),
+    indexSrc.indexOf("photosEl.appendChild(b);"),
+  );
+  assert.ok(reactDogBody.includes('img.classList.remove("dog-hop", "dog-flinch")'));
+  assert.ok(patHandlerBody.includes('img.classList.remove("dog-hop", "dog-flinch")'));
 });

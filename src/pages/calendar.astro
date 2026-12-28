@@ -43,7 +43,7 @@ const anyDropIn = stays.some((s) => s.dropIn);
   title="Calendar · The Towner Godpawrents"
   description="Which dogs are coming to stay, and when."
 >
-  <Nav />
+  <Nav slot="nav" />
 
   <a href="/" class="entrance entrance-delay-1 relative mt-8 inline-block text-sm font-semibold text-label transition-colors duration-200 hover:text-ink before:content-[''] before:absolute before:-inset-y-3 before:inset-x-0">
     ← Back to today
@@ -199,7 +199,7 @@ const anyDropIn = stays.some((s) => s.dropIn);
     })}
   </div>
 
-  <Footer />
+  <Footer slot="footer" />
 </Layout>
 
 <script is:inline>
