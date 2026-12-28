@@ -27,6 +27,15 @@ stays:
 
 ## 28 Dec
 
+### 2:27pm
+
+<!-- entry-id: e399 -->
+<!-- no-time -->
+
+Milk gave Weiwen a warm welcome.
+
+![Milk jumping up to greet Weiwen at the front door](./milk/milk-welcomes-weiwen.mp4)
+
 ### 12:40pm
 
 <!-- entry-id: e388 -->
