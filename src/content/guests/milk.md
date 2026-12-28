@@ -25,6 +25,16 @@ stays:
     checkOut: 2026-12-30
 ---
 
+## 28 Dec
+
+### 9:45am
+
+<!-- entry-id: e387 -->
+
+The ball launcher helps stop Milk from whining.
+
+![Milk playing with a ball launcher](./milk/milk-ball-launcher.mp4)
+
 ## 5 Dec
 
 ### 10:06am
