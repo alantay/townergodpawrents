@@ -11,16 +11,18 @@ import { Image } from "astro:assets";
 import sofaCutout from "../assets/sofa-cutout-v2.png";
 import awayBackpack from "../assets/away-backpack.png";
 import portrait from "../assets/alan-weiwen-portrait.jpg";
-import festiveBells from "../assets/festive/bells.webp";
-import festiveCalendar from "../assets/festive/calendar.webp";
-import festiveOranges from "../assets/festive/oranges.webp";
+import festivePresent from "../assets/festive/present.webp";
+import festiveSquirrel from "../assets/festive/squirrel.webp";
+import festiveTartTub from "../assets/festive/tart-tub.webp";
+import festiveTartTubOpen from "../assets/festive/tart-tub-open.webp";
+import festiveTinClosed from "../assets/festive/tin-closed.webp";
+import festiveTinSewing from "../assets/festive/tin-sewing.webp";
+import festiveTinKuih from "../assets/festive/tin-kuih.webp";
 import festiveKetupat from "../assets/festive/ketupat.webp";
 import festiveStamp from "../assets/festive/stamp.webp";
 import festiveDiya from "../assets/festive/diya.webp";
-import festiveTartan from "../assets/festive/tartan.webp";
 import festiveStripe from "../assets/festive/stripe.webp";
 import festiveAngBao from "../assets/festive/ang-bao.webp";
-import festiveCrescent from "../assets/festive/crescent.webp";
 import { getCollection } from "astro:content";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -212,17 +214,20 @@ const guestsJson = JSON.stringify(guestsForClient).replace(/</g, "\\u003c");
 const awayJson = JSON.stringify(awaySpells).replace(/</g, "\\u003c");
 warnOnExpiringOccasions(buildDay);
 const occasionsJson = JSON.stringify(occasions).replace(/</g, "\\u003c");
+const festiveImg = (m: ImageMetadata) => ({ src: m.src, width: m.width, height: m.height });
 const festiveAssetsJson = JSON.stringify({
-  bells: festiveBells.src,
-  calendar: festiveCalendar.src,
-  oranges: festiveOranges.src,
-  ketupat: festiveKetupat.src,
-  stamp: festiveStamp.src,
-  diya: festiveDiya.src,
-  tartan: festiveTartan.src,
-  stripe: festiveStripe.src,
-  angBao: festiveAngBao.src,
-  crescent: festiveCrescent.src,
+  present: festiveImg(festivePresent),
+  squirrel: festiveImg(festiveSquirrel),
+  tartTub: festiveImg(festiveTartTub),
+  tartTubOpen: festiveImg(festiveTartTubOpen),
+  tinClosed: festiveImg(festiveTinClosed),
+  tinSewing: festiveImg(festiveTinSewing),
+  tinKuih: festiveImg(festiveTinKuih),
+  ketupat: festiveImg(festiveKetupat),
+  stamp: festiveImg(festiveStamp),
+  diya: festiveImg(festiveDiya),
+  stripe: festiveImg(festiveStripe),
+  angBao: festiveImg(festiveAngBao),
 }).replace(/</g, "\\u003c");
 
 const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
@@ -233,7 +238,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
 ---
 
 <Layout>
-  <Nav />
+  <Nav slot="nav" />
 
   <div id="home-app" class="mt-8" hidden></div>
 
@@ -273,7 +278,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
       <h2 class="font-serif text-[32px] leading-none">Past guests</h2>
       <a
         href="/guests"
-        class="inked font-semibold text-[0.8125rem] border-[1.5px] border-line px-[13px] py-1.5 rounded-full before:content-[''] before:absolute before:-top-[5px] before:-bottom-[5px] before:inset-x-0"
+        class="inked font-semibold text-[0.8125rem] border-[1.5px] border-line px-[13px] py-1.5 rounded-full before:content-[''] before:absolute before:-top-[7px] before:-bottom-[7px] before:inset-x-0"
       >
         See all
       </a>
@@ -282,7 +287,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
     <div id="past-preview-app"></div>
   </section>
 
-  <Footer />
+  <Footer slot="footer" />
 
   <!-- Templates keep unused portraits from downloading. -->
   {guests.map((g) => (
@@ -605,13 +610,18 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         return away
           .map((d, i) => {
             var place = PLACE[d.sex] || "At home.";
+            var dayText = goingHome(d, today) ? "Last day today" : stayDay(stayOn(d, today), today);
             return '<div class="behind" style="background:' + d.bgColor + ";--i:" + (away.length - 1 - i) + '">' +
               '<button type="button" class="behind-pull" aria-expanded="false" aria-label="' + esc(d.name) + ". " + place + ' Pull out the card"></button>' +
               '<span class="behind-name" aria-hidden="true">' + esc(d.name) + "</span>" +
               '<span class="behind-line" aria-hidden="true">' + place + " We pop over.</span>" +
               '<span class="behind-dog" id="behind-photo-' + i + '" aria-hidden="true"></span>' +
-              // The full-diary pill under the cards already links each drop-in.
-              '<span class="behind-info">' + (goingHome(d, today) ? "Last day today" : stayDay(stayOn(d, today), today)) + "</span>" +
+              '<div class="behind-info" inert>' +
+              (dayText ? "<span>" + esc(dayText) + "</span>" : "") +
+              '<a href="/guests/' + esc(d.id) + '" class="fact-chip diary-link-chip behind-diary-link" tabindex="-1">' +
+              esc(d.name) + "&rsquo;s diary" +
+              '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              "</a></div>" +
               "</div>";
           })
           .join("");
@@ -627,18 +637,23 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         wrap.innerHTML = tuckHTML(away, today);
         wrap.appendChild(card);
         away.forEach((d, i) => insertPhoto(d.id, document.getElementById("behind-photo-" + i), "120px"));
+        function setPulled(el, open) {
+          el.classList.toggle("pulled", open);
+          var btn = el.querySelector(".behind-pull");
+          if (btn) btn.ariaExpanded = open;
+          var info = el.querySelector(".behind-info");
+          if (info) info.inert = !open;
+          var link = el.querySelector(".behind-diary-link");
+          if (link) link.tabIndex = open ? 0 : -1;
+        }
         wrap.querySelectorAll(".behind-pull").forEach((b) =>
           b.addEventListener("click", function () {
-            var open = b.parentNode.classList.toggle("pulled");
-            b.ariaExpanded = open;
+            setPulled(b.parentNode, !b.parentNode.classList.contains("pulled"));
           })
         );
         card.addEventListener("click", function (e) {
           if (e.target.closest && e.target.closest(".festive-prop")) return;
-          wrap.querySelectorAll(".pulled").forEach((p) => {
-            p.classList.remove("pulled");
-            p.firstChild.ariaExpanded = false;
-          });
+          wrap.querySelectorAll(".pulled").forEach((p) => setPulled(p, false));
         }, true);
       }
 
@@ -670,8 +685,13 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         if (!pair) {
           var stay = stayOn(live[0], today);
           var href = "/guests/" + live[0].id;
-          chips.push({ label: stayLabel(stay), href: href });
-          if (stayDay(stay, today)) chips.push({ label: stayDay(stay, today), href: href });
+          var range = stayLabel(stay);
+          var day = stayDay(stay, today);
+          chips.push({
+            label: day ? range + " · " + day : range,
+            href: href,
+            aria: "Read " + live[0].name + "'s diary (" + (day ? range + ", " + day : range) + ")",
+          });
           if (live[0].badge) chips.push({ label: live[0].badge, tape: true });
         } else {
           live.forEach((d) => {
@@ -687,7 +707,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
               // The cut-outs are pat buttons now, so the dog's own pills
               // are the way into its diary.
               (c.href
-                ? '<a href="' + esc(c.href) + '" class="fact-chip diary-link-chip transition-transform duration-250 hover:scale-[1.04]">' + esc(c.label) + '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+                ? '<a href="' + esc(c.href) + '"' + (c.aria ? ' aria-label="' + esc(c.aria) + '"' : "") + ' class="fact-chip diary-link-chip transition-transform duration-250 hover:scale-[1.04]">' + esc(c.label) + '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
                 : (c.tape ? '<span class="badge-tape">' : '<span class="fact-chip">') + esc(c.label) + "</span>")
           )
           .join("");
@@ -945,7 +965,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
               "</div>" +
               mediaHTML +
               textHTML +
-              (e.credit ? '<p class="mt-3 text-xs opacity-35' + (e.media.length ? " text-center" : "") + '">' + creditHtml(e.credit) + "</p>" : "") +
+              (e.credit ? '<p class="mt-3 text-xs opacity-70' + (e.media.length ? " text-center" : "") + '">' + creditHtml(e.credit) + "</p>" : "") +
               '<entry-reactions data-guest="' + esc(e.owner) + '" data-entry="' + esc(e.entryId) + '"></entry-reactions></article>'
             );
           })
@@ -1309,22 +1329,11 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
       }
 
       // ---- festive layer (homepage only, ADR 0007) ----
-      // Two quiet scrapbook pieces per occasion: one vintage sticker keepsake
-      // (tappable for a torn-paper note) plus one bespoke supporting accent
-      // (washi scrap, ink postmark, ang bao, twine + crescent seal, postal
-      // cancel + striped washi, or chalk kolam). Wordmark tape stays Post-it
+      // One interactive Singaporean scrapbook toy (plus a supporting accent)
+      // per occasion that the dog reacts to. Wordmark tape stays Post-it
       // Yellow per DESIGN.md; only the handwritten peel word changes.
       // Everything appends after #hero-photos so dogSays() keeps its sibling.
       var FESTIVE_ASSETS = JSON.parse(document.getElementById("festive-assets").textContent);
-
-      var FESTIVE_PROP_MAP = {
-        christmas: { cls: "festive-bells", img: FESTIVE_ASSETS.bells },
-        "new-year": { cls: "festive-calendar", img: FESTIVE_ASSETS.calendar },
-        cny: { cls: "festive-oranges", img: FESTIVE_ASSETS.oranges },
-        "hari-raya": { cls: "festive-ketupat", img: FESTIVE_ASSETS.ketupat },
-        "national-day": { cls: "festive-stamp", img: FESTIVE_ASSETS.stamp },
-        deepavali: { cls: "festive-diya", img: FESTIVE_ASSETS.diya },
-      };
 
       function newYearStampDigits(todayISO) {
         var y = Number(todayISO.slice(0, 4));
@@ -1345,24 +1354,146 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         card.dataset.festive = occ.id;
         ensureHeroNote(card);
 
-        var spec = FESTIVE_PROP_MAP[occ.id];
-        if (!spec) return;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var backdrop = document.createElement("div");
+        backdrop.className = "festive-backdrop";
+        backdrop.setAttribute("aria-hidden", "true");
+        card.appendChild(backdrop);
 
-        var tapCount = 0;
-        var jets = null;
-        function triggerNote() {
-          if (occ.id === "hari-raya") replay(prop, "festive-ketupat--swinging");
-          if (occ.id === "national-day" && jets) replay(jets, "festive-planes--flying");
-          heroNote(occ.propNotes[tapCount++ % occ.propNotes.length]);
+        function festiveImgTag(asset, attrs) {
+          return '<img ' + attrs + ' width="' + asset.width + '" height="' + asset.height + '" src="' + esc(asset.src) + '">';
         }
 
-        // Companion scrapbook accent (unique per occasion)
+        function setAsset(imgEl, asset) {
+          imgEl.src = asset.src;
+          imgEl.width = asset.width;
+          imgEl.height = asset.height;
+        }
+
+        function reactDog(text, anim) {
+          var btns = opts.dogBtns || [];
+          if (btns.length) {
+            var target = btns[Math.floor(Math.random() * btns.length)];
+            var img = target.querySelector("img, .undeveloped");
+            if (img && !reduced) {
+              img.classList.remove("dog-hop", "dog-flinch");
+              replay(img, anim || "dog-hop");
+            }
+            window.__tgpBubbles.dogSays(card, target, text, "comic");
+          } else if (!opts.offNow) {
+            var vac = document.getElementById("vacancy-photo");
+            if (vac && !reduced) replay(vac, "sofa-rummage");
+          }
+        }
+
+        function spawnScraps(originEl, colors, count) {
+          if (reduced || !originEl) return;
+          var r = originEl.getBoundingClientRect();
+          var cr = card.getBoundingClientRect();
+          var ox = r.left - cr.left + r.width / 2;
+          var oy = r.top - cr.top + r.height * 0.42;
+          for (var i = 0; i < count; i++) {
+            var s = document.createElement("span");
+            s.className = "festive-scrap";
+            s.setAttribute("aria-hidden", "true");
+            var w = 9 + Math.random() * 13;
+            var h = 7 + Math.random() * 11;
+            var dx = (Math.random() - 0.5) * 180;
+            var dy = -36 - Math.random() * 110;
+            var rot = ((Math.random() - 0.5) * 320).toFixed(0) + "deg";
+            s.style.cssText =
+              "left:" + ox + "px;top:" + oy + "px;width:" + w + "px;height:" + h + "px;" +
+              "background:" + colors[i % colors.length] + ";--dx:" + dx + "px;--dy:" + dy + "px;--rot:" + rot + ";";
+            card.appendChild(s);
+            setTimeout((function (node) { return function () { node.remove(); }; })(s), 760);
+          }
+        }
+
         if (occ.id === "christmas") {
-          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-plaid" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.tartan) + '">');
+          // Taped fairy lights across the top edge + 3-tap rip-open kraft present
+          var bulbX = [48, 128, 210, 294, 378, 462, 540, 610];
+          var bulbY = [10, 17, 20, 18, 15, 19, 17, 11];
+          var bulbCols = ["#ffe58a", "#e8866c", "#f7f2e7", "#ffd06b", "#ffe58a", "#e8866c", "#f7f2e7", "#ffd06b"];
+          var bulbsHtml = bulbX.map(function (x, i) {
+            return (
+              '<g class="festive-bulb">' +
+              '<circle class="festive-bulb-glow" cx="' + x + '" cy="' + (bulbY[i] + 7) + '" r="11" fill="' + bulbCols[i] + '" opacity="0.62"/>' +
+              '<rect x="' + (x - 2.5) + '" y="' + (bulbY[i] - 2) + '" width="5" height="4" rx="1" fill="#2d3126"/>' +
+              '<ellipse cx="' + x + '" cy="' + (bulbY[i] + 6) + '" rx="4.2" ry="6" fill="' + bulbCols[i] + '" stroke="#2d3126" stroke-width="1"/>' +
+              "</g>"
+            );
+          }).join("");
+
+          var wire = document.createElement("button");
+          wire.type = "button";
+          wire.className = "festive-prop festive-wire";
+          wire.setAttribute("aria-label", "Fairy lights, switch lighting mode");
+          wire.innerHTML =
+            '<svg viewBox="0 0 650 38" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path d="M18 6 Q175 28 325 14 T632 8" fill="none" stroke="#2d3126" stroke-width="2" opacity="0.72"/>' +
+            '<polygon points="10,1 34,0 32,11 12,12" fill="#f7e27a" opacity="0.88" transform="rotate(-12 22 6)"/>' +
+            '<polygon points="312,9 338,7 336,18 314,19" fill="#f7e27a" opacity="0.85" transform="rotate(5 325 13)"/>' +
+            '<polygon points="616,3 640,1 638,12 618,13" fill="#f7e27a" opacity="0.88" transform="rotate(12 628 7)"/>' +
+            bulbsHtml + "</svg>";
+          var fairyMode = 0;
+          wire.addEventListener("click", function () {
+            fairyMode = (fairyMode + 1) % 3;
+            wire.classList.remove("festive-wire--twinkle", "festive-wire--chewed");
+            if (fairyMode === 1) {
+              wire.classList.add("festive-wire--twinkle");
+              heroNote("Twinkle mode. The living room feels festive.");
+            } else if (fairyMode === 2) {
+              wire.classList.add("festive-wire--chewed");
+              heroNote("One bulb flickering. Someone chewed the wire.");
+              reactDog("Wasn't me");
+            } else {
+              heroNote("Fixed with more tape.");
+            }
+          });
+          card.appendChild(wire);
+
+          var box = document.createElement("button");
+          box.type = "button";
+          box.className = "festive-prop festive-present";
+          box.setAttribute("aria-label", occ.propAria);
+          box.innerHTML = festiveImgTag(FESTIVE_ASSETS.present, 'alt="" draggable="false"');
+          var boxImg = box.querySelector("img");
+          var ripStage = 0;
+          box.addEventListener("click", function () {
+            ripStage++;
+            if (ripStage === 1) {
+              if (!reduced) replay(box, "festive-present--rip1");
+              spawnScraps(box, ["#c49a6c", "#b3261e", "#f7e27a"], 5);
+              heroNote(occ.propNotes[0]);
+              reactDog("Is dis box for me");
+            } else if (ripStage === 2) {
+              if (!reduced) replay(box, "festive-present--rip2");
+              spawnScraps(box, ["#c49a6c", "#b3261e", "#2f6b48", "#f7e27a"], 8);
+              heroNote(occ.propNotes[1]);
+              reactDog("i helped untangle");
+            } else if (ripStage === 3) {
+              spawnScraps(box, ["#c49a6c", "#b3261e", "#2f6b48", "#f7e27a", "#f7f2e7"], 12);
+              setAsset(boxImg, FESTIVE_ASSETS.squirrel);
+              box.classList.remove("festive-present--rip1", "festive-present--rip2");
+              box.classList.add("festive-present--prize");
+              box.setAttribute("aria-label", "Blue squirrel plushie, tap to wrap the present again");
+              heroNote(occ.propNotes[2]);
+              reactDog("Dis mine now");
+            } else {
+              ripStage = 0;
+              setAsset(boxImg, FESTIVE_ASSETS.present);
+              box.classList.remove("festive-present--prize");
+              box.setAttribute("aria-label", occ.propAria);
+              heroNote("Wrapped it back up. Won't last long.");
+            }
+          });
+          card.appendChild(box);
         } else if (occ.id === "new-year") {
-          card.insertAdjacentHTML(
+          // Towner postmark + quiet sky fireworks canvas + tear-off wall calendar pad
+          backdrop.insertAdjacentHTML(
             "beforeend",
-            '<svg class="festive-accent festive-post" viewBox="0 0 106 106" aria-hidden="true">' +
+            '<canvas class="festive-ny-canvas" aria-hidden="true"></canvas>' +
+              '<svg class="festive-accent festive-post" viewBox="0 0 106 106" aria-hidden="true">' +
               '<g filter="url(#festive-ink)">' +
               '<g fill="none" stroke="currentColor">' +
               '<circle cx="53" cy="53" r="49" stroke-width="2.4"/><circle cx="53" cy="53" r="45" stroke-width=".8"/>' +
@@ -1374,53 +1505,260 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
               '<text x="52" y="87" font-size="19" letter-spacing="1">' + esc(newYearStampDigits(todayISO)) + "</text>" +
               '<circle cx="29" cy="79" r="2.3"/><circle cx="77" cy="79" r="2.3"/></g></g></svg>',
           );
-        } else if (occ.id === "cny") {
-          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-packet" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.angBao) + '">');
-        } else if (occ.id === "hari-raya") {
-          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-moon" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.crescent) + '">');
-        } else if (occ.id === "national-day") {
-          card.insertAdjacentHTML("beforeend", '<img class="festive-accent festive-striped" alt="" aria-hidden="true" src="' + esc(FESTIVE_ASSETS.stripe) + '">');
-          card.insertAdjacentHTML(
-            "beforeend",
-            '<div class="festive-fleet" aria-hidden="true"><svg class="festive-planes" viewBox="0 0 110 104">' +
-              '<g opacity=".51" stroke="currentColor" stroke-width="1"><path d="M0 8h12M0 30h41M2 52h69M0 74h41M0 96h12"/></g>' +
-              '<use href="#festive-jet" x="74" y="52"/><use href="#festive-jet" x="43" y="30"/><use href="#festive-jet" x="43" y="74"/>' +
-              '<use href="#festive-jet" x="13" y="8"/><use href="#festive-jet" x="13" y="96"/></svg></div>',
-          );
-          jets = card.querySelector(".festive-planes");
-        } else if (occ.id === "deepavali") {
-          card.insertAdjacentHTML(
-            "beforeend",
-            '<svg class="festive-accent festive-kolam" viewBox="0 0 154 154" aria-hidden="true">' +
-              '<g filter="url(#festive-chalk)">' +
-              '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path id="festive-vine" d="M77 6C68 6 65 15 70 23L131 84C143 95 154 76 143 69L85 11Q81 6 77 6Z"/>' +
-              '<use href="#festive-vine" transform="rotate(90 77 77)"/><use href="#festive-vine" transform="rotate(180 77 77)"/><use href="#festive-vine" transform="rotate(270 77 77)"/>' +
-              '<path id="festive-leaf" d="M48 37C25 39 44 61 55 71L83 99C110 126 128 110 108 89L64 45Q56 37 48 37Z"/>' +
-              '<use href="#festive-leaf" transform="rotate(90 77 77)"/>' +
-              '<path id="festive-sprout" d="M64 32Q56 11 37 15Q37 32 64 32ZM32 64Q12 57 15 37Q31 37 32 64ZM30 30Q20 30 20 20Q30 20 30 30Z"/>' +
-              '<use href="#festive-sprout" transform="rotate(90 77 77)"/><use href="#festive-sprout" transform="rotate(180 77 77)"/><use href="#festive-sprout" transform="rotate(270 77 77)"/>' +
-              "</g>" +
-              '<g fill="currentColor"><circle cx="77" cy="77" r="3"/>' +
-              '<g id="festive-seeds"><circle cx="77" cy="17" r="3"/><circle cx="77" cy="47" r="2.5"/><circle cx="47" cy="47" r="3"/></g>' +
-              '<use href="#festive-seeds" transform="rotate(90 77 77)"/><use href="#festive-seeds" transform="rotate(180 77 77)"/><use href="#festive-seeds" transform="rotate(270 77 77)"/>' +
-              "</g></g></svg>",
-          );
-        }
 
-        // Main tappable vintage sticker keepsake
-        var prop = document.createElement("button");
-        prop.type = "button";
-        prop.className = "festive-prop " + spec.cls;
-        prop.setAttribute("aria-label", occ.propAria);
-        var extra = "";
-        if (occ.id === "hari-raya") {
-          extra =
+          var nyCanvas = backdrop.querySelector(".festive-ny-canvas");
+          var nyCtx = nyCanvas && nyCanvas.getContext ? nyCanvas.getContext("2d") : null;
+          var sparks = [];
+          var nyRaf = null;
+          var MAX_SPARKS = 140;
+          var sparkCols = ["#f7f2e7", "#f7e27a", "#ffe49e", "#f4c97a"];
+
+          function sizeNy() {
+            if (!nyCanvas || !nyCtx) return;
+            var dpr = window.devicePixelRatio || 1;
+            nyCanvas.width = card.clientWidth * dpr;
+            nyCanvas.height = card.clientHeight * dpr;
+            nyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          sizeNy();
+          if ("ResizeObserver" in window && nyCanvas) {
+            new ResizeObserver(sizeNy).observe(card);
+          }
+
+          function clearNy() {
+            if (nyRaf) { cancelAnimationFrame(nyRaf); nyRaf = null; }
+            sparks.length = 0;
+            if (nyCtx) nyCtx.clearRect(0, 0, card.clientWidth, card.clientHeight);
+          }
+
+          document.addEventListener("visibilitychange", function () {
+            if (document.hidden) clearNy();
+          });
+
+          function nyTick() {
+            if (!nyCtx || document.hidden || card.classList.contains("hero-resting")) {
+              clearNy();
+              return;
+            }
+            nyCtx.clearRect(0, 0, card.clientWidth, card.clientHeight);
+            for (var i = sparks.length - 1; i >= 0; i--) {
+              var p = sparks[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.045;
+              p.vx *= 0.975;
+              p.life -= 0.022;
+              if (p.life <= 0) { sparks.splice(i, 1); continue; }
+              nyCtx.globalAlpha = p.life * 0.9;
+              nyCtx.fillStyle = p.col;
+              nyCtx.beginPath();
+              nyCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              nyCtx.fill();
+            }
+            nyCtx.globalAlpha = 1;
+            if (sparks.length) nyRaf = requestAnimationFrame(nyTick);
+            else nyRaf = null;
+          }
+
+          function burstSky(x, y) {
+            if (reduced || !nyCtx || document.hidden || card.classList.contains("hero-resting")) return;
+            var col = sparkCols[Math.floor(Math.random() * sparkCols.length)];
+            for (var i = 0; i < 26; i++) {
+              var a = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.25;
+              var v = 1.4 + Math.random() * 2.8;
+              sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, col: col, r: 1.5 + Math.random() * 1.5 });
+            }
+            if (sparks.length > MAX_SPARKS) sparks.splice(0, sparks.length - MAX_SPARKS);
+            if (!nyRaf) nyRaf = requestAnimationFrame(nyTick);
+          }
+
+          // Clicking open upper-sky area on the hero launches a quiet burst
+          // without intercepting links, chips, pat buttons or festive props.
+          card.addEventListener("click", function (e) {
+            if (e.target.closest && e.target.closest("a, button, .festive-prop, .behind-pull, .hero-note")) return;
+            var r = card.getBoundingClientRect();
+            var y = e.clientY - r.top;
+            if (y < 0 || y > r.height - 170) return;
+            burstSky(e.clientX - r.left, y);
+            reactDog("Why sky go boom", "dog-flinch");
+          });
+
+          var pages = [
+            { month: "DEC", num: "31", sub: "almost 10pm", note: occ.propNotes[0] },
+            { month: "JAN", num: "1", sub: "nap day", note: occ.propNotes[1] },
+            { month: "JAN", num: "2", sub: "still tired", note: occ.propNotes[2] },
+          ];
+          var pageIdx = !opts.forced && todayISO.endsWith("-01-01") ? 1 : !opts.forced && todayISO.endsWith("-01-02") ? 2 : 0;
+
+          function sheetInner(p) {
+            return '<span class="festive-pad-head">' + p.month + '</span><span class="festive-pad-body"><span class="festive-pad-num">' + p.num + '</span><span class="festive-pad-sub">' + p.sub + "</span></span>";
+          }
+
+          var pad = document.createElement("button");
+          pad.type = "button";
+          pad.className = "festive-prop festive-pad";
+          pad.setAttribute("aria-label", occ.propAria);
+          pad.innerHTML =
+            '<span class="festive-pad-stack" aria-hidden="true">' +
+            '<span class="festive-pad-sheet" data-pad-under>' + sheetInner(pages[(pageIdx + 1) % pages.length]) + "</span>" +
+            '<span class="festive-pad-sheet" data-pad-top>' + sheetInner(pages[pageIdx]) + "</span>" +
+            "</span>";
+          pad.addEventListener("click", function () {
+            var stack = pad.querySelector(".festive-pad-stack");
+            var topEl = pad.querySelector("[data-pad-top]");
+            var underEl = pad.querySelector("[data-pad-under]");
+            var cur = pages[pageIdx];
+            var nextIdx = (pageIdx + 1) % pages.length;
+            var nxt = pages[nextIdx];
+            underEl.innerHTML = sheetInner(nxt);
+            if (!reduced) {
+              var flying = topEl.cloneNode(true);
+              flying.removeAttribute("data-pad-top");
+              flying.classList.add("festive-pad-sheet--tearing");
+              stack.appendChild(flying);
+              setTimeout(function () { flying.remove(); }, 700);
+            }
+            topEl.innerHTML = sheetInner(nxt);
+            heroNote(cur.note);
+            if (nextIdx === 1) {
+              burstSky(card.clientWidth * 0.48, 92);
+              setTimeout(function () { burstSky(card.clientWidth * 0.68, 128); }, 220);
+              reactDog("Why sky go boom", "dog-flinch");
+            } else {
+              reactDog("Wake me for breakfast");
+            }
+            pageIdx = nextIdx;
+          });
+          card.appendChild(pad);
+        } else if (occ.id === "cny") {
+          // Singapore red-lid pineapple tart tub (opens!) + flip-out ang bao dog voucher
+          var tubOpen = false;
+          var tubCount = 0;
+          var tubDogLines = ["i can hear the pineapple tart tin", "Got bak kwa for me?", "Drop one pls. Accidentally"];
+          var tub = document.createElement("button");
+          tub.type = "button";
+          tub.className = "festive-prop festive-tub";
+          tub.setAttribute("aria-label", occ.propAria);
+          tub.setAttribute("aria-pressed", "false");
+          tub.innerHTML = festiveImgTag(FESTIVE_ASSETS.tartTub, 'alt="" draggable="false"');
+          var tubImg = tub.querySelector("img");
+          tub.addEventListener("click", function () {
+            tubOpen = !tubOpen;
+            tub.setAttribute("aria-pressed", String(tubOpen));
+            tub.classList.toggle("festive-tub--open", tubOpen);
+            if (!reduced) replay(tub, "festive-tub--rattle");
+            if (tubOpen) {
+              setAsset(tubImg, FESTIVE_ASSETS.tartTubOpen);
+              tub.setAttribute("aria-label", "Open pineapple tart tub, tap to shut the red lid");
+              spawnScraps(tub, ["#f3c65f", "#d48a28", "#f7e27a"], 7);
+              heroNote(occ.propNotes[tubCount % occ.propNotes.length]);
+              reactDog(tubDogLines[tubCount % tubDogLines.length]);
+              tubCount++;
+            } else {
+              setAsset(tubImg, FESTIVE_ASSETS.tartTub);
+              tub.setAttribute("aria-label", occ.propAria);
+              heroNote("Lid back on. Until someone walks past.");
+            }
+          });
+          card.appendChild(tub);
+
+          var vouchers = occ.voucherLines || ["Zero baths this year", "2x extra walkies"];
+          var vIdx = 0;
+          var abWrap = document.createElement("div");
+          abWrap.className = "festive-angbao";
+          abWrap.innerHTML =
+            '<span class="festive-voucher" aria-hidden="true">' + esc(vouchers[0]) + "</span>" +
+            '<button type="button" class="festive-prop festive-angbao-btn" aria-expanded="false" aria-label="Red packet, tap to peek inside">' +
+            festiveImgTag(FESTIVE_ASSETS.angBao, 'alt="" draggable="false"') + "</button>";
+          var abBtn = abWrap.querySelector(".festive-angbao-btn");
+          var voucherEl = abWrap.querySelector(".festive-voucher");
+          abBtn.addEventListener("click", function () {
+            var opening = !abWrap.classList.contains("festive-angbao--open");
+            abWrap.classList.toggle("festive-angbao--open", opening);
+            abBtn.setAttribute("aria-expanded", String(opening));
+            if (opening) {
+              var line = vouchers[vIdx++ % vouchers.length];
+              voucherEl.textContent = line;
+              spawnScraps(abBtn, ["#f7e27a", "#e6b84c", "#c83b2b"], 7);
+              heroNote("Ang bao voucher: " + line + ".");
+              reactDog("Where my ang bao");
+            }
+          });
+          card.appendChild(abWrap);
+        } else if (occ.id === "hari-raya") {
+          // Swinging woven ketupat + blue Danish cookie tin roulette (sewing kit vs kuih)
+          var ketupat = document.createElement("button");
+          ketupat.type = "button";
+          ketupat.className = "festive-prop festive-ketupat";
+          ketupat.setAttribute("aria-label", "Woven ketupat sticker, tap to swing");
+          ketupat.innerHTML =
             '<svg class="festive-cord" viewBox="0 0 24 52" aria-hidden="true">' +
             '<path stroke="#ad793f" stroke-width="2.2" fill="none" d="M14 1C8 8 15 34 12 51"/>' +
-            '<path stroke="#ffe3a0" stroke-dasharray="2.4 1.2" stroke-width="1.5" fill="none" d="M13 1C7 8 14 34 11 51"/></svg>';
+            '<path stroke="#ffe3a0" stroke-dasharray="2.4 1.2" stroke-width="1.5" fill="none" d="M13 1C7 8 14 34 11 51"/></svg>' +
+            festiveImgTag(FESTIVE_ASSETS.ketupat, 'alt="" draggable="false"');
+          ketupat.addEventListener("click", function () {
+            if (!reduced) replay(ketupat, "festive-ketupat--swinging");
+            heroNote(occ.propNotes[2]);
+          });
+          card.appendChild(ketupat);
+
+          var tinSeq = ["sewing", "kuih", "sewing"];
+          var tinRolls = 0;
+          var tinOpen = false;
+          var tin = document.createElement("button");
+          tin.type = "button";
+          tin.className = "festive-prop festive-tin";
+          tin.setAttribute("aria-label", occ.propAria);
+          tin.setAttribute("aria-expanded", "false");
+          tin.innerHTML = festiveImgTag(FESTIVE_ASSETS.tinClosed, 'alt="" draggable="false"');
+          var tinImg = tin.querySelector("img");
+          tin.addEventListener("click", function () {
+            if (!reduced) replay(tin, "festive-tin--pop");
+            if (tinOpen) {
+              tinOpen = false;
+              setAsset(tinImg, FESTIVE_ASSETS.tinClosed);
+              tin.setAttribute("aria-expanded", "false");
+              tin.setAttribute("aria-label", occ.propAria);
+              return;
+            }
+            var pick = tinRolls < tinSeq.length ? tinSeq[tinRolls] : (Math.random() < 0.65 ? "sewing" : "kuih");
+            tinRolls++;
+            tinOpen = true;
+            tin.setAttribute("aria-expanded", "true");
+            if (pick === "sewing") {
+              setAsset(tinImg, FESTIVE_ASSETS.tinSewing);
+              tin.setAttribute("aria-label", "Open cookie tin with sewing kit inside, tap to shut the lid");
+              heroNote(occ.propNotes[0]);
+              reactDog("Dis not snacks");
+            } else {
+              setAsset(tinImg, FESTIVE_ASSETS.tinKuih);
+              tin.setAttribute("aria-label", "Open cookie tin with kuih bangkit inside, tap to shut the lid");
+              heroNote(occ.propNotes[1]);
+              reactDog("Smell like kuih bangkit");
+            }
+          });
+          card.appendChild(tin);
         } else if (occ.id === "national-day") {
-          extra =
+          // HDB stamp + postal cancel + striped washi + 5-jet red-and-white smoke flypast + window rattle
+          card.insertAdjacentHTML("beforeend", festiveImgTag(FESTIVE_ASSETS.stripe, 'class="festive-accent festive-striped" alt="" aria-hidden="true"'));
+          card.insertAdjacentHTML(
+            "beforeend",
+            '<div class="festive-fleet" aria-hidden="true"><svg class="festive-planes" viewBox="0 0 210 116">' +
+              '<g stroke-linecap="round" opacity="0.82">' +
+              '<path d="M0 16 H105" stroke="#d93829" stroke-width="2.5"/><path d="M0 19 H105" stroke="#fcf3d9" stroke-width="2"/>' +
+              '<path d="M0 37 H135" stroke="#fcf3d9" stroke-width="2.2"/>' +
+              '<path d="M0 58 H165" stroke="#d93829" stroke-width="2.8"/><path d="M0 61.5 H165" stroke="#fcf3d9" stroke-width="2.2"/>' +
+              '<path d="M0 79 H135" stroke="#fcf3d9" stroke-width="2.2"/>' +
+              '<path d="M0 100 H105" stroke="#d93829" stroke-width="2.5"/><path d="M0 103 H105" stroke="#fcf3d9" stroke-width="2"/></g>' +
+              '<use href="#festive-jet" x="168" y="58"/><use href="#festive-jet" x="138" y="37"/><use href="#festive-jet" x="138" y="79"/>' +
+              '<use href="#festive-jet" x="108" y="16"/><use href="#festive-jet" x="108" y="100"/></svg></div>',
+          );
+          var jets = card.querySelector(".festive-planes");
+          var stamp = document.createElement("button");
+          stamp.type = "button";
+          stamp.className = "festive-prop festive-stamp";
+          stamp.setAttribute("aria-label", occ.propAria);
+          stamp.innerHTML =
             '<svg class="festive-cancel" viewBox="0 0 146 68" aria-hidden="true"><g filter="url(#festive-ink)">' +
             '<g fill="none" stroke="currentColor">' +
             '<path id="festive-wave" stroke-width="1.5" d="M2 23C19 13 26 32 43 23S66 14 82 23"/>' +
@@ -1431,11 +1769,74 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
             '<g class="festive-cancel-date" fill="currentColor" font-weight="600" text-anchor="middle">' +
             '<text font-size="9.5" letter-spacing=".9"><textPath href="#festive-district" startOffset="50%">TOWNER</textPath></text>' +
             '<text x="111" y="38" font-size="12" letter-spacing=".45">9 AUG</text>' +
-            '<path d="M111 45l1.3 3.5 3.7.2-2.9 2.3.9 3.6-3-2-3 2 .9-3.6-2.9-2.3 3.7-.2Z"/></g></g></svg>';
+            '<path d="M111 45l1.3 3.5 3.7.2-2.9 2.3.9 3.6-3-2-3 2 .9-3.6-2.9-2.3 3.7-.2Z"/></g></g></svg>' +
+            festiveImgTag(FESTIVE_ASSETS.stamp, 'alt="" draggable="false"');
+          var ndpCount = 0;
+          stamp.addEventListener("click", function () {
+            if (!reduced && jets) replay(jets, "festive-planes--flying");
+            setTimeout(function () {
+              if (!reduced) replay(card, "hero-card--rattling");
+              reactDog("What is dat jet noise", "dog-flinch");
+            }, reduced ? 0 : 420);
+            heroNote(occ.propNotes[ndpCount++ % occ.propNotes.length]);
+          });
+          card.appendChild(stamp);
+        } else if (occ.id === "deepavali") {
+          // 2 chalk kolams + warm candlelight wash BEHIND the dog + 3 flanking lightable diyas
+          function kolamInner(sfx) {
+            return (
+              '<g filter="url(#festive-chalk)">' +
+              '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path id="festive-vine-' + sfx + '" d="M77 6C68 6 65 15 70 23L131 84C143 95 154 76 143 69L85 11Q81 6 77 6Z"/>' +
+              '<use href="#festive-vine-' + sfx + '" transform="rotate(90 77 77)"/><use href="#festive-vine-' + sfx + '" transform="rotate(180 77 77)"/><use href="#festive-vine-' + sfx + '" transform="rotate(270 77 77)"/>' +
+              '<path id="festive-leaf-' + sfx + '" d="M48 37C25 39 44 61 55 71L83 99C110 126 128 110 108 89L64 45Q56 37 48 37Z"/>' +
+              '<use href="#festive-leaf-' + sfx + '" transform="rotate(90 77 77)"/>' +
+              '<path id="festive-sprout-' + sfx + '" d="M64 32Q56 11 37 15Q37 32 64 32ZM32 64Q12 57 15 37Q31 37 32 64ZM30 30Q20 30 20 20Q30 20 30 30Z"/>' +
+              '<use href="#festive-sprout-' + sfx + '" transform="rotate(90 77 77)"/><use href="#festive-sprout-' + sfx + '" transform="rotate(180 77 77)"/><use href="#festive-sprout-' + sfx + '" transform="rotate(270 77 77)"/>' +
+              "</g>" +
+              '<g fill="currentColor"><circle cx="77" cy="77" r="3"/>' +
+              '<g id="festive-seeds-' + sfx + '"><circle cx="77" cy="17" r="3"/><circle cx="77" cy="47" r="2.5"/><circle cx="47" cy="47" r="3"/></g>' +
+              '<use href="#festive-seeds-' + sfx + '" transform="rotate(90 77 77)"/><use href="#festive-seeds-' + sfx + '" transform="rotate(180 77 77)"/><use href="#festive-seeds-' + sfx + '" transform="rotate(270 77 77)"/>' +
+              "</g></g>"
+            );
+          }
+          backdrop.insertAdjacentHTML(
+            "beforeend",
+            '<div class="festive-deepavali-glow" style="--glow:0"></div>' +
+              '<svg class="festive-accent festive-kolam festive-kolam--right" viewBox="0 0 154 154" aria-hidden="true">' + kolamInner("r") + "</svg>" +
+              '<svg class="festive-accent festive-kolam festive-kolam--left" viewBox="0 0 154 154" aria-hidden="true">' + kolamInner("l") + "</svg>",
+          );
+          var glowEl = backdrop.querySelector(".festive-deepavali-glow");
+          var kolamEls = backdrop.querySelectorAll(".festive-kolam");
+          var lit = [false, false, false];
+          [0, 1, 2].forEach(function (idx) {
+            var diya = document.createElement("button");
+            diya.type = "button";
+            diya.className = "festive-prop festive-diya";
+            diya.dataset.diya = String(idx);
+            diya.setAttribute("aria-pressed", "false");
+            diya.setAttribute("aria-label", occ.propAria + " (" + (idx + 1) + " of 3)");
+            diya.innerHTML = '<span class="festive-diya-halo" aria-hidden="true"></span>' + festiveImgTag(FESTIVE_ASSETS.diya, 'alt="" draggable="false"');
+            diya.addEventListener("click", function () {
+              lit[idx] = !lit[idx];
+              diya.classList.toggle("festive-diya--lit", lit[idx]);
+              diya.setAttribute("aria-pressed", String(lit[idx]));
+              var n = lit.filter(Boolean).length;
+              glowEl.style.setProperty("--glow", (n * 0.17).toFixed(2));
+              kolamEls.forEach(function (k) {
+                k.style.setProperty("--kopa", (0.16 + n * 0.22).toFixed(2));
+                k.style.setProperty("--kscale", (0.92 + n * 0.04).toFixed(2));
+              });
+              if (n === 3) {
+                heroNote(occ.propNotes[2]);
+                reactDog("i kept the warm spot");
+              } else if (lit[idx]) {
+                heroNote(occ.propNotes[n - 1]);
+              }
+            });
+            card.appendChild(diya);
+          });
         }
-        prop.innerHTML = extra + '<img alt="" draggable="false" src="' + esc(spec.img) + '">';
-        prop.addEventListener("click", triggerNote);
-        card.appendChild(prop);
       }
 
       try {
@@ -1453,6 +1854,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         var appEl = document.getElementById("home-app");
         var away = result.live.filter((d) => dropsIn(d, today));
         var sofa = result.live.filter((d) => !dropsIn(d, today));
+        var dogBtns = [];
         if (!sofa.length) {
           var next = nextArrival(guests, today);
           var lastGuest = away.length ? null : result.lastGuest;
@@ -1490,7 +1892,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
             : "M16 27C12 23 4 18 4 11a7 7 0 0 1 12-4 7 7 0 0 1 12 4c0 7-8 12-12 16Z";
           var markSvg = '<svg viewBox="0 0 32 32"><path d="' + markPath + '"/></svg>';
           var seasonalFirstPat = !!festive.active;
-          var dogBtns = hero.live.map((d) => {
+          dogBtns = hero.live.map((d) => {
             var b = document.createElement("button");
             b.type = "button";
             b.ariaLabel = "Pat " + d.name;
@@ -1500,7 +1902,10 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
             var last;
             b.addEventListener("click", function () {
               var img = b.querySelector("img, .undeveloped");
-              if (img) replay(img, "dog-hop");
+              if (img) {
+                img.classList.remove("dog-hop", "dog-flinch");
+                replay(img, "dog-hop");
+              }
               replay(b.querySelector(".pat-marks"), "pat-marks--playing");
               if (seasonalFirstPat && festive.active && festive.active.patLines.length) {
                 seasonalFirstPat = false;
@@ -1525,6 +1930,9 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
           addFestive(document.getElementById("hero-card"), festive.active, today, {
             vacant: !sofa.length,
             duo: sofa.length > 0 && dogsIn(sofa).length > 1,
+            offNow: !!offNow,
+            forced: !!festive.forced,
+            dogBtns: dogBtns,
           });
         }
         var skyDay = document.getElementById("sky-day");
@@ -1533,7 +1941,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
         if (preview || festive.forced) {
           var note = document.createElement("div");
           note.className =
-            "mb-3.5 text-xs font-semibold tracking-[0.08em] uppercase border-[1.5px] border-dashed border-line rounded-full px-[13px] py-2 inline-block";
+            "mb-3.5 text-xs font-semibold tracking-[0.08em] uppercase border-[1.5px] border-dashed border-line rounded-[16px] px-[13px] py-2 inline-block";
           var parts = [];
           if (preview) parts.push("pretending it's " + fmtDay(preview));
           if (festive.forced && festive.active) parts.push(festive.active.label);
@@ -1588,15 +1996,18 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
   </script>
 
   <style is:global>
-    #home-app .pat-dog :is(img, .undeveloped) {
+    #home-app .pat-dog :is(img, .undeveloped),
+    #home-app button#vacancy-photo img {
       transform-origin: bottom center;
       transition: scale 220ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    #home-app .pat-dog:focus-visible :is(img, .undeveloped) { scale: 1.025; }
+    #home-app .pat-dog:focus-visible :is(img, .undeveloped),
+    #home-app button#vacancy-photo:focus-visible img { scale: 1.025; }
 
     @media (hover: hover) {
       #home-app .pat-dog:hover :is(img, .undeveloped) { scale: 1.025; }
+      #home-app button#vacancy-photo:hover img { scale: 1.018; }
     }
 
     #past-preview-app .dog-card img {
@@ -1611,9 +2022,9 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
 
     #home-app .pat-marks {
       position: absolute;
-      inset: 20% 0 auto;
+      inset: 34% 0 auto;
       height: 40px;
-      z-index: 2;
+      z-index: 5;
       pointer-events: none;
       color: var(--color-cream);
     }
@@ -1628,18 +2039,27 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
       stroke-linecap: round;
       stroke-linejoin: round;
       opacity: 0;
-      --heart-x: -55px;
-      --heart-turn: -16deg;
+      --heart-x: -92px;
+      --heart-turn: -18deg;
     }
     #home-app .pat-marks svg:nth-child(2) {
-      --heart-x: 0px;
-      --heart-turn: 8deg;
+      --heart-x: 88px;
+      --heart-turn: 18deg;
       animation-delay: 70ms;
     }
     #home-app .pat-marks svg:nth-child(3) {
-      --heart-x: 45px;
-      --heart-turn: 20deg;
+      --heart-x: -52px;
+      --heart-turn: -10deg;
       animation-delay: 140ms;
+    }
+    #home-app :is(.scrapbook-buddies, .scrapbook-pack) .pat-marks svg {
+      --heart-x: -48px;
+    }
+    #home-app :is(.scrapbook-buddies, .scrapbook-pack) .pat-marks svg:nth-child(2) {
+      --heart-x: 48px;
+    }
+    #home-app :is(.scrapbook-buddies, .scrapbook-pack) .pat-marks svg:nth-child(3) {
+      --heart-x: -18px;
     }
     #home-app .pat-marks--playing svg {
       animation-name: pat-affection;
@@ -1666,6 +2086,7 @@ const hasPastGuests = pastGuests(guests, todaySGT()).length > 0;
 
     @media (prefers-reduced-motion: reduce) {
       #home-app .pat-dog:is(:hover, :focus-visible) :is(img, .undeveloped),
+      #home-app button#vacancy-photo:is(:hover, :focus-visible) img,
       #past-preview-app .dog-card:is(:hover, :focus-visible) img { scale: none; rotate: none; }
       #home-app .pat-marks--playing svg { animation: none; }
       #home-app .sofa-rummage { animation: none; }

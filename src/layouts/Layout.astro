@@ -83,9 +83,13 @@ const buildId: string = import.meta.env.BUILD_ID;
         <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </svg>
-    <main id="main-content" class="page-shell mx-auto max-w-[700px] px-5">
-      <slot />
-    </main>
+    <div class="page-shell mx-auto max-w-[700px] px-5">
+      <slot name="nav" />
+      <main id="main-content">
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
     <script is:inline>
       (function () {
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

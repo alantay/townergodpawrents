@@ -12,15 +12,16 @@ const isHome = path === "";
 const Wordmark = isHome ? "button" : "a";
 ---
 
-<nav aria-label="Main navigation" class="entrance flex items-center justify-between gap-2 sm:gap-3 py-5 border-b-[1.5px] border-line">
+<nav aria-label="Main navigation" class="entrance flex items-center justify-between gap-2 sm:gap-3 pt-5 pb-6 border-b-[1.5px] border-line">
   <Wordmark
     href={isHome ? undefined : "/"}
     type={isHome ? "button" : undefined}
+    aria-label={isHome ? "The Towner Godpawrents, peel the tape" : undefined}
     aria-pressed={isHome ? "false" : undefined}
     data-peel={isHome ? "" : undefined}
     class="wordmark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-paper rounded-[10px]"
   >
-    <img class="wordmark-art" src={towner.src} width={towner.width} height={towner.height} alt="The Towner Godpawrents" />
+    <img class="wordmark-art" src={towner.src} width={towner.width} height={towner.height} alt={isHome ? "" : "The Towner Godpawrents"} />
     <span class="wordmark-bed" aria-hidden="true">
       <img class="wordmark-asleep" src={dogAsleep.src} width={dogAsleep.width} height={dogAsleep.height} alt="" />
       {isHome && <img class="wordmark-awake" src={dogAwake.src} width={dogAwake.width} height={dogAwake.height} alt="" />}
@@ -30,18 +31,19 @@ const Wordmark = isHome ? "button" : "a";
       <img class="tape" src={tape.src} width={tape.width} height={tape.height} alt="" />
     </span>
   </Wordmark>
+  {isHome && <span class="sr-only" role="status" data-peel-status></span>}
   <div class="flex shrink-0 gap-1.5 sm:gap-2">
     <a
       href="/calendar"
       aria-current={isCalendar ? "page" : undefined}
-      class="inked font-sans font-semibold text-[0.8125rem] border-[1.5px] border-line px-[11px] sm:px-[13px] py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-3 focus-visible:ring-offset-paper flex-none before:content-[''] before:absolute before:-top-[5px] before:-bottom-[5px] before:inset-x-0"
+      class="inked font-sans font-semibold text-[0.8125rem] border-[1.5px] border-line px-[11px] sm:px-[13px] py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-3 focus-visible:ring-offset-paper flex-none before:content-[''] before:absolute before:-top-[7px] before:-bottom-[7px] before:inset-x-0"
     >
       Calendar
     </a>
     <a
       href="/guests"
       aria-current={isGuests ? "page" : undefined}
-      class="inked font-sans font-semibold text-[0.8125rem] border-[1.5px] border-line px-[11px] sm:px-[13px] py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-3 focus-visible:ring-offset-paper flex-none before:content-[''] before:absolute before:-top-[5px] before:-bottom-[5px] before:inset-x-0"
+      class="inked font-sans font-semibold text-[0.8125rem] border-[1.5px] border-line px-[11px] sm:px-[13px] py-1.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-3 focus-visible:ring-offset-paper flex-none before:content-[''] before:absolute before:-top-[7px] before:-bottom-[7px] before:inset-x-0"
     >
       Guests
     </a>
@@ -51,7 +53,11 @@ const Wordmark = isHome ? "button" : "a";
 {isHome && (
   <script is:inline>
     document.querySelector("[data-peel]")?.addEventListener("click", function () {
-      this.setAttribute("aria-pressed", String(this.classList.toggle("is-peeled")));
+      var peeled = this.classList.toggle("is-peeled");
+      this.setAttribute("aria-pressed", String(peeled));
+      var status = this.closest("nav")?.querySelector("[data-peel-status]");
+      var under = this.querySelector(".tape-under");
+      if (status) status.textContent = peeled && under ? under.textContent : "";
     });
   </script>
 )}
@@ -124,21 +130,26 @@ const Wordmark = isHome ? "button" : "a";
     width: 100%;
     height: auto;
     transform-origin: 0 0;
-    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), filter 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .wordmark[data-peel]:not(.is-peeled):hover .tape {
+      transform: translateY(0.5px) rotate(2.5deg);
+      filter: drop-shadow(0 2px 3px rgb(30 32 25 / 0.14));
+    }
   }
   .is-peeled .tape {
-    transform: translateY(3px) rotate(11deg);
+    transform: translateY(1px) rotate(8deg);
     filter: drop-shadow(0 4px 5px rgb(30 32 25 / 0.18));
-  }
-  @media (max-width: 380px) {
-    .is-peeled .tape {
-      transform: translateY(10px) rotate(11deg);
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .tape,
     .wordmark-bed img {
       transition: none;
+    }
+    .wordmark[data-peel]:not(.is-peeled):hover .tape {
+      transform: none;
+      filter: none;
     }
     .is-peeled .tape {
       opacity: 0;
