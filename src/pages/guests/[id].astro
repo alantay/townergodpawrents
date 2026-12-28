@@ -570,12 +570,13 @@ let skinIndex = 0;
         var el = document.getElementById("here-today");
         if (el) el.hidden = !here;
 
-        // "Day 4 of 11" while they're here. Dates are plain YYYY-MM-DD, so
-        // parsing both as UTC midnight keeps the subtraction whole days.
+        // "Day 4 of 11" while they're here, hidden for stays of two days or
+        // fewer. Dates are plain YYYY-MM-DD, so parsing both as UTC midnight
+        // keeps the subtraction whole days.
         var dayEl = document.getElementById("stay-day");
-        if (dayEl && here && here.checkIn !== here.checkOut) {
+        var of = here ? (Date.parse(here.checkOut) - Date.parse(here.checkIn)) / ms + 1 : 0;
+        if (dayEl && of > 2) {
           var n = (Date.parse(today) - Date.parse(here.checkIn)) / ms + 1;
-          var of = (Date.parse(here.checkOut) - Date.parse(here.checkIn)) / ms + 1;
           dayEl.textContent = n === of ? "Last day" : "Day " + n + " of " + of;
           dayEl.hidden = false;
         }
