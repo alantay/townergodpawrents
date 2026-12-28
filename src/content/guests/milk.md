@@ -35,8 +35,6 @@ Milk gets excited when Alan acts like a dog.
 
 ![Milk getting excited as Alan acts like a dog](./milk/milk-alan-acts-like-dog.mp4)
 
-## 28 Dec
-
 ### 9:45am
 
 <!-- entry-id: e387 -->
