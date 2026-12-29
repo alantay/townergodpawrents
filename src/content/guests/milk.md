@@ -27,6 +27,14 @@ stays:
 
 ## 29 Dec
 
+### 4:38pm
+
+<!-- entry-id: e404 -->
+
+Hanging out by the door, waiting for Alan to get back.
+
+![Milk sleeping soundly on the wooden floor.](./milk/milk-hanging-door-waiting.jpg)
+
 ### 1:33pm
 
 <!-- entry-id: e403 -->
