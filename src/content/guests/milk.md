@@ -25,6 +25,18 @@ stays:
     checkOut: 2026-12-30
 ---
 
+## 29 Dec
+
+### 7:20am
+
+<!-- entry-id: e402 -->
+
+Spotted a crooked rainbow. Could be an incursion. Took a photo in case it's the end of the world. Milk smiled for it.
+
+![Milk sitting in the carpark with a faint rainbow behind her](./milk/milk-crooked-rainbow.jpg)
+
+![A close-up of the crooked rainbow above the blocks](./milk/milk-crooked-rainbow-closeup.jpg)
+
 ## 28 Dec
 
 ### 8:26pm
