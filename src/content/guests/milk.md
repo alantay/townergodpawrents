@@ -27,6 +27,14 @@ stays:
 
 ## 29 Dec
 
+### 1:33pm
+
+<!-- entry-id: e403 -->
+
+Caught in the act, investigating the countertop.
+
+![Milk standing on her hind legs to reach the kitchen counter.](./milk/milk-caught-act-investigating.jpg)
+
 ### 7:20am
 
 <!-- entry-id: e402 -->
