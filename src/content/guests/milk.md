@@ -27,6 +27,14 @@ stays:
 
 ## 29 Dec
 
+### 10:30pm
+
+<!-- entry-id: e406 -->
+
+Workout before bed.
+
+![Milk, 29 Dec 10:30pm](./milk/milk-workout-before-bed.mp4)
+
 ### 9pm
 
 <!-- entry-id: e405 -->
