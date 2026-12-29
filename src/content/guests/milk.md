@@ -27,6 +27,14 @@ stays:
 
 ## 29 Dec
 
+### 9pm
+
+<!-- entry-id: e405 -->
+
+Ball launcher workout. Night shift.
+
+![Milk chases a ball up and down the dim hallway past the fridge](./milk/milk-ball-launcher-workout.mp4)
+
 ### 4:38pm
 
 <!-- entry-id: e404 -->
