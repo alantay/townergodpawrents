@@ -33,6 +33,15 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 1:52pm
+
+<!-- entry-id: e412 -->
+<!-- no-time -->
+
+Tyrion is feeling low after Milk left.
+
+![A tan-and-white dog lies stretched out on a wooden floor, resting its head on the floor.](./tyrion/tyrion-feeling-low-after.jpg)
+
 ### 1pm
 
 <!-- entry-id: e411 -->
