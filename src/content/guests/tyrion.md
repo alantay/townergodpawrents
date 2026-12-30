@@ -33,6 +33,15 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 9am
+
+<!-- entry-id: e408 -->
+<!-- with: milk -->
+
+What is Loaf Tyrion doing?
+
+![A corgi wearing a diaper rests its rear half on a laptop while Alan pets it on a brown sofa.](./tyrion/tyrion-what-loaf-doing.jpg)
+
 ### 8:35am
 
 <!-- entry-id: e407 -->
