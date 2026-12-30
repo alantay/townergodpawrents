@@ -32,6 +32,17 @@ chase him. Plays with the ball but never brings it back to us. Thinks he is a
 big dog too. Named after Tyrion Lannister from Game of Thrones. Barks a lot
 to show his displeasure. -->
 
+## 30 Dec
+
+### 8:35am
+
+<!-- entry-id: e407 -->
+<!-- with: milk -->
+
+Tyrion making a Milk shake
+
+![Tyrion and Milk play-fighting on the floor cushion](./tyrion/tyrion-milk-shake.mp4)
+
 ## 22 Dec
 
 ### 7:27pm
