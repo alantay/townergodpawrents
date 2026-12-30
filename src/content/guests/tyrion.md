@@ -33,6 +33,14 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 5:20pm
+
+<!-- entry-id: e415 -->
+
+Those big ears are hearing all the noise from the kids downstairs, amplified.
+
+![Tyrion lying with his chin on the floor, big ears up, eyes drifting shut and open again.](./tyrion/tyrion-big-ears.mp4)
+
 ### 3:20pm
 
 <!-- entry-id: e414 -->
