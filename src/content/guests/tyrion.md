@@ -39,7 +39,7 @@ to show his displeasure. -->
 <!-- with: milk -->
 <!-- no-time -->
 
-The truce has expired. Neither side wishes to renew.
+Peace talks have broken down. Neither side wishes to renew the truce.
 
 ![Tyrion and Milk play-fighting by the wardrobe, rearing up and mouthing each other](./tyrion/tyrion-truce-expired.mp4)
 
