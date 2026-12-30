@@ -12,7 +12,7 @@ const isHome = path === "";
 const Wordmark = isHome ? "button" : "a";
 ---
 
-<nav aria-label="Main navigation" class="entrance flex items-center justify-between gap-2 sm:gap-3 pt-5 pb-6 border-b-[1.5px] border-line">
+<nav aria-label="Main navigation" class="entrance flex items-center justify-between gap-2 sm:gap-3 pt-5 pb-2 border-b-[1.5px] border-line">
   <Wordmark
     href={isHome ? undefined : "/"}
     type={isHome ? "button" : undefined}
