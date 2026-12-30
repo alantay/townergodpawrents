@@ -33,6 +33,15 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 1pm
+
+<!-- entry-id: e411 -->
+<!-- with: milk -->
+
+Last play session before Milk leaves.
+
+![Tyrion, 30 Dec 1pm](./tyrion/tyrion-last-play-session.mp4)
+
 ### 10:07am
 
 <!-- entry-id: e410 -->
