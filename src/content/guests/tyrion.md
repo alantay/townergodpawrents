@@ -33,6 +33,16 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 9:52am
+
+<!-- entry-id: e409 -->
+<!-- with: milk -->
+<!-- no-time -->
+
+Peace talks going well. Both sides have agreed to lie down.
+
+![Tyrion lying in the foreground, facing Milk as she rests in the doorway across the room](./tyrion/tyrion-peace-talks.jpg)
+
 ### 9am
 
 <!-- entry-id: e408 -->
