@@ -33,6 +33,14 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 3:20pm
+
+<!-- entry-id: e414 -->
+
+No free lunch in the world.
+
+![Tyrion, 30 Dec 3:20pm](./tyrion/tyrion-no-free-lunch.mp4)
+
 ### 2:25pm
 
 <!-- entry-id: e413 -->
