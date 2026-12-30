@@ -33,6 +33,16 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 10:07am
+
+<!-- entry-id: e410 -->
+<!-- with: milk -->
+<!-- no-time -->
+
+The truce has expired. Neither side wishes to renew.
+
+![Tyrion and Milk play-fighting by the wardrobe, rearing up and mouthing each other](./tyrion/tyrion-truce-expired.mp4)
+
 ### 9:52am
 
 <!-- entry-id: e409 -->
