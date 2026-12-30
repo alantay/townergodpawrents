@@ -33,6 +33,14 @@ to show his displeasure. -->
 
 ## 30 Dec
 
+### 2:25pm
+
+<!-- entry-id: e413 -->
+
+Excuse me, selfish man, can't you see I am begging with the intensity of a starving wolf.
+
+![Tyrion sitting on the floor staring up intently at Alan drinking from a glass by a computer desk.](./tyrion/tyrion-excuse-selfish-man.jpg)
+
 ### 1:52pm
 
 <!-- entry-id: e412 -->
