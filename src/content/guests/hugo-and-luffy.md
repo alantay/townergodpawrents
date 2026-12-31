@@ -28,6 +28,14 @@ The brothers are locked in battle over the pink dragon. The dragon has no say.
 
 ![Hugo and Luffy tugging a pink dragon plush between them.](./hugo-and-luffy/hugo-and-luffy-fighting-over-pink-dragon.mp4)
 
+### 6:20pm
+
+<!-- entry-id: e419 -->
+
+Tiny, wherever you go, I will go
+
+![Hugo & Luffy, 31 Dec 6:20pm](./hugo-and-luffy/hugo-and-luffy-tiny-wherever-you.mp4)
+
 ### 5:43pm
 
 <!-- entry-id: e417 -->
