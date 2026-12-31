@@ -1,7 +1,8 @@
 ---
 name: Hugo & Luffy
 breed: Border Collie & Pomsky
-photo: ./hugo-and-luffy/hugo-and-luffy-collage-v4.png
+photo: ./hugo-and-luffy/hugo-and-luffy-collage-v6.png
+headshot: ./hugo-and-luffy/hugo-and-luffy-collage-v4.png
 bgColor: "#7A5C24"
 showLive: true
 badge: A black & white comedy
