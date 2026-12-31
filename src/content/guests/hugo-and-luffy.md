@@ -19,6 +19,15 @@ stays:
 
 ## 31 Dec
 
+### 8:53pm
+
+<!-- entry-id: e418 -->
+<!-- no-time -->
+
+The brothers are locked in battle over the pink dragon. The dragon has no say.
+
+![Hugo and Luffy tugging a pink dragon plush between them.](./hugo-and-luffy/hugo-and-luffy-fighting-over-pink-dragon.mp4)
+
 ### 5:43pm
 
 <!-- entry-id: e417 -->
