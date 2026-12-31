@@ -17,6 +17,17 @@ stays:
     checkOut: 2027-01-06
 ---
 
+## 31 Dec
+
+### 5:18pm
+
+<!-- entry-id: e416 -->
+<!-- no-time -->
+
+Hugo and Luffy are here! Luffy, as usual, has too much energy.
+
+![Luffy zooming through the flat while Hugo watches.](./hugo-and-luffy/hugo-and-luffy-luffy-too-much-energy.mp4)
+
 ## 25 Oct
 
 ### 7:30pm
