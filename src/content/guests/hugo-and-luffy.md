@@ -19,6 +19,15 @@ stays:
 
 ## 31 Dec
 
+### 5:43pm
+
+<!-- entry-id: e417 -->
+<!-- no-time -->
+
+Luffy just wants everything Hugo gets, even pats.
+
+![Luffy pushing in for pats while Hugo is being stroked.](./hugo-and-luffy/hugo-and-luffy-luffy-wants-pats.mp4)
+
 ### 5:18pm
 
 <!-- entry-id: e416 -->
