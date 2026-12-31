@@ -19,6 +19,15 @@ stays:
 
 ## 31 Dec
 
+### 10:33pm
+
+<!-- entry-id: e421 -->
+<!-- no-time -->
+
+Everyone else is counting down to midnight. Hugo is at his complimentary spa session, counting sheep.
+
+![Hugo lying on his side on the floor while a handheld massager is run over his head and body.](./hugo-and-luffy/hugo-and-luffy-spa-session.mp4)
+
 ### 8:53pm
 
 <!-- entry-id: e418 -->
