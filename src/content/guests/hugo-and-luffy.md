@@ -28,6 +28,15 @@ The brothers are locked in battle over the pink dragon. The dragon has no say.
 
 ![Hugo and Luffy tugging a pink dragon plush between them.](./hugo-and-luffy/hugo-and-luffy-fighting-over-pink-dragon.mp4)
 
+### 7:40pm
+
+<!-- entry-id: e420 -->
+<!-- no-time -->
+
+Mocha showed up dressed to impress. Hugo is impressed.
+
+![Hugo sniffing Mocha, a small Pomeranian in a dress, while Luffy looks on.](./hugo-and-luffy/hugo-and-luffy-hugo-meets-mocha.mp4)
+
 ### 6:20pm
 
 <!-- entry-id: e419 -->
@@ -35,15 +44,6 @@ The brothers are locked in battle over the pink dragon. The dragon has no say.
 Tiny, wherever you go, I will go
 
 ![Hugo & Luffy, 31 Dec 6:20pm](./hugo-and-luffy/hugo-and-luffy-tiny-wherever-you.mp4)
-
-### 7:40pm
-
-<!-- entry-id: e419 -->
-<!-- no-time -->
-
-Mocha showed up dressed to impress. Hugo is impressed.
-
-![Hugo sniffing Mocha, a small Pomeranian in a dress, while Luffy looks on.](./hugo-and-luffy/hugo-and-luffy-hugo-meets-mocha.mp4)
 
 ### 5:43pm
 
