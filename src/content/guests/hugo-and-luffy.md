@@ -17,6 +17,16 @@ stays:
     checkOut: 2027-01-06
 ---
 
+## 1 Jan
+
+### 9am
+
+<!-- entry-id: e422 -->
+
+Hugo keeping watch with eyes locked on like security cameras.
+
+![Hugo & Luffy, 1 Jan 9am](./hugo-and-luffy/hugo-and-luffy-keeping-watch-eyes.mp4)
+
 ## 31 Dec
 
 ### 10:33pm
