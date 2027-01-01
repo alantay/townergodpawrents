@@ -19,6 +19,14 @@ stays:
 
 ## 1 Jan
 
+### 10:35am
+
+<!-- entry-id: e423 -->
+
+Boys KO
+
+![A white dog and a black and white dog sleeping on a wooden floor.](./hugo-and-luffy/hugo-and-luffy-boys-ko.jpg)
+
 ### 9am
 
 <!-- entry-id: e422 -->
