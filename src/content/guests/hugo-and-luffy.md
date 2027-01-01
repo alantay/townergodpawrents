@@ -19,6 +19,15 @@ stays:
 
 ## 1 Jan
 
+### 3:14pm
+
+<!-- entry-id: e425 -->
+<!-- no-time -->
+
+Luffy looking for treasure before nap.
+
+![Hugo & Luffy, 1 Jan](./hugo-and-luffy/hugo-and-luffy-looking-treasure-before.mp4)
+
 ### 10:35am
 
 <!-- entry-id: e423 -->
