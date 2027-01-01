@@ -27,6 +27,14 @@ Boys KO
 
 ![A white dog and a black and white dog sleeping on a wooden floor.](./hugo-and-luffy/hugo-and-luffy-boys-ko.jpg)
 
+### 9:20am
+
+<!-- entry-id: e424 -->
+
+Luffy was leading the way, then Beru overtook him. All finished the race strong.
+
+![Hugo & Luffy, 1 Jan 9:20am](./hugo-and-luffy/hugo-and-luffy-leading-way-beru.mp4)
+
 ### 9am
 
 <!-- entry-id: e422 -->
