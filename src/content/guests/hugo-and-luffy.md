@@ -19,6 +19,15 @@ stays:
 
 ## 1 Jan
 
+### 4:17pm
+
+<!-- entry-id: e426 -->
+<!-- no-time -->
+
+Life must be really tiring being summoned to play by your bro all day.
+
+![A black-and-white dog lying with its head on a brown couch.](./hugo-and-luffy/hugo-and-luffy-life-must-really.jpg)
+
 ### 3:14pm
 
 <!-- entry-id: e425 -->
