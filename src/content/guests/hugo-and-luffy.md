@@ -28,6 +28,15 @@ Life must be really tiring being summoned to play by your bro all day.
 
 ![A black-and-white dog lying with its head on a brown couch.](./hugo-and-luffy/hugo-and-luffy-life-must-really.jpg)
 
+### 3:34pm
+
+<!-- entry-id: e427 -->
+<!-- no-time -->
+
+Luffy takes hiding his prized possession very seriously.
+
+![Luffy tucking a purple toy under a cushion.](./hugo-and-luffy/hugo-and-luffy-hiding-prized-possession.mp4)
+
 ### 3:14pm
 
 <!-- entry-id: e425 -->
