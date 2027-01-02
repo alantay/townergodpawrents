@@ -32,6 +32,8 @@ Upgraded to a front-row seat, waiting for something to fall off the table.
 <!-- entry-id: e431 -->
 <!-- no-time -->
 
+Playtime for the brothers. Overtime for the hoomans, cleaning paws.
+
 ![Hugo and Luffy chasing each other around a garden.](./hugo-and-luffy/hugo-and-luffy-garden-zoomies.mp4)
 
 ### 2:21pm
