@@ -27,6 +27,13 @@ Upgraded to a front-row seat, waiting for something to fall off the table.
 
 ![A fluffy cream-colored dog sits facing a black-and-white dog in a kitchen. A person stands by the counter.](./hugo-and-luffy/hugo-and-luffy-upgraded-front-row.jpg)
 
+### 7:40pm
+
+<!-- entry-id: e431 -->
+<!-- no-time -->
+
+![Hugo and Luffy chasing each other around a garden.](./hugo-and-luffy/hugo-and-luffy-garden-zoomies.mp4)
+
 ### 2:21pm
 
 <!-- entry-id: e429 -->
