@@ -17,6 +17,17 @@ stays:
     checkOut: 2027-01-06
 ---
 
+## 2 Jan
+
+### 10:14am
+
+<!-- entry-id: e428 -->
+<!-- no-time -->
+
+The brothers waiting for Weiwen to come home. Luffy booked the front row.
+
+![Luffy sitting by the front door while Hugo lies in the hallway facing him.](./hugo-and-luffy/hugo-and-luffy-waiting-for-weiwen.jpg)
+
 ## 1 Jan
 
 ### 4:17pm
