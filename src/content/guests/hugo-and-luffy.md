@@ -19,6 +19,14 @@ stays:
 
 ## 2 Jan
 
+### 7:41pm
+
+<!-- entry-id: e430 -->
+
+Upgraded to a front-row seat, waiting for something to fall off the table.
+
+![A fluffy cream-colored dog sits facing a black-and-white dog in a kitchen. A person stands by the counter.](./hugo-and-luffy/hugo-and-luffy-upgraded-front-row.jpg)
+
 ### 2:21pm
 
 <!-- entry-id: e429 -->
