@@ -19,6 +19,17 @@ stays:
 
 ## 2 Jan
 
+### 2:21pm
+
+<!-- entry-id: e429 -->
+<!-- no-time -->
+
+When Weiwen goes to the toilet....
+
+![Luffy and Hugo lying on the mat outside a closed toilet door.](./hugo-and-luffy/hugo-and-luffy-toilet-guards.jpg)
+
+![Luffy asleep against the door while Hugo looks at the camera.](./hugo-and-luffy/hugo-and-luffy-toilet-guards-asleep.jpg)
+
 ### 10:14am
 
 <!-- entry-id: e428 -->
